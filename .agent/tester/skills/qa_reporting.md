@@ -8,9 +8,9 @@ The goal is to produce reports that are useful to the developer and maintain a c
 
 Use:
 
-`/.agent/templates/test_log_template.md`
+`.agent/templates/test_log_template.md`
 
-for the test log structure.
+and save the report in `docs/logs/test_logs/`.
 
 ---
 
@@ -93,10 +93,10 @@ A major required feature does not work, but the application may still be partial
 
 Examples:
 
-- Login cannot complete.
-- Deposit transaction data cannot be saved.
-- Wallet balance is not updated after a deposit or redemption.
-- A required Firebase integration fails.
+- Login or registration cannot complete.
+- Product listing or order data cannot be saved.
+- Order status or stock count does not update after an action.
+- A required Firebase Auth or Firestore integration fails.
 
 ### Medium
 
@@ -137,11 +137,11 @@ Use clear titles.
 
 Good:
 
-> `[BUG-03] Wallet balance is duplicated after a deposit sync`
+> `[BUG-03] Order quantity is duplicated after buyer checkout`
 
 Bad:
 
-> `Schedule issue`
+> `Order issue`
 
 If the exact source of the problem is unknown, report the affected component or flow instead of guessing.
 

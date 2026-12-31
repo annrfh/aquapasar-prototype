@@ -1,9 +1,13 @@
-File Naming convention: [YYYY-MM-DD]_[FeatureOrBugName]_QA.md
+Save test logs in:
+`docs/logs/test_logs/`
+
+File Naming convention: `[YYYY-MM-DD]_[FeatureOrBugName]_QA.md`
 
 # Test Log: [Feature / Module Name]
 
 **Date:** YYYY-MM-DD  
-**Tester:** [Current AI Model Name] (eg. Claude Opus 4.8, or GPT Terra 5.6, or ...)
+**Tester:** [Current AI Model Name]  
+**Moderator:** Alex  
 **Phase:** [Phase Number / Name]  
 **Task / Implementation:** [Brief description]
 
@@ -18,9 +22,9 @@ File Naming convention: [YYYY-MM-DD]_[FeatureOrBugName]_QA.md
 
 **References:**
 
-- [Relevant plan section]
-- [Relevant development log]
-- [Other relevant reference]
+- [Relevant plan section, if available]
+- [Relevant dev/fix log in `docs/logs/`]
+- [Relevant design reference in `ongoing-aquapasar-design/design/`]
 
 ---
 
@@ -101,8 +105,8 @@ File Naming convention: [YYYY-MM-DD]_[FeatureOrBugName]_QA.md
 
 **Issues Retested:**
 
-- [BUG-01] — Resolved / Still Failing
-- [BUG-02] — Resolved / Still Failing
+- [BUG-01] — Resolved / Still Failing / Partially Resolved
+- [BUG-02] — Resolved / Still Failing / Partially Resolved
 
 **New Issues:**
 

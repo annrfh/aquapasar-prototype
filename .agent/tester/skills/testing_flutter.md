@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use this skill when testing Flutter application code, including business logic, Riverpod state, widgets, navigation, and complete user flows.
+Use this skill **when testing Flutter application code**, including business logic, state management, widgets, navigation, and complete user flows. Load it only when necessary for the task.
 
 The goal is to verify behavior rather than simply verify that code executes without errors.
 
@@ -21,7 +21,7 @@ Use for isolated:
 - Utility functions
 - Validation
 - Repository logic with mocked dependencies
-- Riverpod logic that can be tested independently
+- State/controller logic that can be tested independently
 
 Prefer unit tests for deterministic logic.
 
@@ -73,19 +73,19 @@ Only test scenarios relevant to the feature.
 
 ---
 
-## 3. Riverpod
+## 3. State Management (If Applicable)
 
-When testing Riverpod:
+When testing state management (e.g., Riverpod, Provider, ChangeNotifier, or ValueNotifier):
 
-- Verify the provider produces the correct state.
+- Verify the controller/provider produces the correct state.
 - Verify state transitions.
 - Verify loading and error states.
 - Verify dependencies are correctly provided.
-- Verify providers react correctly when dependencies change.
+- Verify state reacts correctly when dependencies change.
 
-Avoid tests that only prove a provider exists.
+Avoid tests that only prove a provider/controller exists.
 
-Test the observable behavior produced by the provider.
+Test the observable behavior produced by it.
 
 ---
 
@@ -157,7 +157,7 @@ Avoid:
 - Tests coupled to irrelevant implementation details.
 - Artificial tests written only to increase coverage.
 
-The project targets strong automated coverage, including an **80% unit-test coverage target for relevant business logic**. Coverage numbers must represent meaningful tested behavior, not inflated statistics.
+- Relevant tests represent meaningful behavior, not inflated coverage statistics.
 
 ---
 

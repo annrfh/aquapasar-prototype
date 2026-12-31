@@ -4,7 +4,7 @@
 
 Use this skill when testing UI accessibility and usability.
 
-The EcoLoop application targets **general public (resident) users** and follows a clean, accessible design. Accessibility requirements are treated as functional requirements rather than optional visual improvements.
+The AquaPasar application targets **Grower and Buyer users** in a local marketplace flow. Use this skill when UI usability or accessibility verification is relevant to the assigned task. Accessibility requirements are treated as functional requirements rather than optional visual improvements.
 
 ---
 
@@ -14,7 +14,7 @@ Verify relevant screens use readable text sizes.
 
 The project target is:
 
-- **Minimum body text: 14sp** (labels 11–13sp; home H1 25; page H1 29)
+- **Minimum body text: 14sp** (verify against the approved AquaPasar web designs for headings/labels)
 
 Check that text remains usable when system font scaling is increased.
 
@@ -111,9 +111,9 @@ Do not rely exclusively on color or icons to indicate validation errors.
 
 ---
 
-## 7. Resident Usability
+## 7. Grower & Buyer Usability
 
-Pay particular attention to whether a resident user can understand and operate the interface without unnecessary friction.
+Pay particular attention to whether a grower or buyer can understand and operate the interface without unnecessary friction.
 
 Look for:
 
@@ -155,4 +155,4 @@ Accessibility testing is sufficient when:
 - Relevant large-text scenarios work.
 - No significant clipping or layout failure exists.
 - Important accessibility semantics are present.
-- No blocking resident usability issue remains.
+- No blocking grower or buyer usability issue remains.

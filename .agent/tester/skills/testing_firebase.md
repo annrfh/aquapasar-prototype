@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use this skill when testing functionality involving Firebase Authentication, Cloud Firestore, Cloud Functions, or Firebase-backed application state.
+Use this skill **when testing functionality involving Firebase Authentication, Cloud Firestore, or Firebase-backed application state**. Do not apply it to pure UI tasks with no Firebase interaction.
 
 The primary concerns are **correctness, data isolation, persistence, failure handling, and synchronization**.
 
@@ -48,14 +48,13 @@ Do not assume a correct UI means the stored data is correct. Inspect the actual 
 
 ## 3. Data Integrity
 
-Pay special attention to persistent application data such as:
+Pay special attention to persistent AquaPasar application data such as:
 
-- Deposit transactions and recycling history
-- Wallet balance and reward progress
-- Reward catalog and redemption records
-- Resident vouchers
-- User profile information
-- Notification preferences and security metadata
+- User profiles and account roles (Grower / Buyer)
+- Grower stalls and product listings
+- Product stock counts, pricing, and availability
+- Orders, checkout details (delivery/pickup), and order approval statuses
+- Order history for both Growers and Buyers
 
 Verify that:
 
@@ -90,7 +89,9 @@ Offline behavior should follow the requirements of the relevant feature rather t
 
 ---
 
-## 5. Cloud Functions
+## 5. Cloud Functions (If Added Later)
+
+AquaPasar currently uses **Firebase Auth** and **Cloud Firestore**. Apply this section only if Cloud Functions are introduced in a future phase:
 
 For Cloud Function-backed features, verify:
 
@@ -152,5 +153,5 @@ Firebase testing is sufficient when:
 - Data is stored and retrieved correctly.
 - User ownership is respected.
 - Relevant offline/synchronization behavior works.
-- Cloud Functions handle success and failure correctly.
+- Cloud Functions handle success and failure correctly (if used).
 - No critical data-integrity or security issue remains.
