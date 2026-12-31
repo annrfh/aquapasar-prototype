@@ -142,25 +142,47 @@ void main() {
   testWidgets('BuyerNavBar updates selection between Market and My orders', (
     WidgetTester tester,
   ) async {
-    BuyerTab? tapped;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: Scaffold(
-          bottomNavigationBar: BuyerNavBar(
-            currentTab: BuyerTab.market,
-            onSelected: (tab) => tapped = tab,
+    for (final width in [320.0, 430.0]) {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1.0;
+      BuyerTab? tapped;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: MediaQuery(
+            data: MediaQueryData(
+              size: Size(width, 900),
+              textScaler: const TextScaler.linear(1.3),
+            ),
+            child: Scaffold(
+              bottomNavigationBar: BuyerNavBar(
+                currentTab: BuyerTab.market,
+                onSelected: (tab) => tapped = tab,
+              ),
+            ),
           ),
         ),
-      ),
-    );
+      );
 
-    await tester.tap(find.text('My orders'));
-    expect(tapped, BuyerTab.orders);
+      final tappableInkWells = tester
+          .widgetList<InkWell>(find.byType(InkWell))
+          .where((inkWell) => inkWell.onTap != null);
+      for (final inkWell in tappableInkWells) {
+        final rect = tester.getRect(find.byWidget(inkWell));
+        expect(rect.width, greaterThanOrEqualTo(48), reason: 'Width $width');
+        expect(rect.height, greaterThanOrEqualTo(48), reason: 'Width $width');
+      }
 
-    await tester.tap(find.text('Market'));
-    expect(tapped, BuyerTab.market);
+      await tester.tap(find.text('My orders'));
+      expect(tapped, BuyerTab.orders);
+
+      await tester.tap(find.text('Market'));
+      expect(tapped, BuyerTab.market);
+    }
   });
 
   testWidgets('Shared widgets render without overflow at 320 and 430 dp', (
@@ -223,6 +245,7 @@ void main() {
                     title: 'Item name',
                     subtitle: 'Seller · 8 km',
                     trailingText: 'RM 14 / kg',
+                    onTap: _noop,
                   ),
                   const SizedBox(height: 12),
                   const OrderProgress(stage: OrderProgressStage.accepted),
@@ -234,7 +257,11 @@ void main() {
                   ),
                   const SizedBox(height: 12),
                   const AppLoadingView(message: 'Loading'),
-                  const AppEmptyView(title: 'Nothing here'),
+                  AppEmptyView(
+                    title: 'Nothing here',
+                    actionLabel: 'Add item',
+                    onAction: _noop,
+                  ),
                   AppErrorView(title: 'Oops', onRetry: () {}),
                 ],
               ),
@@ -248,6 +275,18 @@ void main() {
         isNull,
         reason: 'Overflow at width $width',
       );
+
+      final tappableInkWells = tester
+          .widgetList<InkWell>(find.byType(InkWell))
+          .where((inkWell) => inkWell.onTap != null);
+      for (final inkWell in tappableInkWells) {
+        final rect = tester.getRect(find.byWidget(inkWell));
+        expect(rect.width, greaterThanOrEqualTo(48), reason: 'Width $width');
+        expect(rect.height, greaterThanOrEqualTo(48), reason: 'Width $width');
+      }
+      final fieldSize = tester.getSize(find.byType(TextField));
+      expect(fieldSize.width, greaterThanOrEqualTo(48));
+      expect(fieldSize.height, greaterThanOrEqualTo(48));
 
       // Verify nav InkWell hit targets are >=48 dp and do not overlap Sell.
       final homeRect = tester.getRect(
@@ -270,3 +309,5 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
   });
 }
+
+void _noop() {}
