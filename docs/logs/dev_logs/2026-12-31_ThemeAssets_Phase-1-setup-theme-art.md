@@ -47,7 +47,12 @@ Implement Phase 1 tasks T1.1 through T1.3 (up to Checkpoint A): project dependen
 
 ### T1.4 Page structure
 - **Files Created:** `lib/shared/widgets/scallop_edge.dart`, `lib/shared/widgets/app_header.dart`, `lib/shared/widgets/app_card.dart`, `lib/shared/widgets/app_page.dart`
-- **Impact to other modules:** Provides reusable page scaffold, scalloped teal gradient header, and elevated/tappable card primitives using only `AppColors`, `AppText`, and `AppMetrics`.
+- **Impact to other modules:** Provides reusable page scaffold, scalloped teal gradient header, and elevated/tappable card primitives using only `AppColors`, `AppText`, and `AppMetrics`. Committed as `dee131c`.
+
+### T1.5 Controls
+- **Files Created:** `lib/shared/widgets/back_chip.dart`, `lib/shared/widgets/app_button.dart`, `lib/shared/widgets/app_text_field.dart`, `lib/shared/widgets/choice_chip_row.dart`, `lib/shared/widgets/quantity_stepper.dart`
+- **Files Modified:** `lib/shared/widgets/app_header.dart` (reuses `BackChip`)
+- **Impact to other modules:** Provides pill buttons (teal, coral, white, dangerText; loading/disabled), text fields with inline error support, equal-width chip rows, bounded quantity stepper, and 48 dp header back chip.
 
 ## 4. Technical Decisions & Deviations
 
