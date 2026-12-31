@@ -3,7 +3,7 @@
 **Date and Time:** 2026-12-31 18:53  
 **Agent:** Copilot SDK assistant  
 **Moderator:** Alex  
-**Status:** Work in Progress
+**Status:** Completed
 
 ## 1. Objective
 
@@ -34,27 +34,27 @@ Double-check Phase 0 preparation, record the Flutter SDK version and baseline An
   ```
 
 - `flutter doctor -v` confirms the Flutter SDK, Android toolchain, licenses, and network resources are available. Visual Studio is not installed; this only affects Windows desktop builds, not the Android target.
+- **Device smoke check (2026-12-31 19:21):** Moderator reports the app launched successfully on device `qgfy7xz9eaci4tvs` (Android 15), displayed the Flutter sample homepage, and the Plus button worked. This also resolves the earlier canceled-install attempt.
 
 ## 5. Phase Deliverables
 
 | Deliverable | Completion | Description |
 |---|---|---|
 | T0.1 Android package | ✅ | `MainActivity.kt` is under `android/app/src/main/kotlin/ssw3307/uiux/aquaPasar/` with the matching package declaration. `namespace` and `applicationId` match `ssw3307.uiux.aquaPasar`. |
-| T0.2 Baseline | ⚠️ | Flutter version and Android debug build are verified. On the connected phone, the build succeeded but ADB installation failed with `INSTALL_FAILED_USER_RESTRICTED: Install canceled by user`; the app did not launch. |
+| T0.2 Baseline | ✅ | Flutter version recorded, Android debug build passed, and the moderator confirmed the app installed and opened on the connected phone. The sample homepage rendered and the Plus button worked. |
 | T0.3 Agent files | ✅ | Active plan filename references are in place in both agent files and were included in Phase 0 commit `976a9f9`. |
 
 ## 6. Next Steps / Known Issues
 
-- Complete T0.2 by allowing app installation on the phone, then installing and opening the app.
-- Tester checkpoint is **not yet passed**: installation under the target application ID and launch without a crash still need verification.
-- The Phase 0 changes are committed on `dev` (`976a9f9`, `Phase 0.`); at the time of this review, the worktree was clean and the branch was one commit ahead of `origin/dev`.
+- Phase 0 device checkpoint is **passed** based on the moderator's report that the app installed, opened, and responded to the Plus button on the phone.
+- The Phase 0 implementation is committed on `dev` (`976a9f9`, `Phase 0.`).
 
 HANDOFF
-Last completed task: T0.1 verified; T0.3 plan-reference substitutions corrected
-Last task commit hash: 976a9f9
-Next task: Complete T0.2 install and launch verification on the moderator's phone
-Gate result (format / analyze / test): Not run; Android debug build passed
+Last completed task: T0.1, T0.2, and T0.3; Phase 0 device checkpoint passed
+Phase 0 implementation commit hash: 976a9f9
+Next task: Start Phase 1, T1.1
+Gate result (format / analyze / test): Android debug build passed; moderator-reported device smoke check passed
 Public names added (classes, providers, routes): None
-Deviations from plan: Device launch verification was deferred until the phone was connected; the install attempt was then canceled/restricted by Android.
-Open problems: Clear the phone's install restriction or approve the install prompt, retry installation, and confirm the tester checkpoint.
+Deviations from plan: Initial install attempt was canceled/restricted by Android; moderator subsequently installed and ran the app successfully.
+Open problems: None for Phase 0.
 Files half-edited (should be none): None
