@@ -45,6 +45,10 @@ Implement Phase 1 tasks T1.1 through T1.3 (up to Checkpoint A): project dependen
 - **Files Modified:** `pubspec.yaml` (declared `assets/art/`)
 - **Impact to other modules:** Provides offline art assets and `ProductArt` lookup with fallbacks (`fish_general.png` for unknown fish, `leaf.svg` for unknown vegetables). No base64 embedded in Dart.
 
+### T1.4 Page structure
+- **Files Created:** `lib/shared/widgets/scallop_edge.dart`, `lib/shared/widgets/app_header.dart`, `lib/shared/widgets/app_card.dart`, `lib/shared/widgets/app_page.dart`
+- **Impact to other modules:** Provides reusable page scaffold, scalloped teal gradient header, and elevated/tappable card primitives using only `AppColors`, `AppText`, and `AppMetrics`.
+
 ## 4. Technical Decisions & Deviations
 
 - Kept `package:material_ui/material_ui.dart` throughout instead of mixing in `package:flutter/material.dart`, per plan rule 6.
