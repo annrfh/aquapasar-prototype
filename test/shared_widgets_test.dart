@@ -1,0 +1,256 @@
+import 'package:aqua_pasar__flutter_app/core/theme/app_theme.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/app_button.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/app_header.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/app_page.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/app_text_field.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/buyer_nav_bar.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/choice_chip_row.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/grower_nav_bar.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/order_progress.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/product_row.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/quantity_stepper.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/state_views.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/status_chip.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('AppButton shows spinner and blocks taps while loading', (
+    WidgetTester tester,
+  ) async {
+    var taps = 0;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: AppButton(
+            label: 'Publish',
+            loading: true,
+            onPressed: () => taps++,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Publish'), findsNothing);
+
+    await tester.tap(find.byType(AppButton));
+    await tester.pump();
+    expect(taps, 0);
+  });
+
+  testWidgets('AppButton fires when enabled and ignores taps when disabled', (
+    WidgetTester tester,
+  ) async {
+    var taps = 0;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: Column(
+            children: [
+              AppButton(label: 'Enabled', onPressed: () => taps++),
+              const AppButton(label: 'Disabled', onPressed: null),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Enabled'));
+    await tester.tap(find.text('Disabled'));
+    await tester.pump();
+    expect(taps, 1);
+  });
+
+  testWidgets('QuantityStepper enforces min and max bounds', (
+    WidgetTester tester,
+  ) async {
+    var value = 1;
+
+    await tester.pumpWidget(
+      StatefulBuilder(
+        builder: (context, setState) {
+          return MaterialApp(
+            theme: AppTheme.light,
+            home: Scaffold(
+              body: QuantityStepper(
+                value: value,
+                min: 1,
+                max: 2,
+                displayValue: '$value kg',
+                onChanged: (next) => setState(() => value = next),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+
+    // At min = 1, decrement must be blocked.
+    await tester.tap(find.text('−'));
+    await tester.pump();
+    expect(value, 1);
+
+    // Increment to max = 2 works.
+    await tester.tap(find.text('+ Add'));
+    await tester.pump();
+    expect(value, 2);
+    expect(find.text('2 kg'), findsOneWidget);
+
+    // At max = 2, increment must be blocked.
+    await tester.tap(find.text('+ Add'));
+    await tester.pump();
+    expect(value, 2);
+
+    // Decrement back to min = 1 works.
+    await tester.tap(find.text('−'));
+    await tester.pump();
+    expect(value, 1);
+  });
+
+  testWidgets('GrowerNavBar updates selection including raised Sell button', (
+    WidgetTester tester,
+  ) async {
+    GrowerTab? tapped;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          bottomNavigationBar: GrowerNavBar(
+            currentTab: GrowerTab.home,
+            onSelected: (tab) => tapped = tab,
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Sell'));
+    expect(tapped, GrowerTab.sell);
+
+    await tester.tap(find.text('Orders'));
+    expect(tapped, GrowerTab.orders);
+
+    await tester.tap(find.text('Home'));
+    expect(tapped, GrowerTab.home);
+  });
+
+  testWidgets('BuyerNavBar updates selection between Market and My orders', (
+    WidgetTester tester,
+  ) async {
+    BuyerTab? tapped;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          bottomNavigationBar: BuyerNavBar(
+            currentTab: BuyerTab.market,
+            onSelected: (tab) => tapped = tab,
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('My orders'));
+    expect(tapped, BuyerTab.orders);
+
+    await tester.tap(find.text('Market'));
+    expect(tapped, BuyerTab.market);
+  });
+
+  testWidgets('Shared widgets render without overflow at 320 and 430 dp', (
+    WidgetTester tester,
+  ) async {
+    for (final width in [320.0, 430.0]) {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1.0;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: MediaQuery(
+            data: MediaQueryData(
+              size: Size(width, 900),
+              textScaler: const TextScaler.linear(1.3),
+            ),
+            child: AppPage(
+              header: AppHeader(
+                title: 'Header title',
+                subtitle: 'Subtitle text',
+                onBack: () {},
+              ),
+              bottomNavigationBar: GrowerNavBar(
+                currentTab: GrowerTab.sell,
+                onSelected: (_) {},
+              ),
+              body: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const AppTextField(label: 'Field', hintText: 'Hint'),
+                  const SizedBox(height: 12),
+                  ChoiceChipRow<int>(
+                    options: const [
+                      ChoiceChipOption(value: 0, label: 'All'),
+                      ChoiceChipOption(value: 1, label: 'Fish'),
+                      ChoiceChipOption(value: 2, label: 'Veg'),
+                    ],
+                    selectedValue: 0,
+                    onSelected: (_) {},
+                  ),
+                  const SizedBox(height: 12),
+                  QuantityStepper(
+                    value: 5,
+                    min: 0,
+                    max: 10,
+                    displayValue: '5 kg',
+                    onChanged: (_) {},
+                  ),
+                  const SizedBox(height: 12),
+                  const StatusChip(
+                    label: 'New order',
+                    tone: StatusChipTone.error,
+                    showDot: true,
+                  ),
+                  const SizedBox(height: 12),
+                  const ProductRow(
+                    artKey: 'tilapia',
+                    isFish: true,
+                    title: 'Item name',
+                    subtitle: 'Seller · 8 km',
+                    trailingText: 'RM 14 / kg',
+                  ),
+                  const SizedBox(height: 12),
+                  const OrderProgress(stage: OrderProgressStage.accepted),
+                  const SizedBox(height: 12),
+                  AppButton(
+                    label: 'Confirm',
+                    variant: AppButtonVariant.coral,
+                    onPressed: () {},
+                  ),
+                  const SizedBox(height: 12),
+                  const AppLoadingView(message: 'Loading'),
+                  const AppEmptyView(title: 'Nothing here'),
+                  AppErrorView(title: 'Oops', onRetry: () {}),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(
+        tester.takeException(),
+        isNull,
+        reason: 'Overflow at width $width',
+      );
+    }
+
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+  });
+}
