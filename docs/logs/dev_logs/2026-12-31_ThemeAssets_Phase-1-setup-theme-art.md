@@ -68,7 +68,7 @@ Implement Phase 1 tasks T1.1 through T1.3 (up to Checkpoint A): project dependen
 
 HANDOFF
 Last completed task: T1.3 (Phase 1 Checkpoint A reached)
-Last commit hash: (pending commit)
+Last commit hash: 6f54143 (T1.3 implementation)
 Next task: T1.4 (after Checkpoint A tester sign-off)
 Gate result (format / analyze / test): format pass (0 changed) / analyze 0 errors, 0 warnings, 1 pre-existing info (`package_names` on `pubspec.yaml:1:7`) / test 4/4 pass
 Public names added (classes, providers, routes): `AquaPasarApp`, `AppColors`, `AppText`, `AppMetrics`, `AppTheme`, `ProductArt`
