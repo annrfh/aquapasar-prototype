@@ -40,12 +40,12 @@ Double-check Phase 0 preparation, record the Flutter SDK version and baseline An
 | Deliverable | Completion | Description |
 |---|---|---|
 | T0.1 Android package | ✅ | `MainActivity.kt` is under `android/app/src/main/kotlin/ssw3307/uiux/aquaPasar/` with the matching package declaration. `namespace` and `applicationId` match `ssw3307.uiux.aquaPasar`. |
-| T0.2 Baseline | ⚠️ | Flutter version recorded and `flutter build apk --debug` passed (`build\app\outputs\flutter-apk\app-debug.apk`). Per moderator instruction, app installation and launch are deferred until a phone is connected. |
+| T0.2 Baseline | ⚠️ | Flutter version and Android debug build are verified. On the connected phone, the build succeeded but ADB installation failed with `INSTALL_FAILED_USER_RESTRICTED: Install canceled by user`; the app did not launch. |
 | T0.3 Agent files | ✅ | Active plan filename references are in place in both agent files and were included in Phase 0 commit `976a9f9`. |
 
 ## 6. Next Steps / Known Issues
 
-- Complete T0.2 by installing and opening the built app on the moderator's phone when it is connected.
+- Complete T0.2 by allowing app installation on the phone, then installing and opening the app.
 - Tester checkpoint is **not yet passed**: installation under the target application ID and launch without a crash still need verification.
 - The Phase 0 changes are committed on `dev` (`976a9f9`, `Phase 0.`); at the time of this review, the worktree was clean and the branch was one commit ahead of `origin/dev`.
 
@@ -55,6 +55,6 @@ Last task commit hash: 976a9f9
 Next task: Complete T0.2 install and launch verification on the moderator's phone
 Gate result (format / analyze / test): Not run; Android debug build passed
 Public names added (classes, providers, routes): None
-Deviations from plan: Device launch verification is intentionally deferred until the moderator connects a phone.
-Open problems: Install and launch the built APK on the phone; confirm the tester checkpoint.
+Deviations from plan: Device launch verification was deferred until the phone was connected; the install attempt was then canceled/restricted by Android.
+Open problems: Clear the phone's install restriction or approve the install prompt, retry installation, and confirm the tester checkpoint.
 Files half-edited (should be none): None
