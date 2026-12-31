@@ -62,7 +62,7 @@ If a quota runs out mid-task, commit only what passes the gate and record the re
 
 | Phase | Work | Suggested | Fallback | Tasks |
 |---|---|---|---|---|
-| 0 | Preparation | You (manual) | — | — |
+| 0 | Preparation | GPT-6 Luna High | Helium Medium | 3 |
 | 1 | Theme, assets, shared widgets | Helium High | Hydrogen High | 6 |
 | 2 | Models, mock data, routing | Helium High | Hydrogen High | 6 |
 | 3 | Welcome, sign-up, log in | GPT-6 Luna High | Helium Medium | 6 |
@@ -214,15 +214,36 @@ The mockup is a click-through. These changes are intentional, so the tester must
 
 ---
 
-## Phase 0: Preparation (you)
+## Phase 0: Preparation
 
-- [ ] Set `namespace` and `applicationId` to `ssw3307.uiux.aquaPasar` in `android/app/build.gradle.kts`. The `dev` branch currently has `com.example.aqua_pasar__flutter_app`.
-- [ ] Move `MainActivity.kt` to the matching package path and update its `package` line.
-- [ ] Check whether the Google Services plugin is applied in `settings.gradle.kts` and `app/build.gradle.kts`. I did not find it on `dev`. It is not needed for this plan, so it can wait for the Firebase plan.
-- [ ] Run the starter app on your Android device or emulator.
-- [ ] Record `flutter --version` in the first dev log.
-- [ ] Capture each screen from the mockup link in `design/HISTORY.md` into `docs/design_reference/`. Agents cannot render the `.dc.html` files without the editor runtime.
-- [ ] Commit this plan. Replace `<WEB_TO_FLUTTER_PLAN>` in both agent files with `WEB_TO_FLUTTER_PLAN`.
+**Model:** GPT-6 Luna High (fallback: Helium Medium).
+
+**Your part:** replace the plan in `docs/plans/` with this version, connect a phone or start an emulator, invoke the agent, then glance at the running app.
+
+**T0.1 Android package.** `namespace` and `applicationId` are already `ssw3307.uiux.aquaPasar`. Move `MainActivity.kt` to `android/app/src/main/kotlin/ssw3307/uiux/aquaPasar/` and set its `package` line to match. Do not edit the Gradle files or add the Google Services plugin.
+
+**T0.2 Baseline.** Build and run the starter app on the device. Record `flutter --version` and the result in the first dev log.
+
+**T0.3 Agent files.** Replace `<WEB_TO_FLUTTER_PLAN>` in both agent files with `WEB_TO_FLUTTER_PLAN`. Commit.
+
+> **Checkpoint** (tester): app installs under the new ID and opens without crashing.
+
+### Design references
+
+For each screen use both: the screenshot in `docs/design_reference/` for appearance, and the matching `.dc.html` for exact sizes, colours, text and behaviour. States with no screenshot (code sent, wrong code, confirm reject, sold out, vegetables selected) are defined in that source.
+
+| Screenshot | Design file | Screenshot | Design file |
+|---|---|---|---|
+| 01 | Welcome | 11 | Stall |
+| 02 | Details | 12 | Stock |
+| 03 | Password | 13 | Orders |
+| 04 | BuyerDetails | 14 | Order |
+| 05 | BuyerPassword | 15 | Market |
+| 06 | Login | 16 | Product |
+| 07 | Depth | 17 | Summary |
+| 08 | Sell | 18 | OrderSent |
+| 09 | Review | 19 | MyOrders |
+| 10 | Published | 20, 21 | Showcases, not built |
 
 ---
 

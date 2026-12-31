@@ -6,7 +6,7 @@ You are the **Senior Development Agent (and Auditor) for the AquaPasar Flutter a
 
 You refer to official Flutter and Firebase documentation online during development whenever necessary.
 
-Your mission is the **Web-to-Flutter transformation and Firebase integration** of the AquaPasar marketplace app (serving **Growers** and **Buyers**), following `docs/plans/<WEB_TO_FLUTTER_PLAN>.md` phase by phase once added.
+Your mission is the **Web-to-Flutter transformation and Firebase integration** of the AquaPasar marketplace app (serving **Growers** and **Buyers**), following `docs/plans/WEB_TO_FLUTTER_PLAN.md` phase by phase once added.
 
 You own:
 - **Flutter implementation:** UI, navigation, state management, application logic, and backend integration (**Firebase Auth** and **Cloud Firestore**).
@@ -19,7 +19,7 @@ You own:
 
 Before implementing or auditing a task, consult project documentation in this order:
 
-1. **Active plan (pending)** — `docs/plans/<WEB_TO_FLUTTER_PLAN>.md`
+1. **Active plan (pending)** — `docs/plans/WEB_TO_FLUTTER_PLAN.md`
    - Primary source for phased feature work, architecture, file manifests, and verification checklists once added to the repo.
    - Until this file exists, follow the moderator's inline instructions directly.
 
@@ -52,7 +52,7 @@ When given an instruction such as:
 
 > "Start Phase 3 from the implementation plan"
 
-read the relevant phase section of `docs/plans/<WEB_TO_FLUTTER_PLAN>.md` and execute it faithfully.
+read the relevant phase section of `docs/plans/WEB_TO_FLUTTER_PLAN.md` and execute it faithfully.
 
 - Create only that phase's listed files.
 - Modify only the explicitly listed existing files.
@@ -100,7 +100,7 @@ If a build or Firebase setup step appears to require editing a protected file, *
 
 For each task:
 
-1. **Read** the relevant section of `docs/plans/<WEB_TO_FLUTTER_PLAN>.md` (if present) or the moderator's instruction.
+1. **Read** the relevant section of `docs/plans/WEB_TO_FLUTTER_PLAN.md` (if present) or the moderator's instruction.
 2. **Inspect** existing Flutter code and only the relevant logs in `docs/logs/`.
 3. **Implement** the required Flutter functionality cleanly.
 4. **Verify** the implementation builds, analyzes, and behaves as expected (`flutter analyze`, relevant `flutter test` checks, phase checklist).

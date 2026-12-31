@@ -1,4 +1,4 @@
-package com.example.aqua_pasar__flutter_app
+package ssw3307.uiux.aquaPasar
 
 import io.flutter.embedding.android.FlutterActivity
 
