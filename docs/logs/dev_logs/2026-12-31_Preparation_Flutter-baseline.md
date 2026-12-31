@@ -40,22 +40,21 @@ Double-check Phase 0 preparation, record the Flutter SDK version and baseline An
 | Deliverable | Completion | Description |
 |---|---|---|
 | T0.1 Android package | ✅ | `MainActivity.kt` is under `android/app/src/main/kotlin/ssw3307/uiux/aquaPasar/` with the matching package declaration. `namespace` and `applicationId` match `ssw3307.uiux.aquaPasar`. |
-| T0.2 Baseline | ⚠️ | Flutter version recorded and `flutter build apk --debug` passed (`build\app\outputs\flutter-apk\app-debug.apk`). Emulator `Medium_Phone` remains offline, so installation and launch are not yet verified. |
-| T0.3 Agent files | ⚠️ | Active plan filename references are in place in both agent files; the required commit is still outstanding. |
+| T0.2 Baseline | ⚠️ | Flutter version recorded and `flutter build apk --debug` passed (`build\app\outputs\flutter-apk\app-debug.apk`). Per moderator instruction, app installation and launch are deferred until a phone is connected. |
+| T0.3 Agent files | ✅ | Active plan filename references are in place in both agent files and were included in Phase 0 commit `976a9f9`. |
 
 ## 6. Next Steps / Known Issues
 
-- Complete T0.2 by installing and opening the built app on a booted Android emulator or connected phone.
+- Complete T0.2 by installing and opening the built app on the moderator's phone when it is connected.
 - Tester checkpoint is **not yet passed**: installation under the target application ID and launch without a crash still need verification.
-- Git status confirms the `dev` branch and a dirty worktree, including pre-existing plan/design-reference changes and the old `MainActivity.kt` deletion plus new package-path file. These pre-existing changes were left untouched; no commit was created.
-- Commit the Phase 0 changes after resolving the remaining baseline verification, without including unrelated dirty worktree changes.
+- The Phase 0 changes are committed on `dev` (`976a9f9`, `Phase 0.`); at the time of this review, the worktree was clean and the branch was one commit ahead of `origin/dev`.
 
 HANDOFF
 Last completed task: T0.1 verified; T0.3 plan-reference substitutions corrected
-Last commit hash: Not verified
-Next task: Finish T0.2 install and launch verification
+Last task commit hash: 976a9f9
+Next task: Complete T0.2 install and launch verification on the moderator's phone
 Gate result (format / analyze / test): Not run; Android debug build passed
 Public names added (classes, providers, routes): None
-Deviations from plan: Emulator was offline at verification time; app install/run checkpoint deferred.
-Open problems: Install and launch the built APK on Android.
+Deviations from plan: Device launch verification is intentionally deferred until the moderator connects a phone.
+Open problems: Install and launch the built APK on the phone; confirm the tester checkpoint.
 Files half-edited (should be none): None

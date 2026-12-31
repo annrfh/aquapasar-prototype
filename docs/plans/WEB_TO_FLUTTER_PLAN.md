@@ -1,6 +1,6 @@
 # AquaPasar: web design to Flutter (UI with mock data)
 
-- **Status:** Execution plan. No code is written yet.
+- **Status:** Execution plan. No AquaPasar feature code is written yet.
 - **Prepared:** 31 December 2026, against the `dev` branch and the frozen design.
 - **Save as:** `docs/plans/WEB_TO_FLUTTER_PLAN.md`
 - **Flutter package:** `aqua_pasar__flutter_app` (repository root). **Android application ID:** `ssw3307.uiux.aquaPasar`
