@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sell a product</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}button,a{text-decoration:none;font-family:Nunito,sans-serif;border:0;cursor:pointer;color:#10302F;font-size:15px;font-weight:700;line-height:1.3}h1,h2,p{margin:0}h1,h2,b{font-family:'Baloo 2',sans-serif}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes swim{50%{transform:translate(12px,-6px) rotate(-5deg)}}
+@keyframes bubble{from{transform:translateY(0);opacity:.8}to{transform:translateY(-110px);opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(201,66,31,.22)}}
+.in>*{animation:rise .6s cubic-bezier(.2,1.4,.4,1) backwards}.in>:nth-child(2){animation-delay:.12s}.in>:nth-child(3){animation-delay:.2s}.in>:nth-child(4){animation-delay:.28s}
+.fish{animation:swim 3s ease-in-out infinite}.pulse{animation:pulse 1.6s infinite}
+.b{position:absolute;bottom:0;border-radius:50%;border:2px solid #9FE3E8;animation:bubble 3s ease-in infinite}
+button{transition:transform .15s}button:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h2{font-size:19px}.in a,.in button{box-shadow:0 4px 0 rgba(16,48,47,.14),0 10px 20px rgba(16,48,47,.12)}.in a:active,.in button:active{transform:translateY(4px);box-shadow:none}svg.fish{filter:drop-shadow(0 7px 4px rgba(16,48,47,.3))}
+</style>
+</helmet><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><radialGradient id="f" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFC2A8"/><stop offset=".45" stop-color="#E4694A"/><stop offset="1" stop-color="#8F2A12"/></radialGradient><linearGradient id="l" x2="1" y2="1"><stop offset="0" stop-color="#8EDB72"/><stop offset="1" stop-color="#14522A"/></linearGradient></defs></svg>
+<div style="width:390px;height:844px;display:flex;flex-direction:column;background:#F2F6F3;color:#10302F;font:600 15px Nunito,sans-serif"><div style="flex:1;min-height:0;overflow:auto">
+<div style="background:linear-gradient(160deg,#14808A,#0A545B);color:#fff;padding:24px 20px 14px"><h1 style="font-size:28px">Sell a product</h1><p>Step by step, no rush</p></div>
+<div style="height:18px;background:radial-gradient(circle at 20px 0,#0A545B 19px,transparent 20px) 0 0/39px 20px"></div>
+<div class="in" style="display:flex;flex-direction:column;gap:10px;padding:12px 16px 24px"><button style="height:120px;border-radius:24px;border:3px dashed #0E6B73;background:#D5EAEC;font-size:17px"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0E6B73" stroke-width="2" stroke-linejoin="round" style="display:block;margin:0 auto 4px"><path d="M3 8h4l2-3h6l2 3h4v12H3zM12 10a3.5 3.5 0 1 0 .1 0"/></svg>Take or add a photo</button><h2 style="margin-top:6px">What are you selling?</h2><div style="display:flex;gap:8px"><button aria-pressed="{{ on0 }}" onClick="{{ c0 }}" style="flex:1;min-height:48px;border-radius:24px;background:{{ bg0 }};color:{{ fg0 }}">Fish</button><button aria-pressed="{{ on1 }}" onClick="{{ c1 }}" style="flex:1;min-height:48px;border-radius:24px;background:{{ bg1 }};color:{{ fg1 }}">Vegetables</button></div><div style="display:flex;gap:8px"><button aria-pressed="{{ on2 }}" onClick="{{ c2 }}" style="flex:1;min-height:48px;border-radius:24px;background:{{ bg2 }};color:{{ fg2 }}">{{ n2 }}</button><button aria-pressed="{{ on3 }}" onClick="{{ c3 }}" style="flex:1;min-height:48px;border-radius:24px;background:{{ bg3 }};color:{{ fg3 }}">{{ n3 }}</button><button aria-pressed="{{ on4 }}" onClick="{{ c4 }}" style="flex:1;min-height:48px;border-radius:24px;background:{{ bg4 }};color:{{ fg4 }}">{{ n4 }}</button></div><h2 style="margin-top:6px">How much do you have?</h2><div style="box-shadow:0 4px 0 rgba(16,48,47,.14),0 10px 20px rgba(16,48,47,.12);border-radius:20px;background:#fff;padding:14px 16px"><div style="display:flex;justify-content:space-between;align-items:center"><button onClick="{{ less }}" style="min-width:64px;min-height:52px;border-radius:26px;background:#D5EAEC;color:#10302F;font-size:17px">−</button><b style="font-size:32px">{{ qty }}</b><button onClick="{{ more }}" style="min-height:52px;border-radius:26px;background:#D5EAEC;color:#10302F;font-size:17px">+ Add</button></div></div><div style="box-shadow:0 4px 0 rgba(16,48,47,.14),0 10px 20px rgba(16,48,47,.12);border-radius:20px;background:#fff;padding:14px 16px"><label>Price per {{ unit }} (RM)<br><input inputmode="decimal" value="{{ price }}" onChange="{{ setPrice }}" style="min-height:48px;border:0;font:700 28px 'Baloo 2',sans-serif;width:100%"></label></div><a href="Review.dc.html" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;background:linear-gradient(#14808A,#0A545B);color:#fff;font-size:17px" onClick="{{ save }}">Check my product</a></div></div><nav style="flex:none;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px;align-items:center;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -8px 24px rgba(16,48,47,.12);padding:8px 8px 16px"><a href="Depth.dc.html" style="box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font:700 15px Nunito,sans-serif;height:56px;border-radius:28px;color:#10302F"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/></svg>Home</a><a href="Sell.dc.html" aria-current="page" style="box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font:700 15px Nunito,sans-serif;flex-direction:row;gap:6px;height:60px;margin-top:-28px;border-radius:30px;color:#fff;background:linear-gradient(#14808A,#0A545B);box-shadow:0 6px 0 #06383D;outline:4px solid #F2A48F"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Sell</a><a href="Orders.dc.html" style="box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font:700 15px Nunito,sans-serif;height:56px;border-radius:28px;color:#10302F"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>Orders</a></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const g=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};const P={t:['Red tilapia',14,'kg','Kolam Ahmad',18],k:['Kangkung',2.5,'bunch','Kolam Ahmad',30],c:['Keli (catfish)',11,'kg','Akua Hijau Farm',20],l:['Lettuce',9,'kg','Tani Air Jaya',12]};
+class Component extends DCLogic {
+state={cat:0,item:0,q:18,price:'14.00'};
+renderVals(){const t=this.state,set=o=>this.setState(o);const chip=(o,k,on,fn)=>Object.assign(o,{['on'+k]:on,['bg'+k]:on?'linear-gradient(#14808A,#0A545B)':'#fff',['fg'+k]:on?'#fff':'#10302F',['c'+k]:fn});const names=[['Red tilapia','Keli','Patin'],['Kangkung','Lettuce','Spinach']][t.cat],unit=names[t.item]==='Kangkung'?'bunches':'kg';
+const u=unit==='kg'?'kg':'bunch';const o={unit:u,qty:t.q+' '+unit,price:t.price,setPrice:e=>set({price:e.target.value}),less:()=>set({q:Math.max(1,t.q-1)}),more:()=>set({q:t.q+1}),save:()=>{put('sn',names[t.item]);put('sq',t.q+' '+unit);put('sp',t.price);put('su',u);put('sc',t.cat?'Vegetables':'Fish')}};
+[0,1].forEach(i=>chip(o,i,t.cat===i,()=>set({cat:i,item:0,price:['14.00','2.50'][i]})));[0,1,2].forEach(i=>{chip(o,i+2,t.item===i,()=>set({item:i,price:[['14.00','11.00','10.00'],['2.50','9.00','3.00']][t.cat][i]}));o['n'+(i+2)]=names[i]});return o;}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1042944953675",
+    "project_id": "aquapasar-app",
+    "storage_bucket": "aquapasar-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1042944953675:android:a200a134f909bfd913acce",
+        "android_client_info": {
+          "package_name": "ssw3307.uiux.aquaPasar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAmHRh_nktaQkJfPbgSZUBuLVFflR6N07o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

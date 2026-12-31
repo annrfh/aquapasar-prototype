@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AquaPasar buyer phone</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#10302F}
+*{box-sizing:border-box}
+button{font-family:inherit;cursor:pointer}
+a{color:#0E6B73}
+.d{font-family:'Baloo 2','Nunito',system-ui,sans-serif}
+.btn{min-height:54px;border:0;border-radius:14px;font-size:18px;font-weight:800;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-decoration:none}
+.btn-p{background:#0E6B73;color:#fff}
+.btn-s{background:#fff;color:#0E6B73;border:2px solid #0E6B73}
+.btn-a{background:#C9421F;color:#fff}
+.fld{min-height:54px;width:100%;border:2px solid #9DB5AE;border-radius:12px;padding:0 14px;font-size:18px;font-family:inherit;color:#10302F;background:#fff}
+.fld:focus{outline:3px solid #7BC4C9;border-color:#0E6B73}
+.chip{min-height:48px;padding:0 16px;border-radius:24px;border:2px solid #9DB5AE;background:#fff;color:#10302F;font-size:17px;font-weight:700}
+.chip-on{background:#0E6B73;border-color:#0E6B73;color:#fff}
+.step-btn{width:58px;height:58px;border-radius:14px;border:2px solid #0E6B73;background:#fff;color:#0E6B73;font-size:32px;font-weight:800;line-height:1;padding:0;flex:none}
+.back{background:none;border:0;color:#0E6B73;font-size:18px;font-weight:800;display:flex;align-items:center;gap:4px;min-height:48px;padding:0;align-self:flex-start}
+.err{color:#B3321A;font-size:16px;font-weight:700;line-height:1.35}
+.lbl{font-size:17px;font-weight:800;color:#10302F}
+.card{background:#fff;border:1px solid #D3DED8;border-radius:16px}
+.step{font-size:16px;font-weight:800;color:#0E6B73}
+button:focus-visible,a:focus-visible{outline:3px solid #C9421F;outline-offset:2px}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;background:#F2F6F3;display:flex;flex-direction:column;overflow:hidden">
+
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column">
+
+<sc-if value="{{ s.welcome }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:56px 24px 28px;gap:14px">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+<svg viewBox="0 0 64 64" role="img" aria-label="AquaPasar logo" style="width:108px;height:108px">
+<rect width="64" height="64" rx="16" fill="#0E6B73"></rect>
+<ellipse cx="29" cy="37" rx="15" ry="9" fill="#F2F6F3"></ellipse>
+<path d="M43 37 L55 28 L55 46 Z" fill="#F2F6F3"></path>
+<circle cx="21" cy="35" r="2.2" fill="#0E6B73"></circle>
+<path d="M29 28 C29 18 37 12 47 12 C47 22 40 28 29 28 Z" fill="#8FD18F"></path>
+<path d="M31 26 C36 21 41 17 45 14" stroke="#0E6B73" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+<path d="M12 50 Q20 46 28 50 T44 50" stroke="#8FD1D6" stroke-width="2.4" fill="none" stroke-linecap="round"></path>
+</svg>
+<div class="d" style="font-size:48px;font-weight:800;line-height:1">AquaPasar</div>
+<div style="font-size:20px;font-weight:800;color:#0E6B73">Fresh from the pond to your table.</div>
+<div style="font-size:18px;color:#4D6663;line-height:1.4">Buy fish and vegetables straight from local aquaponics growers.</div>
+</div>
+<button class="btn btn-p" onClick="{{ goRole }}">Register</button>
+<button class="btn btn-s" onClick="{{ goLogin }}">I already have an account</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.role }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 24px 28px;display:flex;flex-direction:column;gap:16px">
+<button class="back" onClick="{{ goWelcome }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Back</button>
+<div class="step">Step 1 of 3</div>
+<h1 class="d" style="margin:0;font-size:36px;line-height:1.1;font-weight:800">Who are you?</h1>
+<div style="font-size:18px;color:#4D6663">Pick one. You can change it later.</div>
+<button class="card" onClick="{{ goDetails }}" style="padding:20px;display:flex;align-items:center;gap:16px;text-align:left;border:2px solid #0E6B73;min-height:96px;color:#10302F">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:44px;height:44px;flex:none" fill="none" stroke="#0E6B73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"></path></svg>
+<span style="display:flex;flex-direction:column;gap:2px"><span class="d" style="font-size:24px;font-weight:800">I am a buyer</span><span style="font-size:17px;color:#4D6663">I want fresh fish and vegetables.</span></span>
+</button>
+<a class="card" href="Grower.dc.html" style="padding:20px;display:flex;align-items:center;gap:16px;text-decoration:none;border:2px solid #9DB5AE;min-height:96px;color:#10302F">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:44px;height:44px;flex:none" fill="none" stroke="#0E6B73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"></path></svg>
+<span style="display:flex;flex-direction:column;gap:2px"><span class="d" style="font-size:24px;font-weight:800">I am a grower</span><span style="font-size:17px;color:#4D6663">I want to sell. Opens the grower phone.</span></span>
+</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.details }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 24px 28px;display:flex;flex-direction:column;gap:14px">
+<button class="back" onClick="{{ goRole }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Back</button>
+<div class="step">Step 2 of 3</div>
+<h1 class="d" style="margin:0;font-size:36px;line-height:1.1;font-weight:800">Your details</h1>
+<div style="display:flex;flex-direction:column;gap:6px"><label class="lbl" for="bName">Your name</label><input class="fld" id="bName" type="text" placeholder="For example Siti" value="{{ name }}" onChange="{{ onName }}"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label class="lbl" for="bPhone">Phone number</label><input class="fld" id="bPhone" type="tel" placeholder="012 345 6789" value="{{ phone }}" onChange="{{ onPhone }}"></div>
+<sc-if value="{{ codeSent }}" hint-placeholder-val="{{ false }}">
+<div style="background:#E3F1E5;border-radius:12px;padding:14px;font-size:17px;line-height:1.4;color:#10302F"><b>Code sent.</b> A message is on its way to your phone. In this prototype the sample code is <b>4821</b>.</div>
+<div style="display:flex;flex-direction:column;gap:6px"><label class="lbl" for="bCode">4-digit code</label><input class="fld" id="bCode" type="text" placeholder="4821" value="{{ code }}" onChange="{{ onCode }}"></div>
+</sc-if>
+<sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><div class="err" role="alert">{{ err }}</div></sc-if>
+<sc-if value="{{ codeSent }}" hint-placeholder-val="{{ false }}"><button class="btn btn-p" onClick="{{ checkCode }}">Next</button></sc-if>
+<sc-if value="{{ codeNotSent }}" hint-placeholder-val="{{ true }}"><button class="btn btn-p" onClick="{{ sendCode }}">Send me a code</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.password }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 24px 28px;display:flex;flex-direction:column;gap:14px">
+<button class="back" onClick="{{ goDetails }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Back</button>
+<div class="step">Step 3 of 3</div>
+<h1 class="d" style="margin:0;font-size:36px;line-height:1.1;font-weight:800">Choose a password</h1>
+<div style="display:flex;flex-direction:column;gap:6px"><label class="lbl" for="bPw">Password</label><input class="fld" id="bPw" type="{{ pwType }}" placeholder="At least 6 characters" value="{{ password }}" onChange="{{ onPassword }}"></div>
+<button class="chip" onClick="{{ togglePw }}" style="align-self:flex-start">{{ pwToggleLabel }}</button>
+<sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><div class="err" role="alert">{{ err }}</div></sc-if>
+<button class="btn btn-p" onClick="{{ finishRegister }}">Done</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.login }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 24px 28px;display:flex;flex-direction:column;gap:14px">
+<button class="back" onClick="{{ goWelcome }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Back</button>
+<h1 class="d" style="margin:0;font-size:36px;line-height:1.1;font-weight:800">Log in</h1>
+<div style="display:flex;flex-direction:column;gap:6px"><label class="lbl" for="bLPhone">Phone number</label><input class="fld" id="bLPhone" type="tel" placeholder="012 345 6789" value="{{ loginPhone }}" onChange="{{ onLoginPhone }}"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label class="lbl" for="bLPw">Password</label><input class="fld" id="bLPw" type="password" placeholder="Your password" value="{{ loginPw }}" onChange="{{ onLoginPw }}"></div>
+<sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><div class="err" role="alert">{{ err }}</div></sc-if>
+<button class="btn btn-p" onClick="{{ doLogin }}">Log in</button>
+<div style="font-size:16px;color:#4D6663">Prototype note: any phone number and password will work.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.market }}" hint-placeholder-val="{{ false }}">
+<div style="padding:24px 24px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="font-size:18px;color:#4D6663;font-weight:700">Fresh today, {{ who }}</div>
+<h1 class="d" style="margin:0;font-size:38px;line-height:1.1;font-weight:800">Market</h1>
+</div>
+<div style="position:relative">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:14px;top:15px;width:24px;height:24px" fill="none" stroke="#4D6663" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg>
+<label for="bSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search fish or vegetables</label>
+<input class="fld" id="bSearch" type="text" placeholder="Search fish or vegetables" value="{{ query }}" onChange="{{ onQuery }}" style="padding-left:46px">
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ catChips }}" as="c" hint-placeholder-count="3"><button class="chip {{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="lbl">Filters</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="3"><button class="chip {{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<div aria-live="polite" style="font-size:18px;font-weight:800;color:#0E6B73">{{ resultCount }}</div>
+<sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<div class="d" style="font-size:24px;font-weight:800;line-height:1.1">No products found</div>
+<div style="font-size:18px;line-height:1.4">Try another word, like tilapia or kangkung, or remove a filter.</div>
+<button class="btn btn-p" onClick="{{ clearAll }}">Clear search and filters</button>
+</div>
+</sc-if>
+<sc-for list="{{ mlist }}" as="p" hint-placeholder-count="3">
+<button class="card" onClick="{{ p.open }}" style="display:flex;align-items:stretch;gap:14px;padding:10px;text-align:left;color:#10302F;min-height:104px">
+<span style="width:88px;height:88px;border-radius:12px;overflow:hidden;flex:none;display:block">
+<sc-if value="{{ p.isFish }}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%;display:block"><rect width="120" height="90" fill="#CFE6E4"></rect><path d="M0 70 Q30 62 60 70 T120 70 V90 H0Z" fill="#A9D3D0"></path><ellipse cx="55" cy="42" rx="30" ry="16" fill="#D8573B"></ellipse><path d="M82 42 L104 28 L104 56Z" fill="#C9421F"></path><circle cx="38" cy="38" r="3" fill="#10302F"></circle><path d="M52 28 Q60 22 68 28" stroke="#C9421F" stroke-width="3" fill="none"></path></svg>
+</sc-if>
+<sc-if value="{{ p.isVeg }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%;display:block"><rect width="120" height="90" fill="#DCEFD9"></rect><g fill="#3E8E4B"><ellipse cx="45" cy="50" rx="10" ry="26" transform="rotate(-25 45 50)"></ellipse><ellipse cx="62" cy="46" rx="10" ry="28"></ellipse><ellipse cx="80" cy="50" rx="10" ry="26" transform="rotate(25 80 50)"></ellipse></g><path d="M50 90 Q62 60 74 90Z" fill="#7BC47F"></path></svg>
+</sc-if>
+</span>
+<span style="display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;flex:1">
+<span class="d" style="font-size:24px;font-weight:800;line-height:1.1">{{ p.name }}</span>
+<span style="font-size:20px;font-weight:800;color:#0E6B73">{{ p.price }}</span>
+<span style="font-size:16px;color:#4D6663">{{ p.farm }}</span>
+<span style="font-size:16px;font-weight:800;color:{{ p.stockColor }}">{{ p.harvest }} · {{ p.stock }}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.product }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 24px 28px;display:flex;flex-direction:column;gap:14px">
+<button class="back" onClick="{{ goMarket }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Back to market</button>
+<div style="height:200px;border-radius:16px;overflow:hidden">
+<sc-if value="{{ sel.isFish }}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%;display:block"><rect width="120" height="90" fill="#CFE6E4"></rect><path d="M0 70 Q30 62 60 70 T120 70 V90 H0Z" fill="#A9D3D0"></path><ellipse cx="55" cy="42" rx="30" ry="16" fill="#D8573B"></ellipse><path d="M82 42 L104 28 L104 56Z" fill="#C9421F"></path><circle cx="38" cy="38" r="3" fill="#10302F"></circle><path d="M52 28 Q60 22 68 28" stroke="#C9421F" stroke-width="3" fill="none"></path></svg>
+</sc-if>
+<sc-if value="{{ sel.isVeg }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%;display:block"><rect width="120" height="90" fill="#DCEFD9"></rect><g fill="#3E8E4B"><ellipse cx="45" cy="50" rx="10" ry="26" transform="rotate(-25 45 50)"></ellipse><ellipse cx="62" cy="46" rx="10" ry="28"></ellipse><ellipse cx="80" cy="50" rx="10" ry="26" transform="rotate(25 80 50)"></ellipse></g><path d="M50 90 Q62 60 74 90Z" fill="#7BC47F"></path></svg>
+</sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<h1 class="d" style="margin:0;font-size:36px;line-height:1.1;font-weight:800">{{ sel.name }}</h1>
+<div style="font-size:18px;color:#4D6663">{{ sel.farm }} · {{ sel.km }} km away</div>
+</div>
+<div class="d" style="font-size:40px;font-weight:800;color:#0E6B73;line-height:1">{{ sel.price }} <span style="font-size:22px;color:#4D6663">per {{ sel.unit }}</span></div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:18px"><span style="color:#4D6663">Harvested</span><b>{{ sel.harvest }}</b></div>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:18px"><span style="color:#4D6663">In stock</span><b style="color:{{ sel.stockColor }}">{{ sel.stock }}</b></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:18px"><span style="color:#4D6663">Quality</span><span style="font-size:16px;font-weight:800;color:#fff;border-radius:999px;padding:4px 12px;background:{{ sel.badgeBg }}">{{ sel.badge }}</span></div>
+</div>
+<div style="font-size:16px;color:#4D6663;line-height:1.4">The quality badge is sample data. Real water test results are not part of this prototype.</div>
+<sc-if value="{{ sel.inStock }}" hint-placeholder-val="{{ true }}"><button class="btn btn-p" onClick="{{ goOrder }}" style="min-height:60px;font-size:20px">Order</button></sc-if>
+<sc-if value="{{ sel.soldOut }}" hint-placeholder-val="{{ false }}"><div style="background:#FBE5DE;border-radius:12px;padding:14px;font-size:18px;line-height:1.4"><b>Sold out.</b> Check again tomorrow or look at the same product from another grower.</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.order }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 24px 28px;display:flex;flex-direction:column;gap:16px">
+<button class="back" onClick="{{ goProduct }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Back</button>
+<div style="display:flex;flex-direction:column;gap:2px">
+<h1 class="d" style="margin:0;font-size:36px;line-height:1.1;font-weight:800">Your order</h1>
+<div style="font-size:18px;color:#4D6663">{{ sel.name }} · {{ sel.price }} per {{ sel.unit }}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="lbl">How much do you want?</div>
+<div style="display:flex;align-items:center;gap:12px">
+<button class="step-btn" aria-label="Less" onClick="{{ qtyMinus }}">−</button>
+<div class="d" style="flex:1;text-align:center;font-size:40px;font-weight:800;line-height:1">{{ qty }} <span style="font-size:22px;color:#4D6663;font-weight:700">{{ sel.unit }}</span></div>
+<button class="step-btn" aria-label="More" onClick="{{ qtyPlus }}">+</button>
+</div>
+<sc-if value="{{ qtyOver }}" hint-placeholder-val="{{ false }}"><div class="err" role="alert">Only {{ sel.stock }} is available. Lower the amount to order.</div></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="lbl">How do you want it?</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ modeChips }}" as="c" hint-placeholder-count="2"><button class="chip {{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<sc-if value="{{ isDelivery }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:6px"><label class="lbl" for="bAddress">Delivery address</label><input class="fld" id="bAddress" type="text" placeholder="House number and street" value="{{ address }}" onChange="{{ onAddress }}"></div>
+</sc-if>
+<sc-if value="{{ isPickup }}" hint-placeholder-val="{{ false }}">
+<div style="background:#E3F1E5;border-radius:12px;padding:14px;font-size:17px;line-height:1.4">Pick up at <b>{{ sel.farm }}</b>. The grower will send the exact spot after accepting.</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="lbl">Which day?</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ dateChips }}" as="c" hint-placeholder-count="3"><button class="chip {{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<div style="font-size:17px;color:#4D6663;line-height:1.4">Payment: cash when you receive your order. Online payment is not part of this prototype.</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span class="lbl">Total</span><span class="d" style="font-size:34px;font-weight:800;color:#0E6B73">{{ totalText }}</span></div>
+<sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><div class="err" role="alert">{{ err }}</div></sc-if>
+<button class="btn btn-p" onClick="{{ goSummary }}">Check my order</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.summary }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 24px 28px;display:flex;flex-direction:column;gap:16px">
+<button class="back" onClick="{{ goOrder }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>Change something</button>
+<h1 class="d" style="margin:0;font-size:36px;line-height:1.1;font-weight:800">Check your order</h1>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:18px"><span style="color:#4D6663">Product</span><b style="text-align:right">{{ sel.name }}</b></div>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:18px"><span style="color:#4D6663">Amount</span><b>{{ qty }} {{ sel.unit }}</b></div>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:18px"><span style="color:#4D6663">Grower</span><b style="text-align:right">{{ sel.farm }}</b></div>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:18px"><span style="color:#4D6663">How</span><b style="text-align:right">{{ howText }}</b></div>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:18px"><span style="color:#4D6663">Day</span><b>{{ date }}</b></div>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:18px"><span style="color:#4D6663">Payment</span><b style="text-align:right">Cash on receipt</b></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid #D3DED8;padding-top:12px"><span class="lbl">Total</span><span class="d" style="font-size:34px;font-weight:800;color:#0E6B73">{{ totalText }}</span></div>
+</div>
+<button class="btn btn-p" onClick="{{ confirmOrder }}" style="min-height:60px;font-size:20px">{{ confirmLabel }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;padding:56px 24px 28px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;justify-content:center">
+<svg viewBox="0 0 64 64" aria-hidden="true" style="width:104px;height:104px"><circle cx="32" cy="32" r="30" fill="#2F7D3F"></circle><path d="M19 33l9 9 18-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h1 class="d" style="margin:0;font-size:36px;line-height:1.1;font-weight:800">Order sent</h1>
+<div style="font-size:18px;color:#4D6663">Your order number</div>
+<div class="d" style="font-size:40px;font-weight:800;color:#0E6B73;line-height:1">{{ lastId }}</div>
+<div style="font-size:19px;line-height:1.4">{{ sel.farm }} will confirm soon. You can follow it in My orders.</div>
+<div style="width:100%;display:flex;flex-direction:column;gap:12px;margin-top:8px">
+<button class="btn btn-p" onClick="{{ goOrders }}">See my orders</button>
+<button class="btn btn-s" onClick="{{ goMarket }}">Keep shopping</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.orders }}" hint-placeholder-val="{{ false }}">
+<div style="padding:28px 24px 20px;display:flex;flex-direction:column;gap:14px">
+<h1 class="d" style="margin:0;font-size:38px;line-height:1.1;font-weight:800">My orders</h1>
+<sc-for list="{{ olist }}" as="o" hint-placeholder-count="2">
+<div class="card" style="display:flex;flex-direction:column;gap:6px;padding:16px;min-height:96px">
+<span style="display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%"><span class="d" style="font-size:24px;font-weight:800;line-height:1.1">{{ o.title }}</span><span style="font-size:15px;font-weight:800;color:#fff;border-radius:999px;padding:4px 12px;background:{{ o.bg }}">{{ o.label }}</span></span>
+<span style="font-size:18px">{{ o.farm }} · {{ o.total }}</span>
+<span style="font-size:16px;color:#4D6663">{{ o.id }} · {{ o.when }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;background:#fff;border-top:1px solid #D3DED8;padding-bottom:6px">
+<sc-for list="{{ navItems }}" as="n" hint-placeholder-count="2">
+<button onClick="{{ n.go }}" style="flex:1;min-height:68px;background:none;border:0;border-top:4px solid {{ n.bar }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px;color:{{ n.color }};font-weight:{{ n.weight }}">
+<sc-if value="{{ n.isSearch }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg></sc-if>
+<sc-if value="{{ n.isReceipt }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6"></path></svg></sc-if>
+<span>{{ n.label }}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position:absolute;left:16px;right:16px;bottom:{{ toastBottom }}px;background:#10302F;color:#fff;border-radius:14px;padding:14px 16px;font-size:17px;font-weight:700;line-height:1.35;display:flex;gap:10px;align-items:center;z-index:5">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;flex:none" fill="none" stroke="#8FD18F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+<span>{{ toast }}</span>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = {
+screen: 'welcome', name: '', phone: '', code: '', codeSent: false, password: '', showPw: false, err: '',
+loginPhone: '', loginPw: '', toast: '',
+query: '', cat: 'all', fToday: false, fCheap: false, fNear: false,
+catalog: [
+{ id: 1, name: 'Red tilapia', farm: 'Kolam Ahmad', km: 8, type: 'fish', price: 14, unit: 'kg', stock: 18, harvest: 'Today', tested: true },
+{ id: 2, name: 'Keli (catfish)', farm: 'Akua Hijau Farm', km: 14, type: 'fish', price: 11, unit: 'kg', stock: 9, harvest: 'Yesterday', tested: true },
+{ id: 3, name: 'Kangkung', farm: 'Kolam Ahmad', km: 8, type: 'veg', price: 2.5, unit: 'bunch', stock: 30, harvest: 'Today', tested: true },
+{ id: 4, name: 'Lettuce', farm: 'Tani Air Jaya', km: 22, type: 'veg', price: 9, unit: 'kg', stock: 12, harvest: 'Today', tested: false },
+{ id: 5, name: 'Bayam (spinach)', farm: 'Akua Hijau Farm', km: 14, type: 'veg', price: 3, unit: 'bunch', stock: 4, harvest: 'Yesterday', tested: true },
+{ id: 6, name: 'Red tilapia', farm: 'Tani Air Jaya', km: 22, type: 'fish', price: 13, unit: 'kg', stock: 0, harvest: '2 days ago', tested: true },
+{ id: 7, name: 'Sawi (pak choy)', farm: 'Tani Air Jaya', km: 22, type: 'veg', price: 8, unit: 'kg', stock: 20, harvest: '2 days ago', tested: true }
+],
+selId: 1, qty: 1, mode: 'Delivery', address: 'Jalan Mawar 3, Taman Bunga', date: 'Mon 16 Nov',
+sending: false, lastId: '',
+orders: [
+{ id: 'AQP-0035', title: '3 kg Keli (catfish)', farm: 'Akua Hijau Farm', total: 33, when: 'Sat 7 Nov', status: 'done' }
+]
+};
+}
+
+go(screen, extra, msg) {
+const next = Object.assign({ screen: screen, err: '' }, extra || {});
+if (msg) { next.toast = msg; }
+this.setState(next);
+if (msg) {
+clearTimeout(this._t);
+this._t = setTimeout(() => this.setState({ toast: '' }), 3000);
+}
+}
+
+renderVals() {
+const st = this.state;
+const go = (screen, extra, msg) => () => this.go(screen, extra, msg);
+const inp = (key) => (e) => this.setState({ [key]: e.target.value, err: '' });
+const rm = (n) => 'RM ' + Number(n).toFixed(2);
+
+const screens = ['welcome', 'role', 'details', 'password', 'login', 'market', 'product', 'order', 'summary', 'done', 'orders'];
+const s = {};
+screens.forEach((k) => { s[k] = st.screen === k; });
+const who = st.name.trim() || 'Siti';
+
+const chip = (label, on, pick) => ({ label: label, on: on, cls: on ? 'chip-on' : '', pick: pick });
+const catChips = [['all', 'All'], ['fish', 'Fish'], ['veg', 'Vegetables']].map((c) => chip(c[1], st.cat === c[0], () => this.setState({ cat: c[0] })));
+const filterChips = [
+chip('Harvested today', st.fToday, () => this.setState({ fToday: !st.fToday })),
+chip('Under RM 10', st.fCheap, () => this.setState({ fCheap: !st.fCheap })),
+chip('Within 20 km', st.fNear, () => this.setState({ fNear: !st.fNear }))
+];
+const q = st.query.trim().toLowerCase();
+const list = st.catalog.filter((p) =>
+(st.cat === 'all' || p.type === st.cat) &&
+(!q || p.name.toLowerCase().indexOf(q) >= 0 || p.farm.toLowerCase().indexOf(q) >= 0) &&
+(!st.fToday || p.harvest === 'Today') &&
+(!st.fCheap || p.price < 10) &&
+(!st.fNear || p.km <= 20));
+const stockInfo = (p) => (p.stock > 0 ? { text: p.stock + ' ' + p.unit + ' left', color: '#2F7D3F' } : { text: 'Sold out', color: '#B3321A' });
+const mlist = list.map((p) => ({
+name: p.name, farm: p.farm + ' · ' + p.km + ' km',
+isFish: p.type === 'fish', isVeg: p.type !== 'fish',
+price: rm(p.price) + ' per ' + p.unit,
+harvest: p.harvest === 'Today' ? 'Harvested today' : p.harvest === 'Yesterday' ? 'Harvested yesterday' : 'Harvested 2 days ago',
+stock: stockInfo(p).text, stockColor: stockInfo(p).color,
+open: () => this.setState({ screen: 'product', selId: p.id, qty: 1, err: '' })
+}));
+
+const selRaw = st.catalog.find((p) => p.id === st.selId) || st.catalog[0];
+const sel = {
+name: selRaw.name, farm: selRaw.farm, km: selRaw.km, unit: selRaw.unit,
+isFish: selRaw.type === 'fish', isVeg: selRaw.type !== 'fish',
+price: rm(selRaw.price), harvest: selRaw.harvest,
+stock: selRaw.stock > 0 ? selRaw.stock + ' ' + selRaw.unit : 'Sold out',
+stockColor: selRaw.stock > 0 ? '#2F7D3F' : '#B3321A',
+inStock: selRaw.stock > 0, soldOut: selRaw.stock === 0,
+badge: selRaw.tested ? 'Water tested' : 'Not tested yet',
+badgeBg: selRaw.tested ? '#2F7D3F' : '#5B706D'
+};
+const total = selRaw.price * st.qty;
+const qtyOver = st.qty > selRaw.stock;
+const isDelivery = st.mode === 'Delivery';
+const modeChips = ['Delivery', 'Pickup'].map((m) => chip(m, st.mode === m, () => this.setState({ mode: m, err: '' })));
+const dateChips = ['Mon 16 Nov', 'Tue 17 Nov', 'Wed 18 Nov'].map((d) => chip(d, st.date === d, () => this.setState({ date: d })));
+
+const orderRows = st.orders.map((o) => ({
+title: o.title, farm: o.farm, total: rm(o.total), id: o.id, when: o.when,
+label: o.status === 'done' ? 'Completed' : 'Waiting for the grower',
+bg: o.status === 'done' ? '#2F7D3F' : '#0E6B73'
+}));
+
+const tab = (key, label, kind, target) => {
+const on = st.screen === key;
+return { label: label, isSearch: kind === 'search', isReceipt: kind === 'receipt', color: on ? '#0E6B73' : '#4D6663', weight: on ? 800 : 700, bar: on ? '#0E6B73' : 'transparent', go: go(target) };
+};
+const showNav = st.screen === 'market' || st.screen === 'orders';
+const clearAll = () => this.setState({ query: '', cat: 'all', fToday: false, fCheap: false, fNear: false });
+
+return {
+s: s, who: who, sel: sel,
+name: st.name, phone: st.phone, code: st.code, password: st.password,
+loginPhone: st.loginPhone, loginPw: st.loginPw,
+err: st.err, hasErr: !!st.err, codeSent: st.codeSent, codeNotSent: !st.codeSent,
+pwType: st.showPw ? 'text' : 'password', pwToggleLabel: st.showPw ? 'Hide password' : 'Show password',
+onName: inp('name'), onPhone: inp('phone'), onCode: inp('code'), onPassword: inp('password'),
+onLoginPhone: inp('loginPhone'), onLoginPw: inp('loginPw'),
+togglePw: () => this.setState({ showPw: !st.showPw }),
+goWelcome: go('welcome'), goRole: go('role'), goLogin: go('login'), goDetails: go('details'),
+goMarket: go('market'), goOrders: go('orders'), goProduct: go('product'), goOrder: go('order'),
+sendCode: () => {
+const digits = st.phone.replace(/\D/g, '').length;
+if (!st.name.trim()) { this.setState({ err: 'Please enter your name.' }); return; }
+if (digits < 9) { this.setState({ err: 'Enter a phone number with at least 9 digits, for example 012 345 6789.' }); return; }
+this.setState({ codeSent: true, err: '' });
+},
+checkCode: () => {
+if (st.code.trim() !== '4821') { this.setState({ err: 'That code is not right. Check the sample code above and try again.' }); return; }
+this.go('password');
+},
+finishRegister: () => {
+if (st.password.length < 6) { this.setState({ err: 'Your password needs at least 6 characters.' }); return; }
+this.go('market', {}, 'Welcome to AquaPasar, ' + who + '!');
+},
+doLogin: () => {
+if (!st.loginPhone.trim() || !st.loginPw.trim()) { this.setState({ err: 'Enter your phone number and password.' }); return; }
+this.go('market', {}, 'Welcome back, ' + who + '!');
+},
+query: st.query, onQuery: (e) => this.setState({ query: e.target.value }),
+catChips: catChips, filterChips: filterChips, clearAll: clearAll,
+resultCount: list.length + (list.length === 1 ? ' product' : ' products'),
+noResults: list.length === 0, mlist: mlist,
+qty: st.qty, qtyOver: qtyOver,
+qtyMinus: () => this.setState({ qty: Math.max(1, st.qty - 1), err: '' }),
+qtyPlus: () => this.setState({ qty: st.qty + 1, err: '' }),
+modeChips: modeChips, dateChips: dateChips, isDelivery: isDelivery, isPickup: !isDelivery,
+address: st.address, onAddress: inp('address'),
+totalText: rm(total), date: st.date,
+howText: isDelivery ? 'Delivery to ' + st.address : 'Pickup at ' + selRaw.farm,
+goSummary: () => {
+if (qtyOver) { this.setState({ err: 'Lower the amount to what is in stock before you continue.' }); return; }
+if (isDelivery && !st.address.trim()) { this.setState({ err: 'Enter a delivery address, or choose Pickup.' }); return; }
+this.go('summary');
+},
+confirmLabel: st.sending ? 'Sending your order…' : 'Confirm order',
+confirmOrder: () => {
+if (st.sending) { return; }
+this.setState({ sending: true });
+setTimeout(() => {
+const id = 'AQP-00' + (57 + st.orders.length);
+const row = { id: id, title: st.qty + ' ' + selRaw.unit + ' ' + selRaw.name, farm: selRaw.farm, total: total, when: st.date, status: 'waiting' };
+this.go('done', { sending: false, lastId: id, orders: [row].concat(st.orders) });
+}, 900);
+},
+lastId: st.lastId, olist: orderRows,
+showNav: showNav,
+navItems: [tab('market', 'Market', 'search', 'market'), tab('orders', 'My orders', 'receipt', 'orders')],
+toastOn: !!st.toast, toast: st.toast, toastBottom: showNav ? 84 : 24
+};
+}
+}
+</script>
+</body>
+</html>

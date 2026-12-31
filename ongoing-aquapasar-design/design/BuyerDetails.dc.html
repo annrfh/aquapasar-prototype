@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your details</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}button,a{text-decoration:none;font-family:Nunito,sans-serif;border:0;cursor:pointer;color:#10302F;font-size:15px;font-weight:700;line-height:1.3}h1,h2,p{margin:0}h1,h2,b{font-family:'Baloo 2',sans-serif}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes swim{50%{transform:translate(12px,-6px) rotate(-5deg)}}
+@keyframes bubble{from{transform:translateY(0);opacity:.8}to{transform:translateY(-110px);opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(201,66,31,.22)}}
+.in>*{animation:rise .6s cubic-bezier(.2,1.4,.4,1) backwards}.in>:nth-child(2){animation-delay:.12s}.in>:nth-child(3){animation-delay:.2s}.in>:nth-child(4){animation-delay:.28s}
+.fish{animation:swim 3s ease-in-out infinite}.pulse{animation:pulse 1.6s infinite}
+.b{position:absolute;bottom:0;border-radius:50%;border:2px solid #9FE3E8;animation:bubble 3s ease-in infinite}
+button{transition:transform .15s}button:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h2{font-size:19px}.in a,.in button{box-shadow:0 4px 0 rgba(16,48,47,.14),0 10px 20px rgba(16,48,47,.12)}.in a:active,.in button:active{transform:translateY(4px);box-shadow:none}svg.fish{filter:drop-shadow(0 7px 4px rgba(16,48,47,.3))}
+a{color:inherit}input{background:#fff;box-shadow:inset 0 3px 6px rgba(16,48,47,.08)}input:focus{outline:4px solid #F2A48F;border-color:#C9421F!important}
+</style>
+</helmet><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><radialGradient id="f" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFC2A8"/><stop offset=".45" stop-color="#E4694A"/><stop offset="1" stop-color="#8F2A12"/></radialGradient><linearGradient id="l" x2="1" y2="1"><stop offset="0" stop-color="#8EDB72"/><stop offset="1" stop-color="#14522A"/></linearGradient></defs></svg>
+<div style="width:390px;height:844px;overflow:auto;background:#F2F6F3;color:#10302F;font:600 15px Nunito,sans-serif">
+<div style="background:linear-gradient(160deg,#14808A,#0A545B);color:#fff;padding:28px 20px 18px"><a href="Welcome.dc.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:24px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;margin-bottom:8px">← Back</a><h1 style="font-size:30px">Your details</h1><p>Buyer account</p></div>
+<div style="height:18px;background:radial-gradient(circle at 20px 0,#0A545B 19px,transparent 20px) 0 0/39px 20px"></div>
+<div class="in" style="display:flex;flex-direction:column;gap:16px;padding:12px 20px 24px"><div role="img" aria-label="Step 2 of 3" style="display:flex;gap:8px"><span style="flex:1;height:10px;border-radius:5px;background:#E4694A"></span><span style="flex:1;height:10px;border-radius:5px;background:#E4694A"></span><span style="flex:1;height:10px;border-radius:5px;background:#D3DED8"></span></div><label style="font-size:16px">Your name<input type="text" placeholder="For example Ahmad" onChange="{{ name }}" style="display:block;box-sizing:border-box;width:100%;height:54px;margin-top:6px;border-radius:16px;border:2px solid #C5D6D0;padding:0 16px;font:600 17px Nunito,sans-serif"></label><label style="font-size:16px">Phone number<input type="tel" placeholder="012 345 6789" onChange="{{ phone }}" style="display:block;box-sizing:border-box;width:100%;height:54px;margin-top:6px;border-radius:16px;border:2px solid #C5D6D0;padding:0 16px;font:600 17px Nunito,sans-serif"></label><sc-if value="{{ no }}"><button onClick="{{ send }}"  style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;font-size:17px;text-decoration:none;background:linear-gradient(#14808A,#0A545B);color:#fff;width:100%;border:0">Send me a code</button></sc-if><sc-if value="{{ sent }}"><div style="display:flex;flex-direction:column;gap:16px"><p role="status"><b>Code sent.</b> Sample code: 4821</p><label style="font-size:16px">4-digit code<input type="text" placeholder="4821" onChange="{{ code }}" style="display:block;box-sizing:border-box;width:100%;height:54px;margin-top:6px;border-radius:16px;border:2px solid #C5D6D0;padding:0 16px;font:600 17px Nunito,sans-serif"></label><sc-if value="{{ good }}"><a href="BuyerPassword.dc.html" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;font-size:17px;text-decoration:none;background:linear-gradient(#14808A,#0A545B);color:#fff">Next</a></sc-if><sc-if value="{{ bad }}"><p role="status" style="text-align:center;color:#A33314">{{ hint }}</p></sc-if></div></sc-if></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const g=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};const P={t:['Red tilapia',14,'kg','Kolam Ahmad',18],k:['Kangkung',2.5,'bunch','Kolam Ahmad',30],c:['Keli (catfish)',11,'kg','Akua Hijau Farm',20],l:['Lettuce',9,'kg','Tani Air Jaya',12]};
+class Component extends DCLogic {
+state={sent:false,n:'',p:'',k:'',e:false};
+renderVals(){const t=this.state,set=o=>this.setState(o);const ok=t.n.trim()&&t.p.replace(/\D/g,'').length>=9;const h=x=>e=>set({[x]:e.target.value});return {sent:t.sent,no:!t.sent,name:h('n'),phone:h('p'),code:h('k'),send:()=>set(ok?{sent:true,e:false}:{e:true}),good:ok&&t.k==='4821',bad:t.sent||t.e,hint:!ok?'Enter your name and phone number.':t.k==='4821'?'':'Enter the code 4821.'};}
+}
+</script>
+</body>
+</html>

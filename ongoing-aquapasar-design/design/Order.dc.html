@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order AQP-0041</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}button,a{text-decoration:none;font-family:Nunito,sans-serif;border:0;cursor:pointer;color:#10302F;font-size:15px;font-weight:700;line-height:1.3}h1,h2,p{margin:0}h1,h2,b{font-family:'Baloo 2',sans-serif}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes swim{50%{transform:translate(12px,-6px) rotate(-5deg)}}
+@keyframes bubble{from{transform:translateY(0);opacity:.8}to{transform:translateY(-110px);opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(201,66,31,.22)}}
+.in>*{animation:rise .6s cubic-bezier(.2,1.4,.4,1) backwards}.in>:nth-child(2){animation-delay:.12s}.in>:nth-child(3){animation-delay:.2s}.in>:nth-child(4){animation-delay:.28s}
+.fish{animation:swim 3s ease-in-out infinite}.pulse{animation:pulse 1.6s infinite}
+.b{position:absolute;bottom:0;border-radius:50%;border:2px solid #9FE3E8;animation:bubble 3s ease-in infinite}
+button{transition:transform .15s}button:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h2{font-size:19px}.in a,.in button{box-shadow:0 4px 0 rgba(16,48,47,.14),0 10px 20px rgba(16,48,47,.12)}.in a:active,.in button:active{transform:translateY(4px);box-shadow:none}svg.fish{filter:drop-shadow(0 7px 4px rgba(16,48,47,.3))}
+</style>
+</helmet><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><radialGradient id="f" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFC2A8"/><stop offset=".45" stop-color="#E4694A"/><stop offset="1" stop-color="#8F2A12"/></radialGradient><linearGradient id="l" x2="1" y2="1"><stop offset="0" stop-color="#8EDB72"/><stop offset="1" stop-color="#14522A"/></linearGradient></defs></svg>
+<div style="width:390px;height:844px;overflow:auto;background:#F2F6F3;color:#10302F;font:600 15px Nunito,sans-serif">
+<div style="background:linear-gradient(160deg,#14808A,#0A545B);color:#fff;padding:24px 20px 14px"><sc-if value="{{ viaHome }}"><a href="Depth.dc.html" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);box-shadow:none;color:#fff;min-height:48px;padding:0 18px;border-radius:24px;width:max-content;margin-bottom:8px;justify-content:flex-start">← Back</a></sc-if><sc-if value="{{ viaList }}"><a href="Orders.dc.html" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);box-shadow:none;color:#fff;min-height:48px;padding:0 18px;border-radius:24px;width:max-content;margin-bottom:8px;justify-content:flex-start">← Back</a></sc-if><h1 style="font-size:28px">Order {{ oid }}</h1><p>{{ buyer }}</p></div>
+<div style="height:18px;background:radial-gradient(circle at 20px 0,#0A545B 19px,transparent 20px) 0 0/39px 20px"></div>
+<div class="in" style="display:flex;flex-direction:column;gap:10px;padding:12px 16px 24px"><div style="box-shadow:0 4px 0 rgba(16,48,47,.14),0 10px 20px rgba(16,48,47,.12);border-radius:20px;background:#fff;padding:14px 16px"><span style="display:inline-block;background:#FBE3DC;color:#A33314;border-radius:12px;padding:2px 12px">● New order</span><br><b style="font-size:24px">{{ item }}</b><br>Total <b style="font-size:28px">RM {{ total }}</b></div><div style="box-shadow:0 4px 0 rgba(16,48,47,.14),0 10px 20px rgba(16,48,47,.12);border-radius:20px;background:#fff;padding:14px 16px">{{ how }}<br>{{ address }}<br>Cash on receipt</div><div style="box-shadow:0 4px 0 rgba(16,48,47,.14),0 10px 20px rgba(16,48,47,.12);border-radius:20px;background:#DCEFD9;padding:14px 16px"><b style="color:#24662F">✓ Enough stock</b><br>You have {{ stock }}</div><sc-if value="{{ open }}"><button onClick="{{ go }}" style="min-height:52px;border-radius:26px;background:linear-gradient(#35884A,#24662F);color:#fff;font-size:17px">Accept order</button><button onClick="{{ ask }}" style="min-height:52px;border-radius:26px;background:#fff;color:#A33314;font-size:17px">Reject order</button></sc-if><sc-if value="{{ asking }}"><p style="text-align:center">Reject this order?</p><button onClick="{{ no }}" style="min-height:52px;border-radius:26px;background:#fff;color:#A33314;font-size:17px">Yes, reject it</button><button onClick="{{ back }}" style="min-height:52px;border-radius:26px;background:linear-gradient(#35884A,#24662F);color:#fff;font-size:17px">Keep the order</button></sc-if><sc-if value="{{ result }}"><p role="status" style="text-align:center;font-size:18px">{{ result }}</p></sc-if></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const g=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};let DB={"growers":{"ahmad":{"name":"Ahmad","farm":"Kolam Ahmad","km":8},"hijau":{"name":"Akua Hijau","farm":"Akua Hijau Farm","km":14},"jaya":{"name":"Tani Jaya","farm":"Tani Air Jaya","km":22}},"buyers":{"siti":{"name":"Siti","address":"12 Jalan Melati, Taman Seri"},"kafe":{"name":"Kafe Sudut Hijau"},"mariam":{"name":"Puan Mariam"}},"products":[{"id":"t","name":"Red tilapia","type":"fish","art":"tilapia","price":14,"unit":"kg","stock":18,"grower":"ahmad","harvested":"today"},{"id":"k","name":"Kangkung","type":"vegetable","art":"kangkung","price":2.5,"unit":"bunch","stock":30,"grower":"ahmad","harvested":"today"},{"id":"al","name":"Lettuce","type":"vegetable","art":"lettuce","price":9,"unit":"kg","stock":12,"grower":"ahmad","harvested":"today"},{"id":"c","name":"Keli (catfish)","type":"fish","art":"catfish","price":11,"unit":"kg","stock":20,"grower":"hijau","harvested":"today"},{"id":"l","name":"Lettuce","type":"vegetable","art":"lettuce","price":9,"unit":"kg","stock":12,"grower":"jaya","harvested":"today"}],"orders":[{"id":"AQP-0041","buyer":"kafe","product":"t","qty":5,"status":"new","method":"Delivery","when":"Fri 20 Nov, 10:00","address":"Jalan Mawar 3, Taman Bunga"},{"id":"AQP-0038","buyer":"mariam","product":"k","qty":10,"status":"accepted","method":"Pick up","when":"Sat 14 Nov, 09:00","address":"Kolam Ahmad"},{"id":"AQP-0036","buyer":"siti","product":"l","qty":1,"status":"accepted","method":"Delivery","when":"Thu 12 Nov, 15:00","address":"12 Jalan Melati, Taman Seri"}]};
+const money=n=>Number.isInteger(n)?n:n.toFixed(2),units=(q,u)=>q+' '+(u==='bunch'&&q>1?'bunches':u),prodOf=id=>DB.products.find(x=>x.id===id)||DB.products[0];
+const art=x=>{const a=['tilapia','catfish','kangkung','lettuce'].includes(x.art)?x.art:x.type==='fish'?'general':'leaf';return {fish:a==='tilapia',cat:a==='catfish',kk:a==='kangkung',let:a==='lettuce',gen:a==='general',other:a==='leaf'}};
+
+class Component extends DCLogic {
+state={v:'open'};
+componentDidMount(){fetch('./data.json').then(r=>r.json()).then(j=>{DB=j;this.forceUpdate()}).catch(()=>{})}
+renderVals(){const P=Object.fromEntries(DB.products.map(x=>[x.id,[x.name,x.price,x.unit,DB.growers[x.grower].farm,x.stock]]));const od=DB.orders.find(o=>o.status==='new'),pd=prodOf(od.product);const t=this.state,set=o=>this.setState(o);return {viaHome:g('from','list')==='home',viaList:g('from','list')!=='home',oid:od.id,buyer:DB.buyers[od.buyer].name,item:units(od.qty,pd.unit)+' '+pd.name,total:(od.qty*pd.price).toFixed(2),how:od.method+' · '+od.when,address:od.address,stock:units(pd.stock,pd.unit),open:t.v==='open',asking:t.v==='ask',result:{yes:'✓ Order accepted',no:'Order rejected'}[t.v]||'',go:()=>set({v:'yes'}),ask:()=>set({v:'ask'}),no:()=>set({v:'no'}),back:()=>set({v:'open'})};}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1040,
+      "h": 1500,
+      "title": "Brand and name"
+    },
+    {
+      "file": "Grower.dc.html",
+      "x": 1120,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Grower phone (T1 to T4)",
+      "is_interactive": true
+    },
+    {
+      "file": "Buyer.dc.html",
+      "x": 1590,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Buyer phone (T1, T5, T6)",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "title",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1980,
+      "text": "AquaPasar",
+      "kind": "title1"
+    },
+    {
+      "id": "growerNote",
+      "x": 1120,
+      "y": 920,
+      "w": 390,
+      "text": "Grower phone. Press Play, then try T1 register, T2 sell a product, T3 update stock and T4 accept or reject the new order.",
+      "size": 24,
+      "fill": "teal"
+    },
+    {
+      "id": "buyerNote",
+      "x": 1590,
+      "y": 920,
+      "w": 390,
+      "text": "Buyer phone. Press Play, then try T1 register, T5 search and open a product and T6 place an order.",
+      "size": 24,
+      "fill": "green"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
