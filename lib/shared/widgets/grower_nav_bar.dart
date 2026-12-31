@@ -24,55 +24,64 @@ class GrowerNavBar extends StatelessWidget {
     final barHeight = 80.0 + bottomInset;
     final sellOverlap = 24.0;
 
-    return SizedBox(
-      height: barHeight + sellOverlap,
-      child: Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.bottomCenter,
-        children: [
-          Container(
-            height: barHeight,
-            decoration: const BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.vertical(
-                top: Radius.circular(AppMetrics.radiusNavTop),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final contentWidth = (constraints.maxWidth - 16).clamp(0.0, 1000.0);
+        // Reserve proportional center space matching 10 : 13 : 10 flex ratio.
+        final centerMaxWidth = contentWidth * (13 / 33) - 8;
+
+        return SizedBox(
+          height: barHeight + sellOverlap,
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.bottomCenter,
+            children: [
+              Container(
+                height: barHeight,
+                decoration: const BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(AppMetrics.radiusNavTop),
+                  ),
+                  boxShadow: AppMetrics.navShadow,
+                ),
+                padding: EdgeInsets.fromLTRB(8, 8, 8, 12 + bottomInset),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 10,
+                      child: _GrowerNavItem(
+                        label: 'Home',
+                        iconAsset: 'assets/art/nav_home.svg',
+                        selected: currentTab == GrowerTab.home,
+                        onTap: () => onSelected(GrowerTab.home),
+                      ),
+                    ),
+                    const Spacer(flex: 13),
+                    Expanded(
+                      flex: 10,
+                      child: _GrowerNavItem(
+                        label: 'Orders',
+                        iconAsset: 'assets/art/nav_orders.svg',
+                        selected: currentTab == GrowerTab.orders,
+                        onTap: () => onSelected(GrowerTab.orders),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              boxShadow: AppMetrics.navShadow,
-            ),
-            padding: EdgeInsets.fromLTRB(8, 8, 8, 12 + bottomInset),
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 10,
-                  child: _GrowerNavItem(
-                    label: 'Home',
-                    iconAsset: 'assets/art/nav_home.svg',
-                    selected: currentTab == GrowerTab.home,
-                    onTap: () => onSelected(GrowerTab.home),
-                  ),
+              Positioned(
+                top: 0,
+                child: _SellCenterButton(
+                  selected: currentTab == GrowerTab.sell,
+                  maxWidth: centerMaxWidth.clamp(88.0, 180.0),
+                  onTap: () => onSelected(GrowerTab.sell),
                 ),
-                const Spacer(flex: 13),
-                Expanded(
-                  flex: 10,
-                  child: _GrowerNavItem(
-                    label: 'Orders',
-                    iconAsset: 'assets/art/nav_orders.svg',
-                    selected: currentTab == GrowerTab.orders,
-                    onTap: () => onSelected(GrowerTab.orders),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-          Positioned(
-            top: 0,
-            child: _SellCenterButton(
-              selected: currentTab == GrowerTab.sell,
-              onTap: () => onSelected(GrowerTab.sell),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -149,9 +158,14 @@ class _GrowerNavItem extends StatelessWidget {
 }
 
 class _SellCenterButton extends StatelessWidget {
-  const _SellCenterButton({required this.selected, required this.onTap});
+  const _SellCenterButton({
+    required this.selected,
+    required this.maxWidth,
+    required this.onTap,
+  });
 
   final bool selected;
+  final double maxWidth;
   final VoidCallback onTap;
 
   @override
@@ -162,51 +176,59 @@ class _SellCenterButton extends StatelessWidget {
       button: true,
       selected: selected,
       label: 'Sell',
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: AppColors.tealGradient,
-          borderRadius: radius,
-          boxShadow: AppMetrics.sellButtonShadow,
-          border: selected
-              ? Border.all(color: AppColors.focusRing, width: 4)
-              : null,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minWidth: 96,
+          maxWidth: maxWidth,
+          minHeight: AppMetrics.heightSellButton,
         ),
-        child: ClipRRect(
-          borderRadius: radius,
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: radius,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minWidth: 112,
-                  minHeight: AppMetrics.heightSellButton,
-                ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: AppColors.tealGradient,
+            borderRadius: radius,
+            boxShadow: AppMetrics.sellButtonShadow,
+            border: selected
+                ? Border.all(color: AppColors.focusRing, width: 4)
+                : null,
+          ),
+          child: ClipRRect(
+            borderRadius: radius,
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                onTap: onTap,
+                borderRadius: radius,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        'assets/art/nav_sell.svg',
-                        width: 22,
-                        height: 22,
-                        colorFilter: const ColorFilter.mode(
-                          AppColors.surface,
-                          BlendMode.srcIn,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          'assets/art/nav_sell.svg',
+                          width: 22,
+                          height: 22,
+                          colorFilter: const ColorFilter.mode(
+                            AppColors.surface,
+                            BlendMode.srcIn,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        'Sell',
-                        style: AppText.button.copyWith(
-                          color: AppColors.surface,
-                          fontSize: 16,
+                        const SizedBox(width: 6),
+                        Text(
+                          'Sell',
+                          maxLines: 1,
+                          style: AppText.button.copyWith(
+                            color: AppColors.surface,
+                            fontSize: 16,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

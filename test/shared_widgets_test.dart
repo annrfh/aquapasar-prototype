@@ -248,6 +248,22 @@ void main() {
         isNull,
         reason: 'Overflow at width $width',
       );
+
+      // Verify nav InkWell hit targets are >=48 dp and do not overlap Sell.
+      final homeRect = tester.getRect(
+        find.ancestor(of: find.text('Home'), matching: find.byType(InkWell)),
+      );
+      final sellRect = tester.getRect(
+        find.ancestor(of: find.text('Sell'), matching: find.byType(InkWell)),
+      );
+      final ordersRect = tester.getRect(
+        find.ancestor(of: find.text('Orders'), matching: find.byType(InkWell)),
+      );
+      expect(homeRect.height, greaterThanOrEqualTo(48));
+      expect(sellRect.height, greaterThanOrEqualTo(48));
+      expect(ordersRect.height, greaterThanOrEqualTo(48));
+      expect(homeRect.right, lessThanOrEqualTo(sellRect.left));
+      expect(sellRect.right, lessThanOrEqualTo(ordersRect.left));
     }
 
     addTearDown(tester.view.resetPhysicalSize);

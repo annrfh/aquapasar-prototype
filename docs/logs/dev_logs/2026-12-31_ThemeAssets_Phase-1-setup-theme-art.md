@@ -76,16 +76,17 @@ Implement Phase 1 tasks T1.1 through T1.6: project dependencies and app shell se
 | T1.3 Art | ✅ | Decoded 4 PNGs, exported 12 SVGs with self-contained gradients, registered `assets/art/`, created `ProductArt` and asset rendering test. Committed as `6f54143` (Checkpoint A PASSED, `828fe2e`). |
 | T1.4 Page structure | ✅ | Created `scallop_edge.dart`, `app_header.dart`, `app_card.dart`, `app_page.dart`. Committed as `dee131c`. |
 | T1.5 Controls | ✅ | Created `back_chip.dart`, `app_button.dart`, `app_text_field.dart`, `choice_chip_row.dart`, `quantity_stepper.dart`; updated `app_header.dart` to reuse `BackChip`. Committed as `c763a1d`. |
-| T1.6 Display and navigation pieces | ✅ | Created `status_chip.dart`, `product_row.dart`, `order_progress.dart`, `grower_nav_bar.dart`, `buyer_nav_bar.dart`, `state_views.dart`, and `test/shared_widgets_test.dart`. Ready for Checkpoint B. |
+| T1.6 Display and navigation pieces | ✅ | Created `status_chip.dart`, `product_row.dart`, `order_progress.dart`, `grower_nav_bar.dart`, `buyer_nav_bar.dart`, `state_views.dart`, and `test/shared_widgets_test.dart`. Committed as `df2346f`, followed by double-check geometry fixes. Ready for Checkpoint B. |
 
 ## 6. Next Steps / Known Issues
 
 - Stopped at **Phase 1 Checkpoint B** per moderator instructions. Do not start Phase 2 (`T2.1`) until the Tester Agent completes Checkpoint B QA.
+- Double-check fixes applied after `df2346f`: seamless scallop radius in `scallop_edge.dart` (no 3 px gap), proportional `LayoutBuilder` width cap + `FittedBox` on `GrowerNavBar` raised `Sell` button (no overlap at 320 dp + 1.3× text), and `minWidth: 48` on tappable `AppCard`.
 - Tester Agent focus: verify shared widgets at 320 and 430 dp wide and 1.3× text scaling, confirm all touch targets are at least 48 dp, confirm zero sample data or raw color values in `lib/shared/widgets/`, and verify offline font rendering/SVG shading visually.
 
 HANDOFF
-Last completed task: T1.6 (Phase 1 Checkpoint B reached)
-Last commit hash: see `git log -n 1` for T1.6 commit (previous: `c763a1d` T1.5)
+Last completed task: T1.6 (Phase 1 Checkpoint B reached + double-check fixes)
+Last commit hash: see `git log -n 1` (previous: `df2346f` T1.6)
 Next task: Phase 2, T2.1 (after Checkpoint B tester sign-off)
 Gate result (format / analyze / test): format pass (26 files, 7 formatted) / analyze 0 errors, 0 warnings, 1 pre-existing info (`package_names` on `pubspec.yaml:1:7`) / test 10/10 pass
 Public names added (classes, providers, routes): `AquaPasarApp`, `AppColors`, `AppText`, `AppMetrics`, `AppTheme`, `ProductArt`, `ScallopEdge`, `ScallopEdgePainter`, `AppHeader`, `AppCard`, `AppPage`, `BackChip`, `AppButton`, `AppButtonVariant`, `AppTextField`, `ChoiceChipOption`, `ChoiceChipRow`, `QuantityStepper`, `StatusChip`, `StatusChipTone`, `ProductRow`, `OrderProgress`, `OrderProgressStage`, `GrowerNavBar`, `GrowerTab`, `BuyerNavBar`, `BuyerTab`, `AppLoadingView`, `AppEmptyView`, `AppErrorView`

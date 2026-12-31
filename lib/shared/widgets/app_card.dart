@@ -43,6 +43,7 @@ class AppCard extends StatelessWidget {
           borderRadius: borderRadius,
           child: ConstrainedBox(
             constraints: const BoxConstraints(
+              minWidth: AppMetrics.touchTargetMin,
               minHeight: AppMetrics.touchTargetMin,
             ),
             child: content,
