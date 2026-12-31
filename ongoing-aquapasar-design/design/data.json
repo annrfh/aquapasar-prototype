@@ -1,0 +1,120 @@
+{
+ "growers": {
+  "ahmad": {
+   "name": "Ahmad",
+   "farm": "Kolam Ahmad",
+   "km": 8
+  },
+  "hijau": {
+   "name": "Akua Hijau",
+   "farm": "Akua Hijau Farm",
+   "km": 14
+  },
+  "jaya": {
+   "name": "Tani Jaya",
+   "farm": "Tani Air Jaya",
+   "km": 22
+  }
+ },
+ "buyers": {
+  "siti": {
+   "name": "Siti",
+   "address": "12 Jalan Melati, Taman Seri"
+  },
+  "kafe": {
+   "name": "Kafe Sudut Hijau"
+  },
+  "mariam": {
+   "name": "Puan Mariam"
+  }
+ },
+ "products": [
+  {
+   "id": "t",
+   "name": "Red tilapia",
+   "type": "fish",
+   "art": "tilapia",
+   "price": 14,
+   "unit": "kg",
+   "stock": 18,
+   "grower": "ahmad",
+   "harvested": "today"
+  },
+  {
+   "id": "k",
+   "name": "Kangkung",
+   "type": "vegetable",
+   "art": "kangkung",
+   "price": 2.5,
+   "unit": "bunch",
+   "stock": 30,
+   "grower": "ahmad",
+   "harvested": "today"
+  },
+  {
+   "id": "al",
+   "name": "Lettuce",
+   "type": "vegetable",
+   "art": "lettuce",
+   "price": 9,
+   "unit": "kg",
+   "stock": 12,
+   "grower": "ahmad",
+   "harvested": "today"
+  },
+  {
+   "id": "c",
+   "name": "Keli (catfish)",
+   "type": "fish",
+   "art": "catfish",
+   "price": 11,
+   "unit": "kg",
+   "stock": 20,
+   "grower": "hijau",
+   "harvested": "today"
+  },
+  {
+   "id": "l",
+   "name": "Lettuce",
+   "type": "vegetable",
+   "art": "lettuce",
+   "price": 9,
+   "unit": "kg",
+   "stock": 12,
+   "grower": "jaya",
+   "harvested": "today"
+  }
+ ],
+ "orders": [
+  {
+   "id": "AQP-0041",
+   "buyer": "kafe",
+   "product": "t",
+   "qty": 5,
+   "status": "new",
+   "method": "Delivery",
+   "when": "Fri 20 Nov, 10:00",
+   "address": "Jalan Mawar 3, Taman Bunga"
+  },
+  {
+   "id": "AQP-0038",
+   "buyer": "mariam",
+   "product": "k",
+   "qty": 10,
+   "status": "accepted",
+   "method": "Pick up",
+   "when": "Sat 14 Nov, 09:00",
+   "address": "Kolam Ahmad"
+  },
+  {
+   "id": "AQP-0036",
+   "buyer": "siti",
+   "product": "l",
+   "qty": 1,
+   "status": "accepted",
+   "method": "Delivery",
+   "when": "Thu 12 Nov, 15:00",
+   "address": "12 Jalan Melati, Taman Seri"
+  }
+ ]
+}
