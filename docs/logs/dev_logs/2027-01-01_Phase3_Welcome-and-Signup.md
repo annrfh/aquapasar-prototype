@@ -6,7 +6,7 @@ Save dev logs in:
 **Date and Time:** 2027-01-01 15:04
 **Agent:** GitHub Copilot (AquaPasar Developer)
 **Moderator:** Alex
-**Status:** Work in Progress — Checkpoint A follow-up required
+**Status:** Completed
 
 ## 1. Objective
 
@@ -43,9 +43,9 @@ Implement T3.1 through T3.3: welcome role selection, registration details with s
 |---|---|---|
 | T3.1 Welcome screen | ✅ | Logo, grower/buyer role cards, and account login link |
 | T3.2 Registration details | ✅ | Name/phone validation, sample code 4821, and wrong-code feedback |
-| T3.3 Registration password | ⚠️ | Registration, show/hide, and duplicate-phone handling work. Required short-password feedback is missing; see Checkpoint A QA retest. |
+| T3.3 Registration password | ✅ | Registration, short-password feedback, show/hide, and duplicate-phone handling pass the Checkpoint A retest. |
 
 ## 6. Next Steps / Known Issues
 
-- Do not proceed to T3.4 until the Checkpoint A validation-message defect is fixed and retested.
-- The QA retest verified the details and password actions remain reachable with simulated keyboard insets; Android device-level keyboard behavior remains to be spot-checked.
+- Proceed to T3.4 after the Checkpoint A retest.
+- The QA retest verified details and password actions remain reachable with simulated keyboard insets; Android device-level keyboard behavior remains to be spot-checked.

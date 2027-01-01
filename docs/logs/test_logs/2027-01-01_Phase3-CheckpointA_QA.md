@@ -36,7 +36,7 @@
 | T-03 | Grower and buyer registration | Both flows complete and route to the matching home | PASS | Widget tests |
 | T-04 | Password show/hide | Password visibility toggles in both directions | PASS | Widget test |
 | T-05 | Duplicate phone handling | Duplicate phone shows an error and a login link | PASS | Widget test |
-| T-06 | Short-password feedback | Under-six-character password shows “Use at least 6 characters.” | FAIL | Required message is absent; see BUG-01 |
+| T-06 | Short-password feedback | Under-six-character password shows “Use at least 6 characters.” | PASS | Verified after BUG-01 fix |
 | T-07 | Keyboard insets | Details and password actions can be scrolled into the visible viewport at 320 × 568 dp | PASS | Simulated 280 dp bottom inset; device keyboard not run |
 | T-08 | Router regression | Existing public, grower, buyer, and unknown-route behavior remains intact | PASS | `test/router_test.dart` |
 
@@ -54,7 +54,7 @@ flutter analyze
 **Result:**
 
 - Passed: Formatting; both signup paths; details/code validation; show/hide; duplicate-phone handling; simulated keyboard reachability; router regression.
-- Failed: One focused password-feedback assertion; full suite reports 38 passed and 1 failed.
+- Passed: Phase 3 and router tests (11 tests); full Flutter suite (39 tests).
 - `flutter analyze`: no Dart errors or warnings; one existing `package_names` info lint in `pubspec.yaml:1` (command exits non-zero).
 - Not Run: Android device/emulator keyboard and system visual check.
 
@@ -62,29 +62,7 @@ flutter analyze
 
 ## 4. Issues Found
 
-### [BUG-01] Short password has no required validation message
-
-- **Severity:** Medium
-- **Category:** Functional / UI
-- **Location:** `lib/features/auth/screens/register_password_screen.dart`
-
-**Expected:**
-
-When the password is shorter than six characters, show “Use at least 6 characters.” as specified in Phase 3 T3.3 and the password designs.
-
-**Actual:**
-
-The message is absent. “Done” is hidden for a short value, and the message is otherwise only set inside `_register`, which the screen does not allow the user to invoke with an invalid password.
-
-**Steps to Reproduce:**
-
-1. Select either account type and complete the details/code step.
-2. Enter a password shorter than six characters.
-3. Observe the password screen.
-
-**Evidence:**
-
-The widget assertion for the required message fails in `test/phase3_auth_test.dart`; the short-password UI shows no matching text. The message is explicitly specified in Phase 3 T3.3 and `Password.dc.html` / `BuyerPassword.dc.html`.
+No unresolved functional defects found. BUG-01 from the prior retest was fixed and is marked resolved below.
 
 **Non-blocking verification items:**
 
@@ -93,19 +71,19 @@ The widget assertion for the required message fails in `test/phase3_auth_test.da
 
 ## 5. Final Status
 
-**Status:** FAILED
+**Status:** CONDITIONALLY PASSED
 
 **Summary:**
 
-Both signup paths, duplicate-phone handling, password visibility, and simulated keyboard reachability pass. Checkpoint A fails because the required short-password validation message is not shown.
+Both signup paths, validation messages, duplicate-phone handling, password visibility, and simulated keyboard reachability pass. The only remaining verification item is physical Android keyboard/system visual confirmation.
 
 **Required Action:**
 
-Fix BUG-01 and return for Checkpoint A retesting before proceeding to T3.4.
+Proceed to T3.4. Spot-check keyboard behavior on an Android emulator/device when available.
 
 ## Retest History
 
-### Retest — 2027-01-01
+### Retest — 2027-01-01 (initial independent recheck)
 
 **Status:** FAILED
 
@@ -120,3 +98,19 @@ Fix BUG-01 and return for Checkpoint A retesting before proceeding to T3.4.
 **Notes:**
 
 The retest added coverage for simulated keyboard insets, password visibility, and duplicate-phone feedback. Keyboard-inset actions remain reachable; the short-password message assertion fails. Physical-device keyboard behavior remains open.
+
+### Retest — 2027-01-01 (after password feedback fix)
+
+**Status:** CONDITIONALLY PASSED
+
+**Issues Retested:**
+
+- [BUG-01] — Resolved. Under-six-character input now displays “Use at least 6 characters.”
+
+**New Issues:**
+
+- None.
+
+**Notes:**
+
+Focused Phase 3/router tests (11) and the full Flutter suite (39) pass. Simulated keyboard insets leave the details and password actions reachable. Physical Android keyboard and system visual behavior were not run.
