@@ -36,6 +36,11 @@ Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable dom
 - **Files Modified:** `lib/app/providers.dart`
 - **Impact to other modules:** Adds publish, stock-update, grower filtering, and product watch streams to the shared mock store.
 
+### T2.5 Order repository
+- **Files Created:** `lib/features/orders/data/order_repository.dart`, `lib/features/orders/data/mock_order_repository.dart`, `test/order_repository_test.dart`
+- **Files Modified:** `lib/app/providers.dart`
+- **Impact to other modules:** Adds buyer/grower order streams and atomic mock order placement, acceptance, rejection, and stock rules.
+
 ## 4. Technical Decisions & Deviations
 
 - Added focused enum types for role, product type/unit, order method/status, and `copyWith` methods on all model and draft classes.
@@ -49,6 +54,7 @@ Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable dom
 | T2.2 Store | ✅ | Seed, mock API delays/failure injection, shared store, and change streams implemented. |
 | T2.3 Auth repository | ✅ | Contract, mock implementation, Riverpod providers, and auth unit tests implemented. |
 | T2.4 Product repository | ✅ | Publish, unique IDs, grower filtering, stock floor, and failed-write behavior implemented. |
+| T2.5 Order repository | ✅ | Quantity validation, no-place stock deduction, atomic accept, pending-only decisions, repeat safety, and IDs from AQP-0042 implemented. |
 | Checkpoint A | ✅ | Tester passed T2.1-T2.3. |
 
 ## 6. Next Steps / Known Issues
@@ -60,7 +66,7 @@ HANDOFF
 Last completed task: T2.4
 Last commit hash: pending T2.4 commit
 Next task: T2.5
-Gate result (format / analyze / test): format pass / analyze 0 errors, 0 warnings, 1 pre-existing info / 23 tests pass
+Gate result (format / analyze / test): format pass / analyze 0 errors, 0 warnings, 1 pre-existing info / 26 tests pass
 Public names added (classes, providers, routes): Role, UserAccount, RegistrationDraft, ProductType, ProductUnit, Product, ProductDraft, OrderMethod, OrderStatus, Order, OrderDraft, formatMoney, formatUnitQuantity, formatHarvestedDate, formatScheduledDate, MockApi, MockApiException, MockStore, seedAccounts, seedProducts, seedOrders, AuthErrorCode, AuthException, AuthRepository, MockAuthRepository, mockStoreProvider, authRepositoryProvider, ProductRepository, MockProductRepository, productRepositoryProvider
 Deviations from plan: None
 Open problems: None

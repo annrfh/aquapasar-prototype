@@ -5,6 +5,8 @@ import '../features/auth/data/auth_repository.dart';
 import '../features/auth/data/mock_auth_repository.dart';
 import '../features/market/data/mock_product_repository.dart';
 import '../features/market/data/product_repository.dart';
+import '../features/orders/data/mock_order_repository.dart';
+import '../features/orders/data/order_repository.dart';
 
 final mockStoreProvider = Provider<MockStore>((ref) => MockStore());
 
@@ -14,4 +16,8 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 
 final productRepositoryProvider = Provider<ProductRepository>((ref) {
   return MockProductRepository(ref.watch(mockStoreProvider));
+});
+
+final orderRepositoryProvider = Provider<OrderRepository>((ref) {
+  return MockOrderRepository(ref.watch(mockStoreProvider));
 });
