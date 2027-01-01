@@ -52,9 +52,9 @@ flutter test
 **Result:**
 
 - Passed: Formatting check (43 files, 0 changed); Flutter test suite (20 tests).
-- Failed: None.
+- Failed: No test failures. `flutter analyze` exited 1 solely because of the existing informational `package_names` diagnostic; there were no analyzer errors or warnings.
 - Not Run: None.
-- Analysis note: `flutter analyze` reported 0 errors, 0 warnings, and 1 informational `package_names` lint. Its process exited 1 because of that info-level diagnostic; the development log identifies this lint as pre-existing.
+- Analysis note: The development log identifies this lint as pre-existing.
 
 **Coverage:** Full existing Flutter test suite, including authentication, mock store, and model tests.
 
