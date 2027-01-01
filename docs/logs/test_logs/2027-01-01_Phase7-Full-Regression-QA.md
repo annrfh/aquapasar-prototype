@@ -1,0 +1,158 @@
+# Test Log: Phase 7 Full Regression and Release Check
+
+**Date:** 2027-01-01
+**Tester:** GitHub Copilot (Copilot SDK)
+**Moderator:** Alex
+**Phase:** Phase 7 - Acceptance and audit
+**Task / Implementation:** T7.1 visual pass, T7.2 audit, T7.3 release check
+
+---
+
+## 1. Scope
+
+**Requirements Tested:**
+
+- Full regression across the existing unit and widget suite.
+- Static analysis for errors and warnings.
+- No placeholder controls, TODO markers, Firebase SDK calls, or protected/read-only file changes.
+- Existing visual acceptance matrix covers all 19 core screens at 390 dp with 320 dp, 430 dp, and 1.3x text spot checks.
+- README provides run steps and demo accounts.
+- Cross-role round-trip integration source remains executable only on a supported integration target.
+- Debug APK build release gate.
+
+**References:**
+
+- `docs/plans/WEB_TO_FLUTTER_PLAN.md`, Phase 7 T7.1-T7.3
+- `docs/plans/ACCEPTANCE.md`
+- `docs/logs/dev_logs/2027-01-01_Phase7-T7.1-Visual-Pass.md`
+- `docs/logs/dev_logs/2027-01-01_Phase7-T7.3-Release-Check.md`
+- `docs/logs/audit_logs/2027-01-01_AUDIT_Phase7-Release-Audit.md`
+- `integration_test/order_round_trip_test.dart`
+
+---
+
+## 2. Test Results
+
+| ID | Test / Scenario | Expected Result | Status | Notes |
+|---|---|---|---|---|
+| T7-01 | Full unit/widget suite | All tests pass | PASS | 72/72 tests passed. |
+| T7-02 | Static analysis | No errors or warnings | PASS | One existing package-name info remains in `pubspec.yaml:1`; no errors or warnings. |
+| T7-03 | Visual 390 dp matrix | All 19 core screens map to approved references | PASS | Acceptance matrix records all 19 screens. |
+| T7-04 | 320 dp and 430 dp spot checks | Shared layouts remain usable | PASS | Existing shared-widget tests cover 320 and 430 dp rendering. |
+| T7-05 | 1.3x text scaling | Controls and content remain reachable | PASS | Existing accessibility/keyboard and text-scaling coverage remains. |
+| T7-06 | Placeholder/dead-control audit | No placeholder or TODO behavior remains | PASS | Repository scan found no matching placeholder/TODO markers. |
+| T7-07 | Firebase boundary audit | Mock prototype has no Firebase calls | PASS | No Firebase dependencies or imports found under `lib/` or `pubspec.yaml`. |
+| T7-08 | Protected/read-only files | Protected and design files untouched | PASS | Git diff/status showed no changed files. |
+| T7-09 | README release documentation | Run and demo account instructions exist | PASS | README includes Flutter run, APK, and demo accounts. |
+| T7-10 | Cross-role Windows integration | Acceptance/rejection round trips execute | BLOCKED | Windows desktop integration cannot start because this project has no Windows desktop runner. |
+| T7-11 | Android integration target | Device journeys execute on Android | BLOCKED | No Android emulator or connected Android device is available. |
+| T7-12 | Debug APK build | APK builds successfully | BLOCKED | Build failed because the repository D: drive ran out of disk space. |
+
+---
+
+## 3. Automated Testing
+
+**Tests Run:**
+
+```text
+flutter analyze
+flutter test
+flutter test -d windows integration_test/order_round_trip_test.dart
+flutter build apk --debug
+git --no-pager diff --name-only
+git --no-pager status --porcelain=v1
+```
+
+**Result:**
+
+- Passed: 72 unit/widget tests.
+- Static analysis: 1 package-name style info; no errors or warnings.
+- Integration: blocked; no Windows desktop project and no Android target.
+- APK: blocked by insufficient disk space.
+- Worktree: no modified, protected, or read-only files.
+
+**Coverage:** Full unit/widget regression, 19-screen visual acceptance matrix, responsive widget coverage, route guards, mock authentication, mock product/stock/order state, repeat decisions, and audit boundaries.
+
+---
+
+## 4. Issues Found
+
+### ENV-01 No Android integration target
+
+- **Severity:** Low
+- **Category:** Other
+- **Location:** Environment / `integration_test/order_round_trip_test.dart`
+
+**Expected:**
+
+The cross-role accept/reject round trips execute on an Android emulator or device.
+
+**Actual:**
+
+Only Windows desktop, Chrome, and Edge targets are available. No Android emulator or device is connected.
+
+**Evidence:**
+
+`flutter devices` listed Windows, Chrome, and Edge only.
+
+---
+
+### ENV-02 Windows integration runner unavailable
+
+- **Severity:** Low
+- **Category:** Other
+- **Location:** Environment / Windows target
+
+**Expected:**
+
+The round-trip integration suite may execute on an available integration-capable target.
+
+**Actual:**
+
+Execution failed to start because the repository has no Windows desktop project configured.
+
+**Evidence:**
+
+Flutter reported: `No Windows desktop project configured.`
+
+---
+
+### ENV-03 Debug APK build blocked by disk exhaustion
+
+- **Severity:** Medium
+- **Category:** Other
+- **Location:** Android build / repository D: drive
+
+**Expected:**
+
+`flutter build apk --debug` produces `build/app/outputs/flutter-apk/app-debug.apk`.
+
+**Actual:**
+
+The Gradle merge task failed with `There is not enough space on the disk`.
+
+**Evidence:**
+
+The build failed during `:app:mergeDebugNativeLibs`; Gradle also could not write `executionHistory.bin` because the disk was full.
+
+---
+
+## 5. Final Status
+
+**Status:** CONDITIONALLY PASSED
+
+**Summary:**
+
+Phase 7 implementation code passes the complete unit/widget suite and the visual/documentation/audit gates. Static analysis has only the pre-existing package-name style info. The Android integration journeys and debug APK are not fully verified because the environment has no Android target and the D: drive is exhausted.
+
+**Required Action:**
+
+Run `flutter test integration_test/order_round_trip_test.dart` on Android and `flutter build apk --debug` after freeing sufficient disk space. No production code fix is currently required.
+
+---
+
+# Retest History
+
+## Retest - 2027-01-01
+
+**Status:** Not applicable
