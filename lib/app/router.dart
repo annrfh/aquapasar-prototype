@@ -20,6 +20,8 @@ import '../features/orders/screens/order_sent_screen.dart';
 import '../features/orders/screens/my_orders_screen.dart';
 import '../features/stall/screens/grower_home_screen.dart';
 import '../features/stall/screens/sell_screen.dart';
+import '../features/stall/screens/review_screen.dart';
+import '../features/stall/screens/published_screen.dart';
 import 'providers.dart';
 import 'routes.dart';
 import 'shells.dart';
@@ -106,13 +108,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.growerSellReview,
-                builder: (_, _) =>
-                    const PlaceholderScreen('Review and publish'),
+                builder: (_, state) {
+                  final draft = state.extra is ProductDraft
+                      ? state.extra! as ProductDraft
+                      : null;
+                  if (draft == null) {
+                    return const PlaceholderScreen('Review and publish');
+                  }
+                  return ReviewScreen(draft: draft);
+                },
               ),
               GoRoute(
                 path: AppRoutes.growerSellPublished,
-                builder: (_, state) => PlaceholderScreen(
-                  'Published ${state.pathParameters['productId']}',
+                builder: (_, state) => PublishedScreen(
+                  productId: state.pathParameters['productId']!,
                 ),
               ),
               GoRoute(
