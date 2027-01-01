@@ -127,10 +127,10 @@ class _RegisterPasswordScreenState
               setState(() => _obscurePassword = !_obscurePassword);
             },
           ),
-          if (_errorText != null) ...[
+          if (_errorText != null || !_passwordValid) ...[
             const SizedBox(height: 12),
             Text(
-              _errorText!,
+              _errorText ?? 'Use at least 6 characters.',
               textAlign: TextAlign.center,
               style: AppText.bodyBold.copyWith(color: AppColors.errorText),
             ),
