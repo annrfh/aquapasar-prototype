@@ -1,0 +1,147 @@
+import 'package:aqua_pasar__flutter_app/app/providers.dart';
+import 'package:aqua_pasar__flutter_app/core/mock/mock_api.dart';
+import 'package:aqua_pasar__flutter_app/core/mock/mock_store.dart';
+import 'package:aqua_pasar__flutter_app/features/orders/data/mock_order_repository.dart';
+import 'package:aqua_pasar__flutter_app/features/orders/models/order.dart';
+import 'package:aqua_pasar__flutter_app/features/orders/models/order_draft.dart';
+import 'package:aqua_pasar__flutter_app/features/orders/screens/checkout_screen.dart';
+import 'package:aqua_pasar__flutter_app/features/orders/screens/my_orders_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+Future<MockStore> _pumpCheckout(WidgetTester tester, OrderDraft draft) async {
+  final store = MockStore(
+    api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+  );
+  store.setSession(
+    store.accounts.firstWhere((account) => account.role.name == 'buyer'),
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [mockStoreProvider.overrideWithValue(store)],
+      child: MaterialApp(home: CheckoutScreen(draft: draft)),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 100));
+  await tester.pump();
+  return store;
+}
+
+Future<MockStore> _pumpMyOrders(WidgetTester tester) async {
+  final store = MockStore(
+    api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+  );
+  store.setSession(
+    store.accounts.firstWhere((account) => account.role.name == 'buyer'),
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [mockStoreProvider.overrideWithValue(store)],
+      child: const MaterialApp(home: MyOrdersScreen()),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 100));
+  await tester.pump();
+  return store;
+}
+
+OrderDraft _draft({int qty = 2}) {
+  return OrderDraft(
+    buyerId: 'siti',
+    productId: 't',
+    qty: qty,
+    unitPrice: 14,
+    method: OrderMethod.delivery,
+    address: '12 Jalan Melati, Taman Seri',
+  );
+}
+
+void main() {
+  test('browse to order appears in the buyer order repository', () async {
+    final store = MockStore(
+      api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+    );
+    final repository = MockOrderRepository(store);
+
+    final order = await repository.place(_draft());
+
+    expect(order.buyerId, 'siti');
+    expect(order.productId, 't');
+    expect(order.qty, 2);
+    expect(store.orders.where((item) => item.id == order.id), hasLength(1));
+  });
+
+  testWidgets('failed write shows retry and keeps the checkout draft', (
+    tester,
+  ) async {
+    final store = await _pumpCheckout(tester, _draft());
+    final initialCount = store.orders
+        .where((order) => order.buyerId == 'siti')
+        .length;
+    store.api.failNext('orders.place');
+
+    await tester.tap(find.text('✓ Send order'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump();
+
+    expect(
+      store.orders.where((order) => order.buyerId == 'siti').length,
+      initialCount,
+    );
+    expect(
+      find.text('Could not send the order. Please try again.'),
+      findsOneWidget,
+    );
+    expect(find.text('2 kg'), findsOneWidget);
+  });
+
+  testWidgets('stock changed below draft quantity blocks sending', (
+    tester,
+  ) async {
+    final store = MockStore(
+      api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+    );
+    store.setSession(
+      store.accounts.firstWhere((account) => account.role.name == 'buyer'),
+    );
+    final tilapia = store.findProduct('t')!;
+    store.replaceProduct(tilapia.copyWith(stock: 1));
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [mockStoreProvider.overrideWithValue(store)],
+        child: MaterialApp(home: CheckoutScreen(draft: _draft(qty: 2))),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump();
+
+    await tester.tap(find.text('✓ Send order'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump();
+
+    expect(store.orders.where((order) => order.buyerId == 'siti').length, 1);
+    expect(
+      find.text('The available stock changed. Please change your quantity.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('new order appears newest in My orders', (tester) async {
+    final store = await _pumpMyOrders(tester);
+    final repository = MockOrderRepository(store);
+    await repository.place(_draft());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump();
+
+    expect(find.text('2 orders'), findsOneWidget);
+    expect(find.text('Red tilapia'), findsWidgets);
+  });
+}
