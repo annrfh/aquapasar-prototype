@@ -8,6 +8,7 @@ import 'package:aqua_pasar__flutter_app/features/market/data/mock_product_reposi
 import 'package:aqua_pasar__flutter_app/features/orders/models/order.dart';
 import 'package:aqua_pasar__flutter_app/features/orders/models/order_draft.dart';
 import 'package:aqua_pasar__flutter_app/features/orders/screens/grower_orders_screen.dart';
+import 'package:aqua_pasar__flutter_app/features/orders/screens/grower_order_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -113,5 +114,39 @@ void main() {
 
     controller.dispose();
     rejectController.dispose();
+  });
+
+  testWidgets('grower order detail shows unscheduled time fallback', (
+    tester,
+  ) async {
+    final store = MockStore(
+      api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+    );
+    store.setSession(
+      store.accounts.firstWhere((account) => account.id == 'ahmad'),
+    );
+    final orders = MockOrderRepository(store);
+    final placed = await orders.place(
+      const OrderDraft(
+        idempotencyKey: 'phase6-unscheduled',
+        buyerId: 'siti',
+        productId: 't',
+        qty: 2,
+        unitPrice: 14,
+        method: OrderMethod.delivery,
+        address: '12 Jalan Melati, Taman Seri',
+      ),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [mockStoreProvider.overrideWithValue(store)],
+        child: MaterialApp(home: GrowerOrderScreen(orderId: placed.id)),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(find.text('Time to be arranged'), findsOneWidget);
   });
 }

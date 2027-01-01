@@ -154,13 +154,13 @@ class _GrowerOrderScreenState extends ConsumerState<GrowerOrderScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(order.address, style: AppText.body),
-                    if (order.scheduledAt != null) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        formatScheduledDate(order.scheduledAt!),
-                        style: AppText.body,
-                      ),
-                    ],
+                    const SizedBox(height: 6),
+                    Text(
+                      order.scheduledAt == null
+                          ? 'Time to be arranged'
+                          : formatScheduledDate(order.scheduledAt!),
+                      style: AppText.body,
+                    ),
                     const SizedBox(height: 6),
                     Text('Cash on receipt', style: AppText.bodyBold),
                   ],
