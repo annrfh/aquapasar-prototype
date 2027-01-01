@@ -91,4 +91,19 @@ No blocking code fix is identified. Complete an Android visual comparison of bun
 
 # Retest History
 
-No Checkpoint B retest has been performed.
+## Retest — 2027-01-01
+
+**Status:** CONDITIONALLY PASSED
+
+**Issues Retested:**
+
+- Android device availability / app startup — Resolved; the moderator launched the app on a physical Android device and reported that it ran well.
+- Android visual review of shared widgets — Partially resolved; the app launch was confirmed, but the current home screen only displays `AquaPasar`, so the shared widgets, fonts in widget context, SVG shading, and compact labels could not be visually reviewed.
+
+**New Issues:**
+
+- None reported.
+
+**Notes:**
+
+The supplied device output showed app startup and Android/MIUI platform diagnostics, with no Flutter exception reported. This confirms device launch only; it does not replace the pending visual comparison of shared widgets against the design references.
