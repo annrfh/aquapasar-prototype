@@ -8,6 +8,7 @@ abstract final class AppMotion {
   static const pressDuration = Duration(milliseconds: 110);
   static const fishCycle = Duration(seconds: 3);
   static const pulseHalfCycle = Duration(milliseconds: 900);
+  static const plantCycle = Duration(seconds: 4);
 
   static bool isEnabled(BuildContext context) =>
       !MediaQuery.of(context).disableAnimations;
@@ -127,6 +128,72 @@ class _SwimmingFishState extends State<SwimmingFish>
             child: child,
           ),
         );
+      },
+    );
+  }
+}
+
+enum PlantMotionStyle { sway, breathe }
+
+class PlantMotion extends StatefulWidget {
+  const PlantMotion({super.key, required this.style, required this.child});
+
+  final PlantMotionStyle style;
+  final Widget child;
+
+  @override
+  State<PlantMotion> createState() => _PlantMotionState();
+}
+
+class _PlantMotionState extends State<PlantMotion>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: AppMotion.plantCycle,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncAnimation();
+  }
+
+  void _syncAnimation() {
+    if (AppMotion.isEnabled(context)) {
+      if (!_controller.isAnimating) _controller.repeat();
+    } else if (_controller.isAnimating) {
+      _controller
+        ..stop()
+        ..value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!AppMotion.isEnabled(context)) return widget.child;
+    return AnimatedBuilder(
+      animation: _controller,
+      child: widget.child,
+      builder: (context, child) {
+        final wave = math.sin(_controller.value * math.pi * 2);
+        return switch (widget.style) {
+          PlantMotionStyle.sway => Transform.rotate(
+            alignment: Alignment.bottomCenter,
+            angle: wave * 0.035,
+            child: child,
+          ),
+          PlantMotionStyle.breathe => Transform.scale(
+            alignment: Alignment.bottomCenter,
+            scale: 1 + wave * 0.025,
+            child: child,
+          ),
+        };
       },
     );
   }

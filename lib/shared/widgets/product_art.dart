@@ -59,6 +59,7 @@ class ProductArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final path = assetPathFor(artKey, isFish: isFish);
+    final normalizedKey = artKey.trim().toLowerCase();
     final art = path.endsWith('.svg')
         ? SvgPicture.asset(
             path,
@@ -76,6 +77,16 @@ class ProductArt extends StatelessWidget {
           );
     if (isFish && AppMotion.isEnabled(context)) {
       return SwimmingFish(child: art);
+    }
+    if (AppMotion.isEnabled(context)) {
+      final motion = switch (normalizedKey) {
+        'kangkung' => PlantMotionStyle.sway,
+        'lettuce' => PlantMotionStyle.breathe,
+        _ => null,
+      };
+      if (motion != null) {
+        return PlantMotion(style: motion, child: art);
+      }
     }
     return art;
   }

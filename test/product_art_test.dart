@@ -1,5 +1,5 @@
-import 'package:aqua_pasar__flutter_app/shared/widgets/product_art.dart';
 import 'package:aqua_pasar__flutter_app/core/theme/app_motion.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/product_art.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -117,4 +117,36 @@ void main() {
     );
     expect(find.byType(SwimmingFish), findsNothing);
   });
+
+  testWidgets(
+    'Kangkung sways and lettuce breathes with reduced motion support',
+    (WidgetTester tester) async {
+      const plants = [
+        ProductArt(artKey: 'kangkung', width: 48, height: 48),
+        ProductArt(artKey: 'lettuce', width: 48, height: 48),
+      ];
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: Column(children: plants)),
+        ),
+      );
+      final styles = tester
+          .widgetList<PlantMotion>(find.byType(PlantMotion))
+          .map((motion) => motion.style)
+          .toList();
+      expect(styles, [PlantMotionStyle.sway, PlantMotionStyle.breathe]);
+      await tester.pump(AppMotion.plantCycle);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(disableAnimations: true),
+            child: Scaffold(body: Column(children: plants)),
+          ),
+        ),
+      );
+      expect(find.byType(PlantMotion), findsNothing);
+    },
+  );
 }
