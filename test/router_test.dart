@@ -91,6 +91,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Buyer'), findsOneWidget);
-    expect(find.text('Buyer market'), findsWidgets);
+    expect(find.text('Fresh today, Siti'), findsOneWidget);
   });
 }

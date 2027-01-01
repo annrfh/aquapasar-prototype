@@ -117,7 +117,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
-    expect(find.text('Buyer market'), findsWidgets);
+    expect(find.text('Fresh today, Siti Buyer'), findsOneWidget);
   });
 
   testWidgets('duplicate phone shows the login option', (tester) async {

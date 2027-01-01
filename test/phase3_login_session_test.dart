@@ -59,7 +59,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(store.session?.id, 'siti');
-    expect(find.text('Buyer market'), findsWidgets);
+    expect(find.text('Fresh today, Siti'), findsOneWidget);
   });
 
   testWidgets('wrong password shows inline error and retains entered values', (
