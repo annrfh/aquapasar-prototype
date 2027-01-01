@@ -2,7 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/models/role.dart';
+import '../features/auth/models/registration_draft.dart';
 import '../features/auth/models/user_account.dart';
+import '../features/auth/screens/register_details_screen.dart';
+import '../features/auth/screens/register_password_screen.dart';
+import '../features/auth/screens/welcome_screen.dart';
 import 'providers.dart';
 import 'routes.dart';
 import 'shells.dart';
@@ -39,7 +43,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: AppRoutes.welcome,
-        builder: (_, _) => const PlaceholderScreen('Welcome'),
+        builder: (_, _) => const WelcomeScreen(),
       ),
       GoRoute(
         path: AppRoutes.login,
@@ -47,15 +51,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.registerDetails,
-        builder: (_, state) => PlaceholderScreen(
-          'Register ${state.pathParameters['role']} details',
-        ),
+        builder: (_, state) {
+          final role = state.pathParameters['role'] == 'grower'
+              ? Role.grower
+              : Role.buyer;
+          return RegisterDetailsScreen(role: role);
+        },
       ),
       GoRoute(
         path: AppRoutes.registerPassword,
-        builder: (_, state) => PlaceholderScreen(
-          'Register ${state.pathParameters['role']} password',
-        ),
+        builder: (_, state) {
+          final role = state.pathParameters['role'] == 'grower'
+              ? Role.grower
+              : Role.buyer;
+          final draft = state.extra is RegistrationDraft
+              ? state.extra! as RegistrationDraft
+              : RegistrationDraft(role: role, name: '', phone: '');
+          return RegisterPasswordScreen(draft: draft);
+        },
       ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, navigationShell) =>
