@@ -7,6 +7,9 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: AquaPasarApp()));
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('Welcome'), findsWidgets);
+    expect(find.text('Who are you?'), findsOneWidget);
+    expect(find.text('I am a grower'), findsOneWidget);
+    expect(find.text('I am a buyer'), findsOneWidget);
+    expect(find.text('I already have an account'), findsOneWidget);
   });
 }
