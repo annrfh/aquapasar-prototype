@@ -21,6 +21,11 @@ Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable dom
 - **Files Modified:** None
 - **Impact to other modules:** Establishes the shared immutable domain contracts and formatting helpers required by mock repositories and later UI phases.
 
+### T2.2 Store
+- **Files Created:** `lib/core/mock/mock_api.dart`, `lib/core/mock/mock_store.dart`, `lib/core/mock/seed.dart`, `test/mock_store_test.dart`
+- **Files Modified:** None
+- **Impact to other modules:** Adds the shared in-memory store, seeded accounts/products/orders, delayed mock API operations, and committed-change streams.
+
 ## 4. Technical Decisions & Deviations
 
 - Added focused enum types for role, product type/unit, order method/status, and `copyWith` methods on all model and draft classes.
@@ -31,7 +36,7 @@ Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable dom
 | Deliverable | Completion | Description |
 |---|---|---|
 | T2.1 Models and formatters | ✅ | Model contracts and formatters implemented with copy-with support and focused tests. |
-| T2.2 Store | ⏳ | Pending. |
+| T2.2 Store | ✅ | Seed, mock API delays/failure injection, shared store, and change streams implemented. |
 | T2.3 Auth repository | ⏳ | Pending. |
 | Checkpoint A | ⏳ | Pending seed/auth verification. |
 
@@ -41,10 +46,10 @@ Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable dom
 - **Known issues:** None.
 
 HANDOFF
-Last completed task: T2.1
-Last commit hash: pending T2.1 commit
-Next task: T2.2
-Gate result (format / analyze / test): format pass / analyze 0 errors, 0 warnings, 1 pre-existing info / 12 tests pass
+Last completed task: T2.2
+Last commit hash: pending T2.2 commit
+Next task: T2.3
+Gate result (format / analyze / test): format pass / analyze 0 errors, 0 warnings, 1 pre-existing info / 15 tests pass
 Public names added (classes, providers, routes): Role, UserAccount, RegistrationDraft, ProductType, ProductUnit, Product, ProductDraft, OrderMethod, OrderStatus, Order, OrderDraft, formatMoney, formatUnitQuantity, formatHarvestedDate, formatScheduledDate
 Deviations from plan: None
 Open problems: None
