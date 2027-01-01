@@ -61,13 +61,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Grower'), findsOneWidget);
-    expect(find.text('Grower home'), findsWidgets);
+    expect(find.text('Good morning, Ahmad'), findsOneWidget);
 
     final context = tester.element(find.byType(AquaPasarApp));
     final router = ProviderScope.containerOf(context).read(appRouterProvider);
     router.go(AppRoutes.buyerMarket);
     await tester.pumpAndSettle();
-    expect(find.text('Grower home'), findsWidgets);
+    expect(find.text('Good morning, Ahmad'), findsOneWidget);
 
     router.go('/not-a-registered-route');
     await tester.pumpAndSettle();
