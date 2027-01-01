@@ -1,17 +1,20 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/theme/app_theme.dart';
+import 'router.dart';
 
-class AquaPasarApp extends StatelessWidget {
+class AquaPasarApp extends ConsumerWidget {
   const AquaPasarApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(appRouterProvider);
+    return MaterialApp.router(
       title: 'AquaPasar',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const Scaffold(body: Center(child: Text('AquaPasar'))),
+      routerConfig: router,
     );
   }
 }

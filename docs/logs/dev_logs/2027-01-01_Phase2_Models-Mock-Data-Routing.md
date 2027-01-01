@@ -7,7 +7,7 @@
 
 ## 1. Objective
 
-Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable domain models and formatters, seed-backed mock state, and a mock authentication repository with Riverpod providers.
+Implement Phase 2 tasks T2.1 through T2.6, ending at Checkpoint B: domain models and formatters, seed-backed mock state, repositories, and role-aware routing.
 
 ## 2. Reference Documents
 
@@ -41,6 +41,11 @@ Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable dom
 - **Files Modified:** `lib/app/providers.dart`
 - **Impact to other modules:** Adds buyer/grower order streams and atomic mock order placement, acceptance, rejection, and stock rules.
 
+### T2.6 Router and shells
+- **Files Created:** `lib/app/routes.dart`, `lib/app/router.dart`, `lib/app/shells.dart`, `test/router_test.dart`
+- **Files Modified:** `lib/app/app.dart`, `lib/app/providers.dart`, `test/widget_test.dart`
+- **Impact to other modules:** `AquaPasarApp` now uses `GoRouter`; signed-out and wrong-role navigation is guarded, role shell placeholders are registered, and unknown routes show a fallback screen.
+
 ## 4. Technical Decisions & Deviations
 
 - Added focused enum types for role, product type/unit, order method/status, and `copyWith` methods on all model and draft classes.
@@ -55,19 +60,21 @@ Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable dom
 | T2.3 Auth repository | ✅ | Contract, mock implementation, Riverpod providers, and auth unit tests implemented. |
 | T2.4 Product repository | ✅ | Publish, unique IDs, grower filtering, stock floor, and failed-write behavior implemented. |
 | T2.5 Order repository | ✅ | Quantity validation, no-place stock deduction, atomic accept, pending-only decisions, repeat safety, and IDs from AQP-0042 implemented. |
+| T2.6 Router and shells | ✅ | Planned role routes, placeholders, unknown-route screen, session redirect, and role guards implemented. |
 | Checkpoint A | ✅ | Tester passed T2.1-T2.3. |
+| Checkpoint B | ⏳ | Developer gate passed; awaiting Tester checkpoint sign-off. |
 
 ## 6. Next Steps / Known Issues
 
-- Continue T2.5 and T2.6, then stop at Checkpoint B for Tester QA.
+- T2.6 committed separately, then stop at Checkpoint B for Tester QA.
 - **Known issues:** The package-name lint is pre-existing and remains informational.
 
 HANDOFF
-Last completed task: T2.4
-Last commit hash: pending T2.4 commit
-Next task: T2.5
-Gate result (format / analyze / test): format pass / analyze 0 errors, 0 warnings, 1 pre-existing info / 26 tests pass
-Public names added (classes, providers, routes): Role, UserAccount, RegistrationDraft, ProductType, ProductUnit, Product, ProductDraft, OrderMethod, OrderStatus, Order, OrderDraft, formatMoney, formatUnitQuantity, formatHarvestedDate, formatScheduledDate, MockApi, MockApiException, MockStore, seedAccounts, seedProducts, seedOrders, AuthErrorCode, AuthException, AuthRepository, MockAuthRepository, mockStoreProvider, authRepositoryProvider, ProductRepository, MockProductRepository, productRepositoryProvider
+Last completed task: T2.6
+Last commit hash: pending T2.6 commit
+Next task: Checkpoint B tester verification
+Gate result (format / analyze / test): format pass / analyze 0 errors, 0 warnings, 1 pre-existing info / 29 tests pass
+Public names added (classes, providers, routes): Role, UserAccount, RegistrationDraft, ProductType, ProductUnit, Product, ProductDraft, OrderMethod, OrderStatus, Order, OrderDraft, formatMoney, formatUnitQuantity, formatHarvestedDate, formatScheduledDate, MockApi, MockApiException, MockStore, seedAccounts, seedProducts, seedOrders, AuthErrorCode, AuthException, AuthRepository, MockAuthRepository, mockStoreProvider, authRepositoryProvider, ProductRepository, MockProductRepository, productRepositoryProvider, OrderRepository, MockOrderRepository, orderRepositoryProvider, AppRoutes, AppRouterProvider, GrowerShell, BuyerShell, roleGuardLocation
 Deviations from plan: None
 Open problems: None
 Files half-edited (should be none): None

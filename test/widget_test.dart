@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('App launches with AquaPasar title', (WidgetTester tester) async {
+  testWidgets('App launches at the welcome route', (WidgetTester tester) async {
     await tester.pumpWidget(const ProviderScope(child: AquaPasarApp()));
+    await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('AquaPasar'), findsOneWidget);
+    expect(find.text('Welcome'), findsWidgets);
   });
 }
