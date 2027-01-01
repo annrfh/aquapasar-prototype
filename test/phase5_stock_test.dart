@@ -174,4 +174,39 @@ void main() {
     expect(find.text('Update stock'), findsOneWidget);
     expect(find.text('Red tilapia'), findsOneWidget);
   });
+
+  testWidgets('Checkpoint B: stock save reaches the buyer Market', (
+    tester,
+  ) async {
+    final store = MockStore(
+      api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+    );
+    store.setSession(store.accounts.first);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [mockStoreProvider.overrideWithValue(store)],
+        child: const AquaPasarApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(AquaPasarApp));
+    final router = ProviderScope.containerOf(context).read(appRouterProvider);
+    router.push(AppRoutes.growerStock.replaceAll(':productId', 't'));
+    await tester.pumpAndSettle();
+
+    await _tapVisible(tester, 'Mark as sold out');
+    await _tapVisible(tester, 'Save');
+
+    expect(store.findProduct('t')!.stock, 0);
+
+    store.setSession(
+      store.accounts.firstWhere((account) => account.role.name == 'buyer'),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Fresh today, Siti'), findsOneWidget);
+    expect(find.text('Red tilapia'), findsOneWidget);
+    expect(find.text('Sold out'), findsOneWidget);
+  });
 }
