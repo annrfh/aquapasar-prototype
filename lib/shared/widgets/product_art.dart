@@ -1,6 +1,8 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_motion.dart';
+
 /// Resolves an AquaPasar product `art` key (and fallback type) to a bundled
 /// PNG or SVG asset widget.
 ///
@@ -57,22 +59,24 @@ class ProductArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final path = assetPathFor(artKey, isFish: isFish);
-    if (path.endsWith('.svg')) {
-      return SvgPicture.asset(
-        path,
-        width: width,
-        height: height,
-        fit: fit,
-        semanticsLabel: semanticLabel,
-      );
+    final art = path.endsWith('.svg')
+        ? SvgPicture.asset(
+            path,
+            width: width,
+            height: height,
+            fit: fit,
+            semanticsLabel: semanticLabel,
+          )
+        : Image.asset(
+            path,
+            width: width,
+            height: height,
+            fit: fit,
+            semanticLabel: semanticLabel,
+          );
+    if (isFish && AppMotion.isEnabled(context)) {
+      return SwimmingFish(child: art);
     }
-
-    return Image.asset(
-      path,
-      width: width,
-      height: height,
-      fit: fit,
-      semanticLabel: semanticLabel,
-    );
+    return art;
   }
 }

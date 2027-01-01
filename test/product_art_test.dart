@@ -1,4 +1,5 @@
 import 'package:aqua_pasar__flutter_app/shared/widgets/product_art.dart';
+import 'package:aqua_pasar__flutter_app/core/theme/app_motion.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -51,29 +52,32 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: Column(
-              children: [
-                const ProductArt(artKey: 'tilapia', width: 48, height: 48),
-                const ProductArt(artKey: 'kangkung', width: 48, height: 48),
-                const ProductArt(artKey: 'lettuce', width: 48, height: 48),
-                const ProductArt(artKey: 'catfish', width: 48, height: 48),
-                const ProductArt(
-                  artKey: 'patin',
-                  isFish: true,
-                  width: 48,
-                  height: 48,
-                ),
-                const ProductArt(
-                  artKey: 'spinach',
-                  isFish: false,
-                  width: 48,
-                  height: 48,
-                ),
-                for (final path in svgAssets)
-                  SvgPicture.asset(path, width: 24, height: 24),
-              ],
+        home: MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: Scaffold(
+            body: SingleChildScrollView(
+              child: Column(
+                children: [
+                  const ProductArt(artKey: 'tilapia', width: 48, height: 48),
+                  const ProductArt(artKey: 'kangkung', width: 48, height: 48),
+                  const ProductArt(artKey: 'lettuce', width: 48, height: 48),
+                  const ProductArt(artKey: 'catfish', width: 48, height: 48),
+                  const ProductArt(
+                    artKey: 'patin',
+                    isFish: true,
+                    width: 48,
+                    height: 48,
+                  ),
+                  const ProductArt(
+                    artKey: 'spinach',
+                    isFish: false,
+                    width: 48,
+                    height: 48,
+                  ),
+                  for (final path in svgAssets)
+                    SvgPicture.asset(path, width: 24, height: 24),
+                ],
+              ),
             ),
           ),
         ),
@@ -83,5 +87,34 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.byType(ProductArt), findsNWidgets(6));
+  });
+
+  testWidgets('Fish art swims only when motion is enabled', (
+    WidgetTester tester,
+  ) async {
+    const fish = ProductArt(
+      artKey: 'patin',
+      isFish: true,
+      width: 48,
+      height: 48,
+    );
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: Center(child: fish)),
+      ),
+    );
+    expect(find.byType(SwimmingFish), findsOneWidget);
+    await tester.pump(AppMotion.fishCycle);
+    expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: MediaQuery(
+          data: MediaQueryData(disableAnimations: true),
+          child: Scaffold(body: Center(child: fish)),
+        ),
+      ),
+    );
+    expect(find.byType(SwimmingFish), findsNothing);
   });
 }

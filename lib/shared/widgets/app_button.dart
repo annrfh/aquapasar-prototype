@@ -18,6 +18,7 @@ class AppButton extends StatelessWidget {
     this.loading = false,
     this.leading,
     this.expanded = true,
+    this.pulsing = false,
   });
 
   final String label;
@@ -26,6 +27,7 @@ class AppButton extends StatelessWidget {
   final bool loading;
   final Widget? leading;
   final bool expanded;
+  final bool pulsing;
 
   bool get _isInteractive => !loading && onPressed != null;
 
@@ -109,7 +111,7 @@ class AppButton extends StatelessWidget {
       ),
     );
 
-    return Semantics(
+    final semanticButton = Semantics(
       button: true,
       enabled: _isInteractive,
       label: label,
@@ -117,6 +119,9 @@ class AppButton extends StatelessWidget {
           ? SizedBox(width: double.infinity, child: button)
           : button,
     );
+    return pulsing
+        ? Pulsing(enabled: _isInteractive, child: semanticButton)
+        : semanticButton;
   }
 }
 

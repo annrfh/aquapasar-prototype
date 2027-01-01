@@ -125,6 +125,49 @@ void main() {
     await reducedGesture.up();
   });
 
+  testWidgets('Pulsing AppButton disables its loop for reduced motion', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: AppButton(label: 'New order', pulsing: true, onPressed: () {}),
+        ),
+      ),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(AppButton),
+        matching: find.byType(ScaleTransition),
+      ),
+      findsNWidgets(2),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: Scaffold(
+            body: AppButton(
+              label: 'New order',
+              pulsing: true,
+              onPressed: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(AppButton),
+        matching: find.byType(ScaleTransition),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets(
     'AppPage staggers content and skips entrance with reduced motion',
     (WidgetTester tester) async {
