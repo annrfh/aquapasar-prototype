@@ -13,19 +13,7 @@ class GrowerShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Grower'),
-        actions: [
-          IconButton(
-            tooltip: 'Sign out',
-            onPressed: () => _confirmSignOut(context, ref, navigationShell),
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
-      body: navigationShell,
-    );
+    return navigationShell;
   }
 }
 

@@ -17,6 +17,7 @@ import '../features/orders/models/order_draft.dart';
 import '../features/orders/screens/checkout_screen.dart';
 import '../features/orders/screens/order_sent_screen.dart';
 import '../features/orders/screens/my_orders_screen.dart';
+import '../features/stall/screens/grower_home_screen.dart';
 import 'providers.dart';
 import 'routes.dart';
 import 'shells.dart';
@@ -87,7 +88,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.growerHome,
-                builder: (_, _) => const PlaceholderScreen('Grower home'),
+                builder: (_, _) => const GrowerHomeScreen(),
               ),
               GoRoute(
                 path: AppRoutes.growerSell,
