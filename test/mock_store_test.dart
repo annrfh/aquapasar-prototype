@@ -81,4 +81,20 @@ void main() {
     expect(store.products.first.stock, 16);
     await subscription.cancel();
   });
+
+  test(
+    'late product stream subscribers receive the current snapshot',
+    () async {
+      final store = MockStore(
+        api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+      );
+      final initial = await store.watchProducts().first;
+      final product = initial.first;
+      store.replaceProduct(product.copyWith(stock: product.stock + 1));
+
+      final lateSnapshot = await store.watchProducts().first;
+
+      expect(lateSnapshot.first.stock, product.stock + 1);
+    },
+  );
 }

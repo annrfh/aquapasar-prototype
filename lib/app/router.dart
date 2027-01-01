@@ -22,6 +22,7 @@ import '../features/stall/screens/grower_home_screen.dart';
 import '../features/stall/screens/sell_screen.dart';
 import '../features/stall/screens/review_screen.dart';
 import '../features/stall/screens/published_screen.dart';
+import '../features/stall/screens/stall_screen.dart';
 import 'providers.dart';
 import 'routes.dart';
 import 'shells.dart';
@@ -126,7 +127,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.growerStall,
-                builder: (_, _) => const PlaceholderScreen('My stall'),
+                builder: (_, _) => const StallScreen(),
               ),
               GoRoute(
                 path: AppRoutes.growerStock,

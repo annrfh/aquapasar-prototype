@@ -52,7 +52,7 @@ class MockProductRepository implements ProductRepository {
         growerId: draft.growerId,
         harvestedOn: draft.harvestedOn,
       );
-      store.commitProducts([...store.products, product]);
+      store.commitProducts([product, ...store.products]);
       return product;
     });
   }

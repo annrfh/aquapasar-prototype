@@ -70,19 +70,21 @@ class MockStore {
     T Function() snapshot,
     Map<String, StreamController<T>> controllers,
   ) {
-    final existing = controllers[key];
-    if (existing != null) return existing.stream;
-
-    late StreamController<T> controller;
-    controller = StreamController<T>.broadcast(
-      onListen: () {
-        Future<void>.delayed(api.readDelay, () {
-          if (!controller.isClosed) controller.add(snapshot());
-        });
-      },
+    final controller = controllers.putIfAbsent(
+      key,
+      StreamController<T>.broadcast,
     );
-    controllers[key] = controller;
-    return controller.stream;
+    return Stream<T>.multi((multi) {
+      final subscription = controller.stream.listen(
+        multi.add,
+        onError: multi.addError,
+        onDone: multi.close,
+      );
+      multi.onCancel = subscription.cancel;
+      Future<void>.delayed(api.readDelay, () {
+        if (!multi.isClosed) multi.add(snapshot());
+      });
+    });
   }
 
   void commitAccounts(List<UserAccount> accounts) {
