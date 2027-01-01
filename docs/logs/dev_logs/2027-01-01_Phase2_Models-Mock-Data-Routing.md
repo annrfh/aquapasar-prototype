@@ -31,6 +31,11 @@ Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable dom
 - **Files Modified:** None
 - **Impact to other modules:** Establishes the auth repository contract and in-memory implementation used by later sign-up and log-in screens.
 
+### T2.4 Product repository
+- **Files Created:** `lib/features/market/data/product_repository.dart`, `lib/features/market/data/mock_product_repository.dart`, `test/product_repository_test.dart`
+- **Files Modified:** `lib/app/providers.dart`
+- **Impact to other modules:** Adds publish, stock-update, grower filtering, and product watch streams to the shared mock store.
+
 ## 4. Technical Decisions & Deviations
 
 - Added focused enum types for role, product type/unit, order method/status, and `copyWith` methods on all model and draft classes.
@@ -43,19 +48,20 @@ Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable dom
 | T2.1 Models and formatters | ✅ | Model contracts and formatters implemented with copy-with support and focused tests. |
 | T2.2 Store | ✅ | Seed, mock API delays/failure injection, shared store, and change streams implemented. |
 | T2.3 Auth repository | ✅ | Contract, mock implementation, Riverpod providers, and auth unit tests implemented. |
-| Checkpoint A | ⏳ | Developer gate passed; awaiting Tester checkpoint sign-off. |
+| T2.4 Product repository | ✅ | Publish, unique IDs, grower filtering, stock floor, and failed-write behavior implemented. |
+| Checkpoint A | ✅ | Tester passed T2.1-T2.3. |
 
 ## 6. Next Steps / Known Issues
 
-- T2.3 committed separately, then stop at Checkpoint A for Tester QA.
+- Continue T2.5 and T2.6, then stop at Checkpoint B for Tester QA.
 - **Known issues:** The package-name lint is pre-existing and remains informational.
 
 HANDOFF
-Last completed task: T2.3
-Last commit hash: 28ab54f
-Next task: Checkpoint A tester verification
-Gate result (format / analyze / test): format pass / analyze 0 errors, 0 warnings, 1 pre-existing info / 20 tests pass
-Public names added (classes, providers, routes): Role, UserAccount, RegistrationDraft, ProductType, ProductUnit, Product, ProductDraft, OrderMethod, OrderStatus, Order, OrderDraft, formatMoney, formatUnitQuantity, formatHarvestedDate, formatScheduledDate, MockApi, MockApiException, MockStore, seedAccounts, seedProducts, seedOrders, AuthErrorCode, AuthException, AuthRepository, MockAuthRepository, mockStoreProvider, authRepositoryProvider
+Last completed task: T2.4
+Last commit hash: pending T2.4 commit
+Next task: T2.5
+Gate result (format / analyze / test): format pass / analyze 0 errors, 0 warnings, 1 pre-existing info / 23 tests pass
+Public names added (classes, providers, routes): Role, UserAccount, RegistrationDraft, ProductType, ProductUnit, Product, ProductDraft, OrderMethod, OrderStatus, Order, OrderDraft, formatMoney, formatUnitQuantity, formatHarvestedDate, formatScheduledDate, MockApi, MockApiException, MockStore, seedAccounts, seedProducts, seedOrders, AuthErrorCode, AuthException, AuthRepository, MockAuthRepository, mockStoreProvider, authRepositoryProvider, ProductRepository, MockProductRepository, productRepositoryProvider
 Deviations from plan: None
 Open problems: None
 Files half-edited (should be none): None
