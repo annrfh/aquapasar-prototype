@@ -81,10 +81,28 @@ The cross-role integration journeys have not been empirically verified in this s
 
 Run `flutter test integration_test/order_round_trip_test.dart` on Android if device execution is later authorized, then update this log and the Phase 7 test log with the final evidence.
 
+### AUD-03 Post-Device Visual Comparison
+
+- **Severity:** Low
+- **Category:** UI / Accessibility
+- **Location:** `demo_after_Phase7/01.jpg` through `demo_after_Phase7/19.jpg`
+
+**Observation:**
+
+The phone captures show the AquaPasar visual system consistently across the role selection, registration, grower, and buyer flows. Core layouts remain readable and primary actions are reachable. The registration password step presents both a field-suffix visibility icon and a separate "Show password" button.
+
+**Risk / Impact:**
+
+The duplicate password visibility controls add unnecessary visual noise and can confuse users, but they do not block registration or login.
+
+**Recommended Action:**
+
+Keep one password visibility affordance. Prefer retaining the field-suffix eye icon and removing the separate full-width button, while preserving the existing semantics and tooltip.
+
 ---
 
 ## 4. Summary & Next Steps
 
-- **Overall Assessment:** The Phase 7 implementation and T7.2 source audit pass. No Firebase integration or protected/read-only file changes are present. The debug APK build passes; device integration was skipped at the user's request.
+- **Overall Assessment:** The Phase 7 implementation and T7.2 source audit pass. No Firebase integration or protected/read-only file changes are present. The debug APK build passes; phone captures confirm the core flows remain usable. One low-severity password-control redundancy remains for follow-up.
 - **Required Moderator Decisions:** None. Accept the environment blockers or provide a supported Android target and additional disk capacity.
 - **Follow-Up Action:** Run the Android round-trip integration only if the user later authorizes app execution.

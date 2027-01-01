@@ -156,3 +156,54 @@ The device integration journeys remain available for a later run. No production 
 ## Retest - 2027-01-01
 
 **Status:** Not applicable
+
+## Retest - 2027-01-02
+
+**Status:** CONDITIONALLY PASSED
+
+**Issues Retested:**
+
+- ENV-01 Android integration journey skipped - No app-run verdict is provided by this visual-only retest.
+- ENV-02 Windows integration runner unavailable - Not retested; no app run was performed.
+- ENV-03 Debug APK build initially blocked by disk exhaustion - Resolved by the prior successful build.
+
+**New Issues:**
+
+### BUG-02 Password visibility controls are duplicated
+
+- **Severity:** Low
+- **Category:** UI / Accessibility
+- **Location:** `lib/features/auth/screens/register_password_screen.dart:76-107`
+
+**Expected:**
+
+One clear, accessible password visibility control should be presented consistently.
+
+**Actual:**
+
+The grower and buyer password screens show both an eye/visibility icon inside the password field and a separate "Show password" button.
+
+**Steps to Reproduce:**
+
+1. Open the role selection screen.
+2. Choose Grower or Buyer and complete the details step.
+3. Open the password step.
+4. Observe the field suffix and the separate visibility button.
+
+**Evidence:**
+
+- [Registration grower screenshot](../../../demo_after_Phase7/03.jpg)
+- [Registration buyer screenshot](../../../demo_after_Phase7/04.jpg)
+- [Register password implementation](../../../lib/features/auth/screens/register_password_screen.dart)
+
+**Visual Comparison Notes:**
+
+- Screens 01-19 are visually usable and match the AquaPasar teal/navy/coral visual language.
+- Grower home, stall, sell, stock, orders, and order detail remain readable on the captured phone width.
+- Buyer market, product, checkout, order sent, and my orders remain readable and the primary actions are reachable.
+- Grower and buyer bottom navigation is rendered as a reserved `bottomNavigationBar`, so it is separated from the scrollable body rather than drawn directly over body content.
+- The password field has the clearest confirmed UI inconsistency: two controls perform the same visibility action.
+
+**Notes:**
+
+No confirmed app crash, missing core flow, or data-integrity defect was visible in the supplied screenshots. This is a non-blocking UI consistency issue.
