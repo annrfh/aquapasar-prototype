@@ -52,7 +52,7 @@ Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable dom
 
 HANDOFF
 Last completed task: T2.3
-Last commit hash: pending T2.3 commit
+Last commit hash: 28ab54f
 Next task: Checkpoint A tester verification
 Gate result (format / analyze / test): format pass / analyze 0 errors, 0 warnings, 1 pre-existing info / 20 tests pass
 Public names added (classes, providers, routes): Role, UserAccount, RegistrationDraft, ProductType, ProductUnit, Product, ProductDraft, OrderMethod, OrderStatus, Order, OrderDraft, formatMoney, formatUnitQuantity, formatHarvestedDate, formatScheduledDate, MockApi, MockApiException, MockStore, seedAccounts, seedProducts, seedOrders, AuthErrorCode, AuthException, AuthRepository, MockAuthRepository, mockStoreProvider, authRepositoryProvider
