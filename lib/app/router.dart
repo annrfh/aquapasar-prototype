@@ -12,6 +12,7 @@ import '../features/auth/screens/register_details_screen.dart';
 import '../features/auth/screens/register_password_screen.dart';
 import '../features/auth/screens/welcome_screen.dart';
 import '../features/market/screens/market_screen.dart';
+import '../features/market/screens/product_screen.dart';
 import 'providers.dart';
 import 'routes.dart';
 import 'shells.dart';
@@ -139,8 +140,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.buyerProduct,
-                builder: (_, state) => PlaceholderScreen(
-                  'Product ${state.pathParameters['productId']}',
+                builder: (_, state) => ProductScreen(
+                  productId: state.pathParameters['productId']!,
                 ),
               ),
               GoRoute(
