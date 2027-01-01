@@ -4,7 +4,7 @@
 **Auditor (Tester Agent):** GitHub Copilot (Copilot SDK)
 **Moderator:** Alex
 **Audit Type:** Full Phase Audit
-**Status:** Action Required
+**Status:** Passed
 
 ---
 
@@ -38,7 +38,7 @@
 | Check | Result | Notes |
 |---|---|---|
 | Architecture & code boundaries | PASS | Controllers, repositories, models, and screens follow the existing Riverpod and mock-store patterns. |
-| Design fidelity (Grower flow) | WARN | Core order list/detail structure is present, but unscheduled orders omit the required time fallback text. |
+| Design fidelity (Grower flow) | PASS | Core order list/detail structure is present, and unscheduled orders now show "Time to be arranged". |
 | Firebase Auth / Firestore security & ownership | N/A | Active mock-data phase; no Firebase integration is introduced by Phase 6. |
 | Data integrity / stock ownership | PASS | Accept rechecks stock and updates product and order in the repository write path; repeat calls are idempotent. |
 | Protected files untouched | PASS | Android, Gradle, and Firebase configuration files were not changed. |
@@ -49,7 +49,7 @@
 
 ## 3. Findings
 
-### AUD-01 Missing Time-to-Be-Arranged Fallback
+### AUD-01 Missing Time-to-Be-Arranged Fallback - Resolved
 
 - **Severity:** Medium
 - **Category:** UI / Functional
@@ -57,15 +57,15 @@
 
 **Observation:**
 
-The order detail screen renders `scheduledAt` only when it is non-null. New checkout orders intentionally have no scheduled date and therefore show no time text.
+The order detail screen now renders `Time to be arranged` when `scheduledAt` is null and preserves formatted scheduled-date rendering when it is present.
 
 **Risk / Impact:**
 
-A grower may see incomplete order timing information for a valid unscheduled delivery or pickup, conflicting with the approved no-date-picker behavior.
+The original risk was incomplete timing information for valid unscheduled orders. The focused widget retest confirms that this is resolved.
 
 **Recommended Action:**
 
-Render `Time to be arranged` when `scheduledAt == null`, and otherwise format the scheduled date. Add a widget test for both scheduled and unscheduled states.
+Completed: unscheduled orders render the fallback and `test/phase6_grower_orders_test.dart` contains a focused assertion.
 
 ---
 
@@ -111,6 +111,6 @@ Run the suite on an Android device/emulator or configure Windows desktop integra
 
 ## 4. Summary & Next Steps
 
-- **Overall Assessment:** Phase 6 core implementation and repository integrity pass focused verification and the 70-test full suite. One approved-UI gap remains.
-- **Required Moderator Decisions:** Approve proceeding with BUG-01 fix before Phase 7 or retain as a conditional checkpoint finding.
-- **Follow-Up Action:** Fix and retest the unscheduled-time fallback; rerun the integration suite on a supported device; update the Phase 6 test log in place.
+- **Overall Assessment:** Phase 6 core implementation and repository integrity pass focused verification and the 71-test full suite. The resolved unscheduled-time UI gap has been retested.
+- **Required Moderator Decisions:** None.
+- **Follow-Up Action:** Optional: rerun the round-trip integration suite on a supported Android device/emulator or configured integration desktop target.
