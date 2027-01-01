@@ -13,6 +13,8 @@ import '../features/auth/screens/register_password_screen.dart';
 import '../features/auth/screens/welcome_screen.dart';
 import '../features/market/screens/market_screen.dart';
 import '../features/market/screens/product_screen.dart';
+import '../features/orders/models/order_draft.dart';
+import '../features/orders/screens/checkout_screen.dart';
 import 'providers.dart';
 import 'routes.dart';
 import 'shells.dart';
@@ -146,7 +148,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.buyerCheckout,
-                builder: (_, _) => const PlaceholderScreen('Checkout'),
+                builder: (_, state) {
+                  final draft = state.extra is OrderDraft
+                      ? state.extra! as OrderDraft
+                      : null;
+                  if (draft == null) {
+                    return const PlaceholderScreen('Checkout');
+                  }
+                  return CheckoutScreen(draft: draft);
+                },
               ),
               GoRoute(
                 path: AppRoutes.buyerSent,
