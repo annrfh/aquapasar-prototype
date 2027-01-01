@@ -29,10 +29,12 @@ class CheckoutScreen extends ConsumerStatefulWidget {
 
 class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   bool _submitting = false;
+  bool _submissionLock = false;
   String? _errorText;
 
   Future<void> _sendOrder() async {
-    if (_submitting) return;
+    if (_submissionLock) return;
+    _submissionLock = true;
     setState(() {
       _submitting = true;
       _errorText = null;
@@ -54,6 +56,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             'The available stock changed. Please change your quantity.';
       });
     } finally {
+      _submissionLock = false;
       if (mounted) setState(() => _submitting = false);
     }
   }
