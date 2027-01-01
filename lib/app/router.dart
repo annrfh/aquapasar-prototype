@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -38,9 +40,11 @@ String? roleGuardLocation(UserAccount? session, String location) {
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final auth = ref.watch(authRepositoryProvider);
+  final sessionRefresh = _SessionRefresh(auth.watchSession());
 
-  return GoRouter(
+  final router = GoRouter(
     initialLocation: AppRoutes.welcome,
+    refreshListenable: sessionRefresh,
     routes: [
       GoRoute(
         path: AppRoutes.welcome,
@@ -157,9 +161,32 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
     ],
     errorBuilder: (_, _) => const UnknownRouteScreen(),
-    redirect: (_, state) async {
-      final session = await auth.watchSession().first;
-      return roleGuardLocation(session, state.uri.path);
-    },
+    redirect: (_, state) =>
+        roleGuardLocation(sessionRefresh.session, state.uri.path),
   );
+  ref.onDispose(() {
+    router.dispose();
+    sessionRefresh.dispose();
+  });
+  return router;
 });
+
+class _SessionRefresh extends ChangeNotifier {
+  _SessionRefresh(Stream<UserAccount?> sessions) {
+    _subscription = sessions.listen((session) {
+      _session = session;
+      notifyListeners();
+    });
+  }
+
+  late final StreamSubscription<UserAccount?> _subscription;
+  UserAccount? _session;
+
+  UserAccount? get session => _session;
+
+  @override
+  void dispose() {
+    unawaited(_subscription.cancel());
+    super.dispose();
+  }
+}
