@@ -108,15 +108,6 @@ class _RegisterPasswordScreenState
             onSubmitted: (_) {
               if (_passwordValid) _register();
             },
-            suffixIcon: IconButton(
-              tooltip: _obscurePassword ? 'Show password' : 'Hide password',
-              onPressed: () {
-                setState(() => _obscurePassword = !_obscurePassword);
-              },
-              icon: Icon(
-                _obscurePassword ? Icons.visibility_off : Icons.visibility,
-              ),
-            ),
           ),
           const SizedBox(height: 12),
           AppButton(

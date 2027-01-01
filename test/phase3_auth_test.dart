@@ -56,6 +56,8 @@ void main() {
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text('Choose a password'), findsOneWidget);
+    expect(find.text('Show password'), findsOneWidget);
+    expect(find.byType(IconButton), findsNothing);
 
     await tester.enterText(textFieldWithHint('At least 6 characters'), '123');
     await tester.pump();
