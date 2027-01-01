@@ -40,3 +40,9 @@ Implement T3.4: phone/password sign-in for either role, inline authentication er
 
 - T3.5 adds session refresh and sign-out handling.
 - T3.6 adds Phase 3 widget flow tests.
+
+### Review follow-up
+
+- Mapped mock sign-in write failures to inline feedback while preserving the entered credentials.
+- Restricted the loading indicator to the role-specific login action being submitted.
+- Added a focused widget test for failed sign-in writes; it has not been run during the independent review.

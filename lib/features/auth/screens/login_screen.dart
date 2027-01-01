@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/routes.dart';
+import '../../../core/mock/mock_api.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../shared/widgets/app_button.dart';
@@ -24,8 +25,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
-  bool _isSubmitting = false;
+  Role? _submittingRole;
   String? _errorText;
+
+  bool get _isSubmitting => _submittingRole != null;
 
   @override
   void dispose() {
@@ -36,7 +39,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _signIn(Role role) async {
     setState(() {
-      _isSubmitting = true;
+      _submittingRole = role;
       _errorText = null;
     });
 
@@ -51,8 +54,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     } on AuthException catch (error) {
       if (!mounted) return;
       setState(() => _errorText = error.message);
+    } on MockApiException {
+      if (!mounted) return;
+      setState(() => _errorText = 'Could not log in. Please try again.');
     } finally {
-      if (mounted) setState(() => _isSubmitting = false);
+      if (mounted) setState(() => _submittingRole = null);
     }
   }
 
@@ -111,13 +117,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           const SizedBox(height: 16),
           AppButton(
             label: 'Log in as grower',
-            loading: _isSubmitting,
+            loading: _submittingRole == Role.grower,
             onPressed: _isSubmitting ? null : () => _signIn(Role.grower),
           ),
           const SizedBox(height: 12),
           AppButton(
             label: 'Log in as buyer',
             variant: AppButtonVariant.white,
+            loading: _submittingRole == Role.buyer,
             onPressed: _isSubmitting ? null : () => _signIn(Role.buyer),
           ),
         ],

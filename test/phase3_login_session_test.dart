@@ -84,6 +84,30 @@ void main() {
     );
   });
 
+  testWidgets('login write failure shows feedback and retains inputs', (
+    tester,
+  ) async {
+    final store = await _pumpApp(tester);
+    await _openLogin(tester);
+    await tester.enterText(_field('012 345 6789'), '012 345 6789');
+    await tester.enterText(_field('Your password'), 'demo123');
+    store.api.failNext('auth.signIn');
+
+    await tester.tap(find.text('Log in as grower'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Could not log in. Please try again.'), findsOneWidget);
+    expect(
+      tester.widget<TextField>(_field('012 345 6789')).controller?.text,
+      '012 345 6789',
+    );
+    expect(
+      tester.widget<TextField>(_field('Your password')).controller?.text,
+      'demo123',
+    );
+    expect(store.session, isNull);
+  });
+
   testWidgets('startup restores an existing session to its role home', (
     tester,
   ) async {
