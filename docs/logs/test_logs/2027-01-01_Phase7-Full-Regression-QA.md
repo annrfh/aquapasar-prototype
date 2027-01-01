@@ -207,3 +207,39 @@ The grower and buyer password screens show both an eye/visibility icon inside th
 **Notes:**
 
 No confirmed app crash, missing core flow, or data-integrity defect was visible in the supplied screenshots. This is a non-blocking UI consistency issue.
+
+## Retest - 2027-01-02 BUG-02 Password Visibility Fix
+
+**Status:** PASSED
+
+**Issues Retested:**
+
+- [BUG-02] Password visibility controls are duplicated - Resolved
+
+**Automated Testing:**
+
+```text
+flutter test test/phase3_auth_test.dart test/phase3_login_session_test.dart
+flutter test
+flutter analyze
+```
+
+**Result:**
+
+- Focused auth suite: 12/12 passed.
+- Full unit/widget suite: 72/72 passed.
+- Static analysis: 1 existing package-name style info in `pubspec.yaml:1`; no errors or warnings.
+
+**Evidence:**
+
+- `test/phase3_auth_test.dart:58-60` verifies one "Show password" control and no `IconButton` remains on the registration password screen.
+- `test/phase3_auth_test.dart:77-86` verifies tapping "Show password" and "Hide password" updates `obscureText`.
+- The registration password implementation now contains no field-suffix visibility `IconButton`; a single text button controls password visibility.
+
+**New Issues:**
+
+- None
+
+**Notes:**
+
+BUG-02 is resolved. The password visibility action remains visible and operable, while the duplicate field-suffix control has been removed.

@@ -81,7 +81,7 @@ The cross-role integration journeys have not been empirically verified in this s
 
 Run `flutter test integration_test/order_round_trip_test.dart` on Android if device execution is later authorized, then update this log and the Phase 7 test log with the final evidence.
 
-### AUD-03 Post-Device Visual Comparison
+### AUD-03 Post-Device Visual Comparison - Resolved
 
 - **Severity:** Low
 - **Category:** UI / Accessibility
@@ -97,12 +97,12 @@ The duplicate password visibility controls add unnecessary visual noise and can 
 
 **Recommended Action:**
 
-Keep one password visibility affordance. Prefer retaining the field-suffix eye icon and removing the separate full-width button, while preserving the existing semantics and tooltip.
+Completed. The registration password screen retains one password visibility control and removes the duplicate field-suffix affordance.
 
 ---
 
 ## 4. Summary & Next Steps
 
-- **Overall Assessment:** The Phase 7 implementation and T7.2 source audit pass. No Firebase integration or protected/read-only file changes are present. The debug APK build passes; phone captures confirm the core flows remain usable. One low-severity password-control redundancy remains for follow-up.
+- **Overall Assessment:** The Phase 7 implementation and T7.2 source audit pass. No Firebase integration or protected/read-only file changes are present. The debug APK build passes; phone captures confirm the core flows remain usable. The password-control redundancy from AUD-03 has been resolved.
 - **Required Moderator Decisions:** None. Accept the environment blockers or provide a supported Android target and additional disk capacity.
 - **Follow-Up Action:** Run the Android round-trip integration only if the user later authorizes app execution.
