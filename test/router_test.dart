@@ -74,6 +74,38 @@ void main() {
     expect(find.text('Page not found'), findsOneWidget);
   });
 
+  testWidgets('draft-dependent routes reject direct navigation', (tester) async {
+    final store = MockStore(
+      api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+    );
+    store.setSession(store.accounts.first);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [mockStoreProvider.overrideWithValue(store)],
+        child: const AquaPasarApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(AquaPasarApp));
+    final router = ProviderScope.containerOf(context).read(appRouterProvider);
+
+    router.go(AppRoutes.growerSellReview);
+    await tester.pumpAndSettle();
+    expect(find.text('Page not found'), findsOneWidget);
+
+    final buyer = store.accounts.firstWhere(
+      (account) => account.role == Role.buyer,
+    );
+    store.setSession(buyer);
+    await tester.pumpAndSettle();
+
+    router.go(AppRoutes.buyerCheckout);
+    await tester.pumpAndSettle();
+    expect(find.text('Page not found'), findsOneWidget);
+  });
+
   testWidgets('buyer routes use the buyer shell', (tester) async {
     final store = MockStore(
       api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),

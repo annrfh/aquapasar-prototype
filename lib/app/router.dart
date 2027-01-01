@@ -117,7 +117,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                       ? state.extra! as ProductDraft
                       : null;
                   if (draft == null) {
-                    return const PlaceholderScreen('Review and publish');
+                    return const UnknownRouteScreen();
                   }
                   return ReviewScreen(draft: draft);
                 },
@@ -174,7 +174,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                       ? state.extra! as OrderDraft
                       : null;
                   if (draft == null) {
-                    return const PlaceholderScreen('Checkout');
+                    return const UnknownRouteScreen();
                   }
                   return CheckoutScreen(draft: draft);
                 },
