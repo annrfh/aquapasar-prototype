@@ -13,11 +13,13 @@ import '../features/auth/screens/register_password_screen.dart';
 import '../features/auth/screens/welcome_screen.dart';
 import '../features/market/screens/market_screen.dart';
 import '../features/market/screens/product_screen.dart';
+import '../features/market/models/product_draft.dart';
 import '../features/orders/models/order_draft.dart';
 import '../features/orders/screens/checkout_screen.dart';
 import '../features/orders/screens/order_sent_screen.dart';
 import '../features/orders/screens/my_orders_screen.dart';
 import '../features/stall/screens/grower_home_screen.dart';
+import '../features/stall/screens/sell_screen.dart';
 import 'providers.dart';
 import 'routes.dart';
 import 'shells.dart';
@@ -92,7 +94,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.growerSell,
-                builder: (_, _) => const PlaceholderScreen('Sell'),
+                builder: (_, state) => SellScreen(
+                  initialDraft: state.extra is ProductDraft
+                      ? state.extra! as ProductDraft
+                      : null,
+                ),
               ),
               GoRoute(
                 path: AppRoutes.growerOrders,
