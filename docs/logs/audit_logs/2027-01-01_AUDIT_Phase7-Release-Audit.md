@@ -39,6 +39,7 @@
 | Protected files untouched | PASS | No protected Android or Gradle/Firebase configuration files changed. |
 | Read-only design artifacts untouched | PASS | No files under `ongoing-aquapasar-design/design/`, `AquaPasar Prototype.html`, or `Demo_Screenshots/` changed. |
 | Documentation & logs foldering | PASS | Acceptance, audit, dev, and fix records use `docs/`. |
+| Debug APK packaging | PASS | `flutter build apk --debug` produced `build/app/outputs/flutter-apk/app-debug.apk`. |
 
 ---
 
@@ -70,20 +71,20 @@ Completed. `test/router_test.dart` now verifies both direct draft-dependent rout
 
 **Observation:**
 
-The implementation passes the source, unit, widget, static, and visual audit gates. The final release-gate execution is blocked by environment conditions: no Android target exists, Windows desktop integration support is not configured, and the D: drive lacks enough free space for the debug APK build.
+The implementation passes the source, unit, widget, static, visual, and debug APK packaging gates. Android integration execution was skipped at the user's request, so it has not been empirically verified in this session.
 
 **Risk / Impact:**
 
-The cross-role integration journeys and APK packaging have not been empirically verified in this session, so the release checkpoint cannot receive a fully passed verification result until those checks are rerun with a supported target and sufficient disk capacity.
+The cross-role integration journeys have not been empirically verified in this session, so the release checkpoint remains conditionally passed until the user authorizes a later run.
 
 **Recommended Action:**
 
-Run `flutter test integration_test/order_round_trip_test.dart` on Android and `flutter build apk --debug` after freeing sufficient disk space, then update this log and the Phase 7 test log with the final evidence.
+Run `flutter test integration_test/order_round_trip_test.dart` on Android if device execution is later authorized, then update this log and the Phase 7 test log with the final evidence.
 
 ---
 
 ## 4. Summary & Next Steps
 
-- **Overall Assessment:** The Phase 7 implementation and T7.2 source audit pass. No Firebase integration or protected/read-only file changes are present. T7.3 device integration and APK packaging remain environment-blocked.
+- **Overall Assessment:** The Phase 7 implementation and T7.2 source audit pass. No Firebase integration or protected/read-only file changes are present. The debug APK build passes; device integration was skipped at the user's request.
 - **Required Moderator Decisions:** None. Accept the environment blockers or provide a supported Android target and additional disk capacity.
-- **Follow-Up Action:** Rerun the Android round-trip integration and debug APK build, then update the test/audit logs.
+- **Follow-Up Action:** Run the Android round-trip integration only if the user later authorizes app execution.

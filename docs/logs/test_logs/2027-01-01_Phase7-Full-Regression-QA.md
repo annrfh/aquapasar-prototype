@@ -45,8 +45,8 @@
 | T7-08 | Protected/read-only files | Protected and design files untouched | PASS | Git diff/status showed no changed files. |
 | T7-09 | README release documentation | Run and demo account instructions exist | PASS | README includes Flutter run, APK, and demo accounts. |
 | T7-10 | Cross-role Windows integration | Acceptance/rejection round trips execute | BLOCKED | Windows desktop integration cannot start because this project has no Windows desktop runner. |
-| T7-11 | Android integration target | Device journeys execute on Android | BLOCKED | No Android emulator or connected Android device is available. |
-| T7-12 | Debug APK build | APK builds successfully | BLOCKED | Build failed because the repository D: drive ran out of disk space. |
+| T7-11 | Android integration target | Device journeys execute on Android | SKIPPED | User requested that the app not be run; no device journey was executed. |
+| T7-12 | Debug APK build | APK builds successfully | PASS | `flutter build apk --debug` produced `build/app/outputs/flutter-apk/app-debug.apk`. |
 
 ---
 
@@ -67,8 +67,8 @@ git --no-pager status --porcelain=v1
 
 - Passed: 72 unit/widget tests.
 - Static analysis: 1 package-name style info; no errors or warnings.
-- Integration: blocked; no Windows desktop project and no Android target.
-- APK: blocked by insufficient disk space.
+- Integration: skipped at the user's request; Windows desktop execution is also unsupported.
+- APK: passed; `build/app/outputs/flutter-apk/app-debug.apk` was generated.
 - Worktree: no modified, protected, or read-only files.
 
 **Coverage:** Full unit/widget regression, 19-screen visual acceptance matrix, responsive widget coverage, route guards, mock authentication, mock product/stock/order state, repeat decisions, and audit boundaries.
@@ -77,7 +77,7 @@ git --no-pager status --porcelain=v1
 
 ## 4. Issues Found
 
-### ENV-01 No Android integration target
+### ENV-01 Android integration journey skipped
 
 - **Severity:** Low
 - **Category:** Other
@@ -89,11 +89,11 @@ The cross-role accept/reject round trips execute on an Android emulator or devic
 
 **Actual:**
 
-Only Windows desktop, Chrome, and Edge targets are available. No Android emulator or device is connected.
+The Android emulator is configured, but the user requested that the application not be run, so no round-trip journey was executed.
 
 **Evidence:**
 
-`flutter devices` listed Windows, Chrome, and Edge only.
+The Android emulator can be launched, but execution of the AquaPasar app was explicitly skipped.
 
 ---
 
@@ -117,7 +117,7 @@ Flutter reported: `No Windows desktop project configured.`
 
 ---
 
-### ENV-03 Debug APK build blocked by disk exhaustion
+### ENV-03 Debug APK build initially blocked by disk exhaustion - Resolved
 
 - **Severity:** Medium
 - **Category:** Other
@@ -129,11 +129,11 @@ Flutter reported: `No Windows desktop project configured.`
 
 **Actual:**
 
-The Gradle merge task failed with `There is not enough space on the disk`.
+The first build attempt failed with `There is not enough space on the disk`. After disk space was cleared, `flutter build apk --debug` completed successfully and produced `build/app/outputs/flutter-apk/app-debug.apk`.
 
 **Evidence:**
 
-The build failed during `:app:mergeDebugNativeLibs`; Gradle also could not write `executionHistory.bin` because the disk was full.
+The resolved build passed after the D: drive had approximately 45 GB free.
 
 ---
 
@@ -143,11 +143,11 @@ The build failed during `:app:mergeDebugNativeLibs`; Gradle also could not write
 
 **Summary:**
 
-Phase 7 implementation code passes the complete unit/widget suite and the visual/documentation/audit gates. Static analysis has only the pre-existing package-name style info. The Android integration journeys and debug APK are not fully verified because the environment has no Android target and the D: drive is exhausted.
+Phase 7 implementation code passes the complete unit/widget suite, visual/documentation/audit gates, and debug APK build. Android integration journeys were skipped at the user's request because the app should not be run.
 
 **Required Action:**
 
-Run `flutter test integration_test/order_round_trip_test.dart` on Android and `flutter build apk --debug` after freeing sufficient disk space. No production code fix is currently required.
+The device integration journeys remain available for a later run. No production code fix is currently required.
 
 ---
 
