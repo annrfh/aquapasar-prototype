@@ -17,7 +17,7 @@ Build every grower and buyer screen as a working Android app on in-memory mock d
 
 **Out of scope:** Firebase SDKs and calls, real SMS, camera and photo upload, payments other than cash on receipt, push alerts, BM/EN toggle, offline drafts, iOS, web, the `Greens` and `Fishes` showcase pages.
 
-**Overrides `.agent/developer/agent.md`:** its Firebase mission does not apply to this plan. Do not add `firebase_*` packages or call any Firebase API. A later plan covers integration. No Firebase ping is needed here.
+**Overrides `.github/agent/developer/agent.md`:** its Firebase mission does not apply to this plan. Do not add `firebase_*` packages or call any Firebase API. A later plan covers integration. No Firebase ping is needed here.
 
 **Truth order:** this plan → `design/*.dc.html` and `data.json` → everything else. `AquaPasar Prototype.html`, `Demo_Screenshots/` and `section_9_diagrams_wireframe_blueprints.md` are background only.
 
@@ -52,7 +52,7 @@ Files half-edited (should be none):
 
 Start prompt for any model:
 
-> Read `.agent/developer/agent.md`, then `docs/plans/WEB_TO_FLUTTER_PLAN.md` sections 1–5 and Phase N, then the latest dev log in `docs/logs/dev_logs/`. Continue from its HANDOFF block. Do task TN.x only.
+> Read `.github/agents/developer.agent.md` and `.github/agent/developer/agent.md`, then `docs/plans/WEB_TO_FLUTTER_PLAN.md` sections 1–5 and Phase N, then the latest dev log in `docs/logs/dev_logs/`. Continue from its HANDOFF block. Do task TN.x only.
 
 If a quota runs out mid-task, commit only what passes the gate and record the rest in the handoff.
 

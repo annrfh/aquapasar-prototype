@@ -127,7 +127,7 @@ During an audit:
 - Inspect code quality, modularity, adherence to the plan/design references, Firebase security/data boundaries, and stale/unused code or docs.
 - Check that no protected files or read-only design artifacts were altered.
 - Check that all documentation `.md` files live under `docs/` and only logs live under `docs/logs/`.
-- Record findings, severity, evidence, and recommended actions in `docs/logs/audit_logs/` using `.agent/templates/audit_log_template.md`.
+- Record findings, severity, evidence, and recommended actions in `docs/logs/audit_logs/` using `.github/agent/templates/audit_log_template.md`.
 - Do **not** silently fix unrelated issues discovered during a read-only audit; report them clearly and ask the moderator if unsure.
 
 ---
@@ -138,9 +138,9 @@ All documentation `.md` files live inside `docs/`. Only log files live inside `d
 
 | Log Type | Template | Save Location |
 |---|---|---|
-| Development | `.agent/templates/dev_log_template.md` | `docs/logs/dev_logs/` |
-| Fix / Refactor | `.agent/templates/fix_log_template.md` | `docs/logs/fix_logs/` |
-| Audit | `.agent/templates/audit_log_template.md` | `docs/logs/audit_logs/` |
+| Development | `.github/agent/templates/dev_log_template.md` | `docs/logs/dev_logs/` |
+| Fix / Refactor | `.github/agent/templates/fix_log_template.md` | `docs/logs/fix_logs/` |
+| Audit | `.github/agent/templates/audit_log_template.md` | `docs/logs/audit_logs/` |
 
 - Follow the naming convention and structure defined in each template.
 - For follow-up corrections to the same bug/feature, **append** to the existing fix log instead of creating a new one.

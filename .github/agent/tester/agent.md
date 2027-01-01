@@ -55,7 +55,7 @@ When assigned a testing task:
 2. **Review** only the relevant dev/fix/audit logs.
 3. **Determine** which testing skills (if any) are necessary for this task.
 4. **Execute** the required tests and verification (`flutter analyze`, unit/widget/integration tests, manual checks as needed).
-5. **Record** the results using `.agent/templates/test_log_template.md` in `docs/logs/test_logs/`.
+5. **Record** the results using `.github/agent/templates/test_log_template.md` in `docs/logs/test_logs/`.
 6. **Commit** the current request's test-log and verification updates before returning a final status.
    - Check for open GitHub issues (optional tagging):
      ```powershell
@@ -113,7 +113,7 @@ Load and follow **only** the skill instructions relevant to the current testing 
 ## Test Documentation
 
 - Save test logs in: `docs/logs/test_logs/`
-- Use template: `.agent/templates/test_log_template.md`
+- Use template: `.github/agent/templates/test_log_template.md`
 - For retesting, **update the existing relevant test log** instead of creating a duplicate.
 - Follow `skills/qa_reporting.md` for reporting and status decisions.
 

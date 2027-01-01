@@ -23,8 +23,8 @@
 - `docs/plans/WEB_TO_FLUTTER_PLAN.md` (Sections 2, 4.1–4.3, Phase 1 Checkpoint B and done gate)
 - `docs/logs/dev_logs/2026-12-31_ThemeAssets_Phase-1-setup-theme-art.md` (T1.4–T1.6 and follow-up fixes)
 - `docs/logs/test_logs/2026-12-31_Phase1-CheckpointA_QA.md`
-- `.agent/tester/skills/testing_flutter.md`, `.agent/tester/skills/accessibility_testing.md`, `.agent/tester/skills/qa_reporting.md`
-- `.agent/templates/test_log_template.md`
+- `.github/agent/tester/skills/testing_flutter.md`, `.github/agent/tester/skills/accessibility_testing.md`, `.github/agent/tester/skills/qa_reporting.md`
+- `.github/agent/templates/test_log_template.md`
 
 ---
 

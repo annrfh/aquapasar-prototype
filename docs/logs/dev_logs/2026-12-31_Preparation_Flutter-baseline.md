@@ -12,12 +12,12 @@ Double-check Phase 0 preparation, record the Flutter SDK version and baseline An
 ## 2. Reference Documents
 
 - `docs/plans/WEB_TO_FLUTTER_PLAN.md` (Phase 0)
-- `.agent/templates/dev_log_template.md`
+- `.github/agent/templates/dev_log_template.md`
 
 ## 3. Changes Made
 
 - **Files Created:** `docs/logs/dev_logs/2026-12-31_Preparation_Flutter-baseline.md`
-- **Files Modified:** `.agent/developer/agent.md`, `.agent/tester/agent.md`
+- **Files Modified:** `.github/agent/developer/agent.md`, `.github/agent/tester/agent.md`
 - **Impact to other modules:** None.
 
 ## 4. Technical Decisions & Deviations

@@ -22,7 +22,7 @@
 - `docs/logs/dev_logs/2026-12-31_ThemeAssets_Phase-1-setup-theme-art.md`
 - `docs/logs/test_logs/2026-12-31_Phase1-CheckpointA_QA.md`
 - `docs/logs/test_logs/2026-12-31_Phase1-CheckpointB_QA.md`
-- `.agent/templates/audit_log_template.md`
+- `.github/agent/templates/audit_log_template.md`
 - Read-only status of `ongoing-aquapasar-design/design/` (no visual comparison performed)
 
 ---

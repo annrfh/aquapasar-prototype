@@ -23,7 +23,7 @@
 - `docs/logs/dev_logs/2027-01-01_Phase2_Models-Mock-Data-Routing.md`
 - `docs/logs/test_logs/2027-01-01_Phase2-CheckpointA_QA.md`
 - `docs/logs/test_logs/2027-01-01_Phase2-CheckpointB_QA.md`
-- `.agent/templates/audit_log_template.md`
+- `.github/agent/templates/audit_log_template.md`
 - `ongoing-aquapasar-design/design/data.json` (read-only reference)
 
 ## 2. Checks Summary

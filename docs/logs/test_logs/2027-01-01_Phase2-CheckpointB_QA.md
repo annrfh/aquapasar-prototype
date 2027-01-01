@@ -25,9 +25,9 @@
 - `docs/plans/WEB_TO_FLUTTER_PLAN.md` — Phase 2, T2.1–T2.6, Checkpoint B
 - `docs/logs/dev_logs/2027-01-01_Phase2_Models-Mock-Data-Routing.md`
 - `docs/logs/test_logs/2027-01-01_Phase2-CheckpointA_QA.md`
-- `.agent/tester/skills/testing_flutter.md`
-- `.agent/tester/skills/qa_reporting.md`
-- `.agent/templates/test_log_template.md`
+- `.github/agent/tester/skills/testing_flutter.md`
+- `.github/agent/tester/skills/qa_reporting.md`
+- `.github/agent/templates/test_log_template.md`
 - `ongoing-aquapasar-design/design/data.json` (read-only reference used by the prior Checkpoint A seed-parity verification)
 
 ## 2. Test Results

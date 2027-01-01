@@ -8,7 +8,7 @@ The goal is to produce reports that are useful to the developer and maintain a c
 
 Use:
 
-`.agent/templates/test_log_template.md`
+`.github/agent/templates/test_log_template.md`
 
 and save the report in `docs/logs/test_logs/`.
 
