@@ -15,6 +15,7 @@ import '../features/market/screens/market_screen.dart';
 import '../features/market/screens/product_screen.dart';
 import '../features/orders/models/order_draft.dart';
 import '../features/orders/screens/checkout_screen.dart';
+import '../features/orders/screens/order_sent_screen.dart';
 import 'providers.dart';
 import 'routes.dart';
 import 'shells.dart';
@@ -160,9 +161,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.buyerSent,
-                builder: (_, state) => PlaceholderScreen(
-                  'Order sent ${state.pathParameters['orderId']}',
-                ),
+                builder: (_, state) =>
+                    OrderSentScreen(orderId: state.pathParameters['orderId']!),
               ),
             ],
           ),

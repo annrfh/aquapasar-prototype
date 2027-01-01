@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
+import '../../../app/routes.dart';
 import '../../../core/format/formatters.dart';
+import '../../../core/mock/mock_api.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../shared/widgets/app_button.dart';
@@ -16,17 +18,52 @@ import '../controllers/checkout_controller.dart';
 import '../models/order.dart';
 import '../models/order_draft.dart';
 
-class CheckoutScreen extends ConsumerWidget {
+class CheckoutScreen extends ConsumerStatefulWidget {
   const CheckoutScreen({required this.draft, super.key});
 
   final OrderDraft draft;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final controller = CheckoutController(draft);
+  ConsumerState<CheckoutScreen> createState() => _CheckoutScreenState();
+}
+
+class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
+  bool _submitting = false;
+  String? _errorText;
+
+  Future<void> _sendOrder() async {
+    if (_submitting) return;
+    setState(() {
+      _submitting = true;
+      _errorText = null;
+    });
+
+    try {
+      final order = await ref.read(orderRepositoryProvider).place(widget.draft);
+      if (!mounted) return;
+      context.go(AppRoutes.buyerSent.replaceAll(':orderId', order.id));
+    } on MockApiException {
+      if (!mounted) return;
+      setState(() {
+        _errorText = 'Could not send the order. Please try again.';
+      });
+    } on StateError {
+      if (!mounted) return;
+      setState(() {
+        _errorText =
+            'The available stock changed. Please change your quantity.';
+      });
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = CheckoutController(widget.draft);
 
     return StreamBuilder<Product?>(
-      stream: ref.read(productRepositoryProvider).watch(draft.productId),
+      stream: ref.read(productRepositoryProvider).watch(widget.draft.productId),
       builder: (context, snapshot) {
         final product = snapshot.data;
         if (snapshot.connectionState == ConnectionState.waiting &&
@@ -47,11 +84,11 @@ class CheckoutScreen extends ConsumerWidget {
           for (final account in store.accounts)
             if (account.id == product.growerId) account,
         ].firstOrNull;
-        final methodLabel = draft.method == OrderMethod.delivery
+        final methodLabel = widget.draft.method == OrderMethod.delivery
             ? 'Delivery'
             : 'Pick up';
-        final locationLabel = draft.method == OrderMethod.delivery
-            ? draft.address
+        final locationLabel = widget.draft.method == OrderMethod.delivery
+            ? widget.draft.address
             : 'Collect from ${grower?.farm ?? 'the farm'}';
 
         return AppPage(
@@ -90,11 +127,14 @@ class CheckoutScreen extends ConsumerWidget {
                           Text(product.name, style: AppText.cardTitle),
                           const SizedBox(height: 4),
                           Text(
-                            formatUnitQuantity(draft.qty, product.unit.name),
+                            formatUnitQuantity(
+                              widget.draft.qty,
+                              product.unit.name,
+                            ),
                             style: AppText.body,
                           ),
                           Text(
-                            '${formatMoney(draft.unitPrice)} / ${product.unit.name}',
+                            '${formatMoney(widget.draft.unitPrice)} / ${product.unit.name}',
                             style: AppText.bodyBold,
                           ),
                         ],
@@ -152,6 +192,20 @@ class CheckoutScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 16),
+              if (_errorText != null) ...[
+                Text(
+                  _errorText!,
+                  textAlign: TextAlign.center,
+                  style: AppText.bodyBold.copyWith(color: AppColors.errorText),
+                ),
+                const SizedBox(height: 12),
+              ],
+              AppButton(
+                label: '✓ Send order',
+                loading: _submitting,
+                onPressed: _submitting ? null : _sendOrder,
+              ),
+              const SizedBox(height: 12),
               AppButton(
                 label: 'Change something',
                 variant: AppButtonVariant.white,
