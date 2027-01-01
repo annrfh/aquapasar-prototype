@@ -1,5 +1,42 @@
 # aquapasar-prototype
 
+## Run the prototype
+
+### Prerequisites
+
+- Flutter SDK with Android SDK support
+- An Android emulator/device, or Chrome for local Flutter web previews
+
+### Run locally
+
+```powershell
+flutter pub get
+flutter run
+```
+
+For a debug APK:
+
+```powershell
+flutter build apk --debug
+```
+
+The output APK is written to `build\app\outputs\flutter-apk\app-debug.apk`.
+
+### Demo accounts
+
+The prototype uses seeded mock accounts. All demo passwords are `demo123`.
+
+| Role | Name | Phone |
+|---|---|---|
+| Grower | Ahmad | `0123456789` |
+| Grower | Akua Hijau | `0110000002` |
+| Grower | Tani Jaya | `0110000003` |
+| Buyer | Siti | `0134567890` |
+| Buyer | Kafe Sudut Hijau | `0110000005` |
+| Buyer | Puan Mariam | `0110000006` |
+
+Use the Login screen with either phone/password pair above. The app is currently a mock-data prototype and does not call Firebase services.
+
 ## Demo and Screenshots
 
 Screenshots are arranged in the order indicated by their numeric prefixes.
