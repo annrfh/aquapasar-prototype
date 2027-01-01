@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/models/role.dart';
 import '../features/auth/models/registration_draft.dart';
 import '../features/auth/models/user_account.dart';
+import '../features/auth/screens/login_screen.dart';
 import '../features/auth/screens/register_details_screen.dart';
 import '../features/auth/screens/register_password_screen.dart';
 import '../features/auth/screens/welcome_screen.dart';
@@ -45,10 +46,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.welcome,
         builder: (_, _) => const WelcomeScreen(),
       ),
-      GoRoute(
-        path: AppRoutes.login,
-        builder: (_, _) => const PlaceholderScreen('Log in'),
-      ),
+      GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
       GoRoute(
         path: AppRoutes.registerDetails,
         builder: (_, state) {
