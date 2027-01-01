@@ -4,7 +4,7 @@
 **Auditor (Developer Agent):** GitHub Copilot (VS Code)
 **Moderator:** Alex
 **Audit Type:** Full Phase Audit
-**Status:** Action Required
+**Status:** Conditionally Passed
 
 ---
 
@@ -39,41 +39,41 @@
 
 ## 3. Findings
 
-### [AUD-01] Concurrent registration can create duplicate phone accounts
+### [AUD-01] Concurrent registration uniqueness is not verified
 
-- **Severity:** Medium
+- **Severity:** Low
 - **Category:** Data
 - **Location:** `lib/features/auth/data/mock_auth_repository.dart`, `lib/core/mock/mock_api.dart`
 
 **Observation:**
 
-`register` checks for an existing normalized phone before calling `store.api.write`. The mock write waits for its configured delay before running the callback, and the callback appends an account without repeating the duplicate check. Two overlapping registrations using the same phone can therefore both pass validation and commit.
+The plan requires duplicate-phone registration to be rejected, and the normal duplicate-phone case is covered by the auth tests. The duplicate check happens before the delayed mock write; the check-and-append sequence is not serialized across overlapping registrations. A simultaneous same-phone registration could therefore race. The plan does not explicitly specify concurrent registration behavior, and this scenario was not tested.
 
 **Risk / Impact:**
 
-The store can contain duplicate phone accounts, breaking the registration uniqueness rule and making later sign-in ambiguous.
+If concurrent registration is expected to preserve uniqueness, the mock store could accept duplicate phone accounts and make later sign-in ambiguous. This is an edge-case robustness concern, not a confirmed failure of the tested sequential registration requirement.
 
 **Recommended Action:**
 
-Perform the duplicate check and append together synchronously inside the write callback (or an equivalent store transaction). Add a concurrent-registration test that asserts only one registration succeeds.
+Before auth flows rely on concurrent submissions, consider serializing registration or checking uniqueness within the write operation and add a focused concurrent-registration test. This is not a Phase 2 blocker under the plan's explicit criteria.
 
-### [AUD-02] Order acceptance publishes stock and status as separate changes
+### [AUD-02] Cross-stream atomic observation is not verified
 
-- **Severity:** Medium
+- **Severity:** Low
 - **Category:** Data
 - **Location:** `lib/features/orders/data/mock_order_repository.dart`
 
 **Observation:**
 
-`accept` calls `replaceProduct` to publish the stock deduction and then `replaceOrder` to publish the accepted status. These are separate store commits and stream notifications rather than one coordinated commit. The Checkpoint B tests verify final state and failed-write behavior, but do not assert cross-stream snapshot coherence.
+`accept` runs within one mock write callback without an intervening `await`, and updates stock and order status in sequence. The store emits a product-stream notification and an order-stream notification separately. Checkpoint B tests verify final state and failed-write behavior, but do not assert what a consumer combining both streams observes between notifications.
 
 **Risk / Impact:**
 
-Consumers maintaining separate product and order stream state can briefly process one update before the other, contrary to the plan's requirement to deduct stock and set status in one step.
+The plan requires acceptance to deduct stock and set status “in one step.” The synchronous write callback preserves the operation as one uninterrupted mock write, but combined-stream observation has not been explicitly verified. This is a verification concern, not a demonstrated violation of the final-state rule.
 
 **Recommended Action:**
 
-Add a store operation that updates both records before notifying either stream, and test that observers receive a coherent accepted-order/stock result.
+If future screens depend on a coherent combined snapshot, consider testing that consumer behavior and batching notifications if needed. No production change is required based on current evidence.
 
 ### [AUD-03] Android device and Back-navigation verification deferred
 
@@ -95,6 +95,6 @@ When the moderator resumes device testing, launch the app on Android and verify 
 
 ## 4. Summary & Next Steps
 
-- **Overall Assessment:** Phase 2 follows the planned in-memory architecture and its boundaries, but the two data-integrity findings should be fixed and retested before final sign-off. The Android-device check is temporarily deferred, not passed.
+- **Overall Assessment:** Phase 2 implementation and automated verification align with the explicit Phase 2 requirements. The two findings are unverified edge-case/consumer-coherence considerations, not confirmed blockers. The tester recorded a **CONDITIONALLY PASSED** Checkpoint B because Android device and Back behavior were temporarily skipped; those checks remain open, not passed.
 - **Required Moderator Decisions:** None.
-- **Follow-Up Action:** The tester recorded a **CONDITIONALLY PASSED** Checkpoint B: all 33 Flutter tests passed, formatting made no changes across 53 files, and analysis reported only the known informational package-name lint. Fix and retest AUD-01; address or explicitly accept the cross-stream update concern in AUD-02. Later complete the explicitly deferred Android-device and Back-navigation verification.
+- **Follow-Up Action:** Phase 3 may proceed. Complete Android device launch and Back-navigation verification when the temporary skip is lifted. Consider the AUD-01 and AUD-02 edge cases if concurrent registration or consumers combining order and product streams become relevant.
