@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_metrics.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_text.dart';
 
 enum AppButtonVariant { teal, coral, white, dangerText }
@@ -97,8 +98,9 @@ class AppButton extends StatelessWidget {
           borderRadius: radius,
           child: Material(
             type: MaterialType.transparency,
-            child: InkWell(
-              onTap: _isInteractive ? onPressed : null,
+            child: _PressScale(
+              onPressed: _isInteractive ? onPressed : null,
+              enabled: _isInteractive,
               borderRadius: radius,
               child: content,
             ),
@@ -114,6 +116,49 @@ class AppButton extends StatelessWidget {
       child: expanded
           ? SizedBox(width: double.infinity, child: button)
           : button,
+    );
+  }
+}
+
+class _PressScale extends StatefulWidget {
+  const _PressScale({
+    required this.onPressed,
+    required this.enabled,
+    required this.borderRadius,
+    required this.child,
+  });
+
+  final VoidCallback? onPressed;
+  final bool enabled;
+  final BorderRadius borderRadius;
+  final Widget child;
+
+  @override
+  State<_PressScale> createState() => _PressScaleState();
+}
+
+class _PressScaleState extends State<_PressScale> {
+  bool _pressed = false;
+
+  void setPressed(bool pressed) {
+    if (_pressed != pressed) setState(() => _pressed = pressed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final animate = widget.enabled && AppMotion.isEnabled(context);
+    return AnimatedScale(
+      scale: animate && _pressed ? 0.97 : 1,
+      duration: animate ? AppMotion.pressDuration : Duration.zero,
+      curve: Curves.easeOut,
+      child: InkWell(
+        onTap: widget.onPressed,
+        onHighlightChanged: (highlighted) {
+          if (widget.enabled) setPressed(highlighted);
+        },
+        borderRadius: widget.borderRadius,
+        child: widget.child,
+      ),
     );
   }
 }

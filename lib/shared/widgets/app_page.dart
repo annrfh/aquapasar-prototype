@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_metrics.dart';
+import '../../core/theme/app_motion.dart';
 
 /// Standard scrollable page frame for AquaPasar screens.
 ///
@@ -33,7 +34,30 @@ class AppPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = Padding(padding: padding, child: body);
+    final Widget animatedBody;
+    if (body is Column) {
+      final column = body as Column;
+      animatedBody = Column(
+        key: column.key,
+        mainAxisAlignment: column.mainAxisAlignment,
+        mainAxisSize: column.mainAxisSize,
+        crossAxisAlignment: column.crossAxisAlignment,
+        textDirection: column.textDirection,
+        verticalDirection: column.verticalDirection,
+        textBaseline: column.textBaseline,
+        children: [
+          for (var index = 0; index < column.children.length; index++)
+            StaggeredEntrance(
+              index: index,
+              count: column.children.length,
+              child: column.children[index],
+            ),
+        ],
+      );
+    } else {
+      animatedBody = StaggeredEntrance(index: 0, count: 1, child: body);
+    }
+    final content = Padding(padding: padding, child: animatedBody);
 
     return Scaffold(
       backgroundColor: backgroundColor,

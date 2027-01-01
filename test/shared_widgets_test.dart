@@ -66,6 +66,93 @@ void main() {
     expect(taps, 1);
   });
 
+  testWidgets('AppButton scales while pressed unless animations are disabled', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: AppButton(label: 'Press', onPressed: () {}),
+        ),
+      ),
+    );
+
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('Press')),
+    );
+    await tester.pump();
+    expect(
+      tester
+          .widget<AnimatedScale>(
+            find.descendant(
+              of: find.byType(AppButton),
+              matching: find.byType(AnimatedScale),
+            ),
+          )
+          .scale,
+      0.97,
+    );
+    await gesture.up();
+    await tester.pump();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: Scaffold(
+            body: AppButton(label: 'Reduced', onPressed: () {}),
+          ),
+        ),
+      ),
+    );
+    final reducedGesture = await tester.startGesture(
+      tester.getCenter(find.text('Reduced')),
+    );
+    await tester.pump();
+    expect(
+      tester
+          .widget<AnimatedScale>(
+            find.descendant(
+              of: find.byType(AppButton),
+              matching: find.byType(AnimatedScale),
+            ),
+          )
+          .scale,
+      1,
+    );
+    await reducedGesture.up();
+  });
+
+  testWidgets(
+    'AppPage staggers content and skips entrance with reduced motion',
+    (WidgetTester tester) async {
+      Widget page() => MaterialApp(
+        theme: AppTheme.light,
+        home: AppPage(
+          body: const Column(children: [Text('First'), Text('Second')]),
+        ),
+      );
+
+      await tester.pumpWidget(page());
+      expect(find.byType(AnimatedOpacity), findsNWidgets(2));
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: AppPage(
+              body: const Column(children: [Text('First'), Text('Second')]),
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(AnimatedOpacity), findsNothing);
+    },
+  );
+
   testWidgets('QuantityStepper enforces min and max bounds', (
     WidgetTester tester,
   ) async {
