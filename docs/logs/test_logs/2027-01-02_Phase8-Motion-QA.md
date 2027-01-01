@@ -34,10 +34,9 @@
 |---|---|---|---|---|
 | T8-QA-01 | Entrance and press feedback, including reduced motion | Motion appears when enabled and is skipped when disabled | PASS | Covered by shared widget tests. |
 | T8-QA-02 | Fish and plant art motion, including reduced motion | Fish swims; kangkung sways; lettuce breathes; loops stop with reduced motion | PASS | Product-art widget tests passed. |
-| T8-QA-03 | Existing buyer Market widget test initialization | UI settles or test uses bounded pumping despite fish loop | FAIL | `T4.1 market search...` timed out in `_pumpBuyerApp` at `pumpAndSettle`. |
-| T8-QA-04 | Existing Grower Home widget test initialization | UI settles or test uses bounded pumping despite pending-order pulse | FAIL | `T5.1 published product appears on Grower Home` timed out at `pumpAndSettle`. |
-| T8-QA-05 | Profile-mode animated-art scrolling | Profile run records scrolling frame timings | NOT RUN | Profile APK built, but device installation was canceled; moderator requested no app launch. |
-| T8-QA-06 | Static analysis | No new analyzer diagnostics | PASS | Only the pre-existing package-name info remains. |
+| T8-QA-03 | Full unit/widget regression with Phase 8 motion | All existing tests complete without hanging on active loops | FAIL | 60 passed; 17 failed with `pumpAndSettle timed out` across Phase 3-5 and router tests. |
+| T8-QA-04 | Profile-mode animated-art scrolling | Profile run records scrolling frame timings | NOT RUN | The benchmark source exists; the prior device installation was canceled, so no profile timing data is available. |
+| T8-QA-05 | Static analysis | No new analyzer diagnostics | PASS | One pre-existing `package_names` info remains; `flutter analyze` exits 1 for that info. |
 
 ---
 
@@ -49,15 +48,17 @@
 flutter test test/product_art_test.dart test/shared_widgets_test.dart
 flutter test --timeout=10s --plain-name "T4.1 market search, filters, empty state, and sold-out guard" test/phase4_checkpoint_a_test.dart
 flutter test --timeout=10s --plain-name "T5.1 published product appears on Grower Home" test/phase5_checkpoint_a_test.dart
+flutter test
 flutter analyze
 ```
 
 **Result:**
 
-- Passed: 13 focused Phase 8 widget tests.
-- Failed: Two pre-existing screen tests time out at `pumpAndSettle` while a repeating animation is active.
-- Static analysis: One pre-existing `package_names` info in `pubspec.yaml:1`; no new diagnostics.
-- Not run: Full regression and runtime profile scroll measurement.
+- Focused Phase 8 widget tests: 13 passed.
+- Full unit/widget suite: 60 passed and 17 failed; each failure reported `pumpAndSettle timed out`.
+- The targeted Market and Grower Home tests both reproduce the same timeout.
+- Static analysis: One pre-existing `package_names` info in `pubspec.yaml:1`, no errors or warnings; the command exits 1 because of the info.
+- Not run: Profile-mode runtime scroll measurement; the earlier device installation was canceled.
 
 **Coverage:** Shared button and page motion, product-art loops, reduced motion, and the directly affected Market and Grower Home settling behavior.
 
@@ -65,44 +66,43 @@ flutter analyze
 
 ## 4. Issues Found
 
-### [BUG-P8-01] Existing widget tests time out on looping screen animations
+### [BUG-P8-01] Phase 8 looping motion causes widget-test settlement timeouts
 
 - **Severity:** Medium
-- **Category:** Other / Regression
-- **Location:** `test/phase4_checkpoint_a_test.dart:32`, `test/phase5_checkpoint_a_test.dart:88`; repeating effects in `lib/core/theme/app_motion.dart`
+- **Category:** Regression
+- **Location:** `lib/core/theme/app_motion.dart`; affected tests in `test/phase3_auth_test.dart`, `test/phase3_login_session_test.dart`, `test/phase4_checkpoint_a_test.dart`, `test/phase5_checkpoint_a_test.dart`, `test/phase5_stock_test.dart`, and `test/router_test.dart`
 
 **Expected:**
 
-The existing widget tests for the Market and Grower Home complete without a `pumpAndSettle` timeout, and the Phase 8 checkpoint can verify that repeating animations do not hang test pumping.
+The widget suite completes with Phase 8 looping motion enabled, and the checkpoint can verify that test pumping does not hang on those loops.
 
 **Actual:**
 
-Both tests time out at `pumpAndSettle` after the fish loop or pending-order pulse is mounted. The animation loops are expected to remain active during normal app use, so `pumpAndSettle` cannot reach a settled frame on those screens.
+The full suite reports 17 `pumpAndSettle timed out` failures (60 passed). The two targeted Market and Grower Home tests also reproduce the timeout. These are test-run failures caused by active repeating animations; this evidence does not establish an app runtime crash or other user-visible production failure.
 
 **Steps to Reproduce:**
 
-1. Run the bounded T4.1 command above.
-2. Observe `pumpAndSettle timed out` in `_pumpBuyerApp`.
-3. Run the bounded T5.1 command above.
-4. Observe `pumpAndSettle timed out` after pumping Grower Home.
+1. Run `flutter test`.
+2. Observe 17 tests fail with `pumpAndSettle timed out`; affected test files include the Phase 3 auth/session, Phase 4 checkpoint, Phase 5 checkpoint/stock, and router suites.
+3. Run either targeted Market or Grower Home command above to reproduce the timeout in isolation.
 
 **Evidence:**
 
-Both bounded local widget-test commands failed at the listed `pumpAndSettle` calls. The focused Phase 8 widget tests pass.
+The full run passed 60 tests and failed 17. The focused Phase 8 tests passed 13/13. The two isolated regressions fail in `pumpAndSettle` at `test/phase4_checkpoint_a_test.dart:32` and `test/phase5_checkpoint_a_test.dart:88`.
 
 ---
 
 ## 5. Final Status
 
-**Status:** CONDITIONALLY PASSED
+**Status:** FAILED
 
 **Summary:**
 
-The focused T8.1-T8.3 motion and reduced-motion tests pass. Two existing tests that mount repeating animations still time out, and profile-mode scrolling has not been measured.
+The focused T8.1-T8.3 motion and reduced-motion tests pass, but the full widget suite has 17 settlement timeouts after Phase 8 motion was introduced. Profile-mode scrolling has not been measured. The Phase 8 checkpoint acceptance criteria are not yet met.
 
 **Required Action:**
 
-Before checkpoint sign-off, update affected tests to use bounded pumps or a reduced-motion test setup, rerun the full widget suite, and perform the profile scrolling check manually.
+Update affected tests to use bounded pumping or a reduced-motion test setup, rerun the full widget suite, and perform the profile scrolling check on an authorized device before checkpoint sign-off.
 
 ---
 
@@ -110,7 +110,7 @@ Before checkpoint sign-off, update affected tests to use bounded pumps or a redu
 
 ## Retest — 2027-01-02
 
-**Status:** CONDITIONALLY PASSED
+**Status:** FAILED
 
 **Issues Retested:**
 
@@ -118,8 +118,8 @@ Before checkpoint sign-off, update affected tests to use bounded pumps or a redu
 
 **New Issues:**
 
-- [BUG-P8-01] Existing Market and Grower Home widget tests time out with repeating motion.
+- [BUG-P8-01] Phase 8 looping motion causes widget-test settlement timeouts.
 
 **Notes:**
 
-No app launch was performed during this review. Profile scrolling remains for the moderator's manual run.
+Independent verification reran the 13 focused Phase 8 tests, both previously reported screen tests, the full unit/widget suite, and static analysis. The focused tests passed; the full suite had 17 timeout failures and the two targeted screen tests failed. No app launch or profile scroll measurement was performed; profile verification remains pending.
