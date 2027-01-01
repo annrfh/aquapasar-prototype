@@ -72,6 +72,55 @@ void main() {
     expect(second.id, 'AQP-0043');
   });
 
+  test('duplicate placement requests with one key create one order', () async {
+    final draft = const OrderDraft(
+      buyerId: 'siti',
+      productId: 't',
+      qty: 2,
+      unitPrice: 14,
+      method: OrderMethod.delivery,
+      address: 'Test address',
+      idempotencyKey: 'request-1',
+    );
+
+    final placements = await Future.wait([
+      repository.place(draft),
+      repository.place(draft),
+    ]);
+    final retry = await repository.place(draft);
+
+    expect(placements[0].id, placements[1].id);
+    expect(retry.id, placements[0].id);
+    expect(
+      store.orders.where((order) => order.id == placements[0].id),
+      hasLength(1),
+    );
+  });
+
+  test(
+    'failed keyed placement can be retried without creating duplicates',
+    () async {
+      final draft = const OrderDraft(
+        buyerId: 'siti',
+        productId: 't',
+        qty: 2,
+        unitPrice: 14,
+        method: OrderMethod.delivery,
+        address: 'Test address',
+        idempotencyKey: 'retry-request',
+      );
+      store.api.failNext('orders.place');
+
+      await expectLater(repository.place(draft), throwsA(isA<Exception>()));
+
+      final order = await repository.place(draft);
+      final retry = await repository.place(draft);
+
+      expect(retry.id, order.id);
+      expect(store.orders.where((item) => item.id == order.id), hasLength(1));
+    },
+  );
+
   test(
     'accept rechecks stock, deducts, and repeated calls change nothing',
     () async {

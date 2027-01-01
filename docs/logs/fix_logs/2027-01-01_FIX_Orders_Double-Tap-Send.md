@@ -36,3 +36,9 @@ The checkout `_submitting` field was state-driven only. It could remain insuffic
 ## 5. Ready for Retest
 
 - [x] Yes — The double-tap scenario and surrounding buyer-flow tests have been rerun.
+
+### Follow-up Fix: 2027-01-01
+
+- **Status:** Completed
+- **Additional Changes:** Added a per-checkout idempotency key to `OrderDraft`. The mock order repository now shares in-flight requests and returns the existing order for repeated successful requests with the same key. Failed requests clear the in-flight entry so the same draft can be retried.
+- **Verification:** `flutter test --no-pub` passed all 55 tests. `flutter analyze --no-pub` reported only the existing package-name info in `pubspec.yaml`.

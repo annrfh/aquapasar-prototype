@@ -30,6 +30,7 @@ class ProductScreen extends ConsumerStatefulWidget {
 class _ProductScreenState extends ConsumerState<ProductScreen> {
   int? _quantity;
   OrderMethod _method = OrderMethod.delivery;
+  int _draftSequence = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -185,6 +186,8 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
                           unitPrice: product.price,
                           method: _method,
                           address: address,
+                          idempotencyKey:
+                              'buyer-order-${DateTime.now().microsecondsSinceEpoch}-${_draftSequence++}',
                         );
                         context.push(AppRoutes.buyerCheckout, extra: draft);
                       }

@@ -8,6 +8,8 @@ class MockOrderRepository implements OrderRepository {
 
   final MockStore store;
   int _nextOrderNumber = 42;
+  final Map<String, Order> _placedByRequestId = {};
+  final Map<String, Future<Order>> _inFlightByRequestId = {};
 
   @override
   Stream<List<Order>> watchForBuyer(String buyerId) {
@@ -44,7 +46,29 @@ class MockOrderRepository implements OrderRepository {
   }
 
   @override
-  Future<Order> place(OrderDraft draft) async {
+  Future<Order> place(OrderDraft draft) {
+    final requestId = draft.idempotencyKey;
+    if (requestId == null || requestId.isEmpty) {
+      return _place(draft);
+    }
+
+    final placed = _placedByRequestId[requestId];
+    if (placed != null) return Future.value(placed);
+
+    final inFlight = _inFlightByRequestId[requestId];
+    if (inFlight != null) return inFlight;
+
+    final placement = _place(draft).then((order) {
+      _placedByRequestId[requestId] = order;
+      return order;
+    });
+    _inFlightByRequestId[requestId] = placement;
+    return placement.whenComplete(() {
+      _inFlightByRequestId.remove(requestId);
+    });
+  }
+
+  Future<Order> _place(OrderDraft draft) async {
     return store.api.write('orders.place', () {
       if (draft.qty < 1) {
         throw ArgumentError.value(

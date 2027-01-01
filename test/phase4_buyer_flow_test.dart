@@ -93,7 +93,7 @@ Future<(MockStore, GoRouter)> _pumpCheckoutRouter(
   return (store, router);
 }
 
-OrderDraft _draft({int qty = 2}) {
+OrderDraft _draft({int qty = 2, String? idempotencyKey = 'test-order-intent'}) {
   return OrderDraft(
     buyerId: 'siti',
     productId: 't',
@@ -101,6 +101,7 @@ OrderDraft _draft({int qty = 2}) {
     unitPrice: 14,
     method: OrderMethod.delivery,
     address: '12 Jalan Melati, Taman Seri',
+    idempotencyKey: idempotencyKey,
   );
 }
 
@@ -145,7 +146,10 @@ void main() {
   });
 
   testWidgets('double tap does not submit twice', (tester) async {
-    final (store, _) = await _pumpCheckoutRouter(tester, _draft());
+    final (store, _) = await _pumpCheckoutRouter(
+      tester,
+      _draft(idempotencyKey: 'same-send-intent'),
+    );
     final initialCount = store.orders
         .where((order) => order.buyerId == 'siti')
         .length;

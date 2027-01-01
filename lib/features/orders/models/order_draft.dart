@@ -9,6 +9,7 @@ class OrderDraft {
     required this.method,
     this.scheduledAt,
     required this.address,
+    this.idempotencyKey,
   });
 
   final String buyerId;
@@ -18,6 +19,7 @@ class OrderDraft {
   final OrderMethod method;
   final DateTime? scheduledAt;
   final String address;
+  final String? idempotencyKey;
 
   OrderDraft copyWith({
     String? buyerId,
@@ -27,6 +29,7 @@ class OrderDraft {
     OrderMethod? method,
     DateTime? scheduledAt,
     String? address,
+    String? idempotencyKey,
   }) {
     return OrderDraft(
       buyerId: buyerId ?? this.buyerId,
@@ -36,6 +39,7 @@ class OrderDraft {
       method: method ?? this.method,
       scheduledAt: scheduledAt ?? this.scheduledAt,
       address: address ?? this.address,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
     );
   }
 }
