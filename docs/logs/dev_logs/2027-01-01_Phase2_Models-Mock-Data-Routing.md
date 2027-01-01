@@ -1,0 +1,51 @@
+# Dev Log: Phase 2 - Models, Mock Data, and Routing
+
+**Date and Time:** 2027-01-01 12:46
+**Agent:** GitHub Copilot (VS Code)
+**Moderator:** Alex
+**Status:** Work in Progress
+
+## 1. Objective
+
+Implement Phase 2 tasks T2.1 through T2.3, ending at Checkpoint A: immutable domain models and formatters, seed-backed mock state, and a mock authentication repository with Riverpod providers.
+
+## 2. Reference Documents
+
+- `docs/plans/WEB_TO_FLUTTER_PLAN.md` (Sections 1-5, Phase 2)
+- `ongoing-aquapasar-design/design/data.json`
+
+## 3. Changes Made
+
+### T2.1 Models and formatters
+- **Files Created:** `lib/features/auth/models/role.dart`, `lib/features/auth/models/user_account.dart`, `lib/features/auth/models/registration_draft.dart`, `lib/features/market/models/product.dart`, `lib/features/market/models/product_draft.dart`, `lib/features/orders/models/order.dart`, `lib/features/orders/models/order_draft.dart`, `lib/core/format/formatters.dart`, `test/models_test.dart`
+- **Files Modified:** None
+- **Impact to other modules:** Establishes the shared immutable domain contracts and formatting helpers required by mock repositories and later UI phases.
+
+## 4. Technical Decisions & Deviations
+
+- Added focused enum types for role, product type/unit, order method/status, and `copyWith` methods on all model and draft classes.
+- Kept money and quantity formatting independent of platform locale.
+
+## 5. Phase Deliverables
+
+| Deliverable | Completion | Description |
+|---|---|---|
+| T2.1 Models and formatters | ✅ | Model contracts and formatters implemented with copy-with support and focused tests. |
+| T2.2 Store | ⏳ | Pending. |
+| T2.3 Auth repository | ⏳ | Pending. |
+| Checkpoint A | ⏳ | Pending seed/auth verification. |
+
+## 6. Next Steps / Known Issues
+
+- Commit T2.1, then implement T2.2 in isolation.
+- **Known issues:** None.
+
+HANDOFF
+Last completed task: T2.1
+Last commit hash: pending T2.1 commit
+Next task: T2.2
+Gate result (format / analyze / test): format pass / analyze 0 errors, 0 warnings, 1 pre-existing info / 12 tests pass
+Public names added (classes, providers, routes): Role, UserAccount, RegistrationDraft, ProductType, ProductUnit, Product, ProductDraft, OrderMethod, OrderStatus, Order, OrderDraft, formatMoney, formatUnitQuantity, formatHarvestedDate, formatScheduledDate
+Deviations from plan: None
+Open problems: None
+Files half-edited (should be none): None
