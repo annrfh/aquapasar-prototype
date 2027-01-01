@@ -147,5 +147,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(store.session, isNull);
     expect(find.text('Grower home'), findsNothing);
+
+    router.go(AppRoutes.growerSell);
+    await tester.pumpAndSettle();
+    expect(find.text('Who are you?'), findsOneWidget);
+    expect(find.text('Sell'), findsNothing);
+    expect(store.session, isNull);
   });
 }
