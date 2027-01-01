@@ -23,6 +23,7 @@ import '../features/stall/screens/sell_screen.dart';
 import '../features/stall/screens/review_screen.dart';
 import '../features/stall/screens/published_screen.dart';
 import '../features/stall/screens/stall_screen.dart';
+import '../features/stall/screens/stock_screen.dart';
 import 'providers.dart';
 import 'routes.dart';
 import 'shells.dart';
@@ -131,9 +132,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.growerStock,
-                builder: (_, state) => PlaceholderScreen(
-                  'Update stock ${state.pathParameters['productId']}',
-                ),
+                builder: (_, state) =>
+                    StockScreen(productId: state.pathParameters['productId']!),
               ),
               GoRoute(
                 path: AppRoutes.growerOrderDetail,

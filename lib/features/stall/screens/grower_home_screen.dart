@@ -227,7 +227,7 @@ class _ProductPreview extends StatelessWidget {
     return Column(
       children: [
         AppCard(
-          onTap: () => context.go(
+          onTap: () => context.push(
             AppRoutes.growerStock.replaceAll(':productId', large.id),
           ),
           child: Column(
@@ -274,7 +274,7 @@ class _SmallProductTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      onTap: () => context.go(
+      onTap: () => context.push(
         AppRoutes.growerStock.replaceAll(':productId', product.id),
       ),
       child: Column(

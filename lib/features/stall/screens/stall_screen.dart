@@ -77,7 +77,7 @@ class StallScreen extends ConsumerWidget {
                         'Stock: ${formatUnitQuantity(product.stock, product.unit.name)} • Tap to update',
                     trailingText:
                         '${formatMoney(product.price)} / ${product.unit.name}',
-                    onTap: () => context.go(
+                    onTap: () => context.push(
                       AppRoutes.growerStock.replaceAll(
                         ':productId',
                         product.id,
