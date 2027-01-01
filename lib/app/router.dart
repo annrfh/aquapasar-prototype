@@ -19,6 +19,7 @@ import '../features/orders/screens/checkout_screen.dart';
 import '../features/orders/screens/order_sent_screen.dart';
 import '../features/orders/screens/my_orders_screen.dart';
 import '../features/orders/screens/grower_orders_screen.dart';
+import '../features/orders/screens/grower_order_screen.dart';
 import '../features/stall/screens/grower_home_screen.dart';
 import '../features/stall/screens/sell_screen.dart';
 import '../features/stall/screens/review_screen.dart';
@@ -138,8 +139,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.growerOrderDetail,
-                builder: (_, state) => PlaceholderScreen(
-                  'Grower order ${state.pathParameters['orderId']}',
+                builder: (_, state) => GrowerOrderScreen(
+                  orderId: state.pathParameters['orderId']!,
                 ),
               ),
             ],

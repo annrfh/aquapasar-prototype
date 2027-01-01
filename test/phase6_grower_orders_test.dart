@@ -3,6 +3,10 @@ import 'package:aqua_pasar__flutter_app/core/mock/mock_api.dart';
 import 'package:aqua_pasar__flutter_app/core/mock/mock_store.dart';
 import 'package:aqua_pasar__flutter_app/features/orders/controllers/grower_orders_controller.dart';
 import 'package:aqua_pasar__flutter_app/features/orders/data/mock_order_repository.dart';
+import 'package:aqua_pasar__flutter_app/features/orders/controllers/order_decision_controller.dart';
+import 'package:aqua_pasar__flutter_app/features/market/data/mock_product_repository.dart';
+import 'package:aqua_pasar__flutter_app/features/orders/models/order.dart';
+import 'package:aqua_pasar__flutter_app/features/orders/models/order_draft.dart';
 import 'package:aqua_pasar__flutter_app/features/orders/screens/grower_orders_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,7 +26,7 @@ void main() {
       );
 
       await repository.reject('AQP-0041');
-      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
 
       expect(controller.newOrders, isEmpty);
       expect(controller.acceptedOrders, hasLength(1));
@@ -51,5 +55,63 @@ void main() {
     expect(find.text('● New'), findsOneWidget);
     expect(find.text('✓ Accepted'), findsOneWidget);
     expect(find.textContaining('new,'), findsWidgets);
+  });
+
+  test('order decision controller accepts and rejects atomically', () async {
+    final store = MockStore(
+      api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+    );
+    final orders = MockOrderRepository(store);
+    final products = MockProductRepository(store);
+
+    await orders.place(
+      const OrderDraft(
+        idempotencyKey: 'phase6-accept',
+        buyerId: 'siti',
+        productId: 't',
+        qty: 2,
+        unitPrice: 14,
+        method: OrderMethod.delivery,
+        address: '12 Jalan Melati, Taman Seri',
+      ),
+    );
+    final placed = store.orders.last;
+
+    final controller = OrderDecisionController(
+      orderId: placed.id,
+      orderRepository: orders,
+      productRepository: products,
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(controller.hasEnoughStock, isTrue);
+    expect(await controller.accept(), isTrue);
+    expect(store.findProduct('t')?.stock, 16);
+    expect(store.orders.last.status, OrderStatus.accepted);
+
+    final rejectResult = await orders.place(
+      const OrderDraft(
+        idempotencyKey: 'phase6-reject',
+        buyerId: 'siti',
+        productId: 't',
+        qty: 1,
+        unitPrice: 14,
+        method: OrderMethod.pickup,
+        address: 'Kolam Ahmad',
+      ),
+    );
+    final rejectController = OrderDecisionController(
+      orderId: rejectResult.id,
+      orderRepository: orders,
+      productRepository: products,
+    );
+    await Future<void>.delayed(Duration.zero);
+
+    expect(await rejectController.reject(), isTrue);
+    expect(store.findProduct('t')?.stock, 16);
+    expect(store.orders.last.status, OrderStatus.rejected);
+
+    controller.dispose();
+    rejectController.dispose();
   });
 }
