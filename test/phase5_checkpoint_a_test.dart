@@ -140,7 +140,9 @@ void main() {
     expect(find.text('Checkpoint Spinach'), findsOneWidget);
   });
 
-  testWidgets('T5.3/T5.4 Stall exposes missing implementation', (tester) async {
+  testWidgets('T5.3/T5.4 published product appears on Grower Stall', (
+    tester,
+  ) async {
     final store = MockStore(
       api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
     );

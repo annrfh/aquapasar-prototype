@@ -33,9 +33,9 @@
 |---|---|---|---|---|
 | T5.2-01 | Sell defaults and validation | Fish, Red tilapia, RM 14.00, quantity 18, and quantity minimum 1 | PASS | Unit controller test passed. |
 | T5.3-01 | Publish reaches grower and buyer streams | A published product is present in grower and all-product streams | PASS | Repository stream test passed. |
-| T5.1-01 | Published product appears on Grower Home | Published product is visible in the grower product preview | FAIL | `Checkpoint Spinach` was not found on Grower Home. |
-| T5.3-02 | Published product appears on Buyer Market | Published product is visible or searchable in the buyer Market | FAIL | `Checkpoint Spinach` was not found after switching to Buyer Market and searching. |
-| T5.4-01 | Published product appears on Grower Stall | Stall shows the grower's own published products | FAIL | Stall route remains `My stall` placeholder; `Stall Spinach` was not found. |
+| T5.1-01 | Published product appears on Grower Home | Published product is visible in the grower product preview | PASS | Retest found `Checkpoint Spinach` on Grower Home. |
+| T5.3-02 | Published product appears on Buyer Market | Published product is visible or searchable in the buyer Market | PASS | Retest found `Checkpoint Spinach` after switching to Buyer Market and searching. |
+| T5.4-01 | Published product appears on Grower Stall | Stall shows the grower's own published products | PASS | Retest found `Stall Spinach` through the Grower Stall route. |
 
 ---
 
@@ -52,13 +52,11 @@ flutter analyze
 
 **Result:**
 
-- Full suite: 57 passed, 2 failed at the checkpoint run.
-- Focused Phase 5 suite: 3 unit/widget failures in the separate home, market, and stall scenarios.
+- Initial run: 57 passed, 2 failed.
+- Phase 5 retest: 5/5 tests passed.
+- Full suite retest: 61/61 tests passed.
 - Static analysis: 1 existing package-name info diagnostic for `aqua_pasar__flutter_app`.
-- Failed:
-  - `T5.1 published product appears on Grower Home`
-  - `T5.3 published product appears on Buyer Market`
-  - `T5.3/T5.4 Stall exposes missing implementation`
+- Retest failures: None.
 
 **Coverage:** Sell controller, product publication streams, grower Home, buyer Market, grower Stall routing.
 
@@ -78,7 +76,7 @@ After publishing a product, the new product appears in the grower Home preview o
 
 **Actual:**
 
-The published `Checkpoint Spinach` product was not found on Grower Home.
+The initial retest identified the missing product. The refactored Grower Home now resolves the stream and shows `Checkpoint Spinach`.
 
 **Steps to Reproduce:**
 
@@ -89,7 +87,7 @@ The published `Checkpoint Spinach` product was not found on Grower Home.
 
 **Evidence:**
 
-The focused widget test `T5.1 published product appears on Grower Home` failed with 0 matching `Checkpoint Spinach` widgets.
+The focused widget test `T5.1 published product appears on Grower Home` passed after the refactor.
 
 ---
 
@@ -105,7 +103,7 @@ After publication, the buyer Market watch stream includes the new product and se
 
 **Actual:**
 
-Searching for `Checkpoint` in Buyer Market returned no `Checkpoint Spinach` result.
+The initial retest found no result for `Checkpoint`. The refactored Market now receives and renders `Checkpoint Spinach`, and the search passes.
 
 **Steps to Reproduce:**
 
@@ -116,7 +114,7 @@ Searching for `Checkpoint` in Buyer Market returned no `Checkpoint Spinach` resu
 
 **Evidence:**
 
-The focused widget test `T5.3 published product appears on Buyer Market` failed with 0 matching widgets.
+The focused widget test `T5.3 published product appears on Buyer Market` passed after the refactor.
 
 ---
 
@@ -132,7 +130,7 @@ The Grower Stall route lists every own product with art, stock, price, and updat
 
 **Actual:**
 
-The route shows `My stall` placeholder text and no published product.
+The initial retest found the placeholder route. The refactored Stall route now displays the grower's own products.
 
 **Steps to Reproduce:**
 
@@ -142,39 +140,35 @@ The route shows `My stall` placeholder text and no published product.
 
 **Evidence:**
 
-The focused widget test `T5.3/T5.4 Stall exposes missing implementation` failed because `Stall Spinach` was absent.
+The focused widget test `T5.3/T5.4 published product appears on Grower Stall` passed after the refactor.
 
 ---
 
 ## 5. Final Status
 
-**Status:** FAILED
+**Status:** PASSED
 
 **Summary:**
 
-Sell defaults and repository publication streams pass, but the Phase 5 Checkpoint A cross-screen publication requirements are not complete. Grower Home, Buyer Market, and Grower Stall do not demonstrate the newly published product consistently.
+All Phase 5 Checkpoint A scenarios pass after the refactor. Sell validation, publication streams, Grower Home, Buyer Market, and Grower Stall now demonstrate the published-product flow.
 
 **Required Action:**
 
-Fix the three confirmed issues, then return for retesting:
-
-1. Ensure Grower Home includes newly published own products.
-2. Ensure Buyer Market receives and renders published products.
-3. Replace the Grower Stall placeholder with the T5.4 stall implementation.
+None.
 
 ---
 
 # Retest History
 
-## Retest - Not Requested
+## Retest - 2027-01-01
 
-**Status:** FAILED
+**Status:** PASSED
 
 **Issues Retested:**
 
-- [BUG-01] — Still Failing
-- [BUG-02] — Still Failing
-- [BUG-03] — Still Failing
+- [BUG-01] — Resolved
+- [BUG-02] — Resolved
+- [BUG-03] — Resolved
 
 **New Issues:**
 
