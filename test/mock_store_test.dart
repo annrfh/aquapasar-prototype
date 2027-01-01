@@ -74,9 +74,11 @@ void main() {
     final first = store.products.first;
     store.replaceProduct(first.copyWith(stock: 17));
     await Future<void>.delayed(Duration.zero);
+    store.replaceProduct(first.copyWith(stock: 16));
+    await Future<void>.delayed(Duration.zero);
 
-    expect(emissions, contains(5));
-    expect(store.products.first.stock, 17);
+    expect(emissions, [5, 5, 5]);
+    expect(store.products.first.stock, 16);
     await subscription.cancel();
   });
 }

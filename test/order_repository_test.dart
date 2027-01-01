@@ -103,6 +103,33 @@ void main() {
     },
   );
 
+  test('accept failure leaves the order and stock unchanged', () async {
+    store.api.failNext('orders.accept');
+
+    await expectLater(repository.accept('AQP-0041'), throwsA(isA<Exception>()));
+
+    expect(store.findProduct('t')?.stock, 18);
+    expect(
+      store.orders.firstWhere((order) => order.id == 'AQP-0041').status,
+      OrderStatus.pending,
+    );
+  });
+
+  test('accept rejects if stock falls below the pending quantity', () async {
+    store.replaceProduct(store.findProduct('t')!.copyWith(stock: 4));
+
+    await expectLater(
+      repository.accept('AQP-0041'),
+      throwsA(isA<StateError>()),
+    );
+
+    expect(store.findProduct('t')?.stock, 4);
+    expect(
+      store.orders.firstWhere((order) => order.id == 'AQP-0041').status,
+      OrderStatus.pending,
+    );
+  });
+
   test('only pending orders can be accepted or rejected', () async {
     await repository.reject('AQP-0041');
     expect(

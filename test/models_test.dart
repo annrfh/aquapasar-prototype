@@ -65,5 +65,10 @@ void main() {
     expect(formatUnitQuantity(1, 'bunch'), '1 bunch');
     expect(formatUnitQuantity(10, 'bunch'), '10 bunches');
     expect(formatUnitQuantity(18, 'kg'), '18 kg');
+    expect(formatHarvestedDate(DateTime(2020, 1, 1)), '1 Jan 2020');
+    expect(
+      formatScheduledDate(DateTime(2027, 1, 1, 0, 5)),
+      'Fri 1 Jan, 12:05 AM',
+    );
   });
 }

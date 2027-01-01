@@ -1,10 +1,11 @@
+import 'package:aqua_pasar__flutter_app/app/app.dart';
+import 'package:aqua_pasar__flutter_app/app/providers.dart';
 import 'package:aqua_pasar__flutter_app/app/router.dart';
 import 'package:aqua_pasar__flutter_app/app/routes.dart';
 import 'package:aqua_pasar__flutter_app/core/mock/mock_api.dart';
 import 'package:aqua_pasar__flutter_app/core/mock/mock_store.dart';
 import 'package:aqua_pasar__flutter_app/features/auth/models/role.dart';
 import 'package:aqua_pasar__flutter_app/features/auth/models/user_account.dart';
-import 'package:aqua_pasar__flutter_app/app/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -41,5 +42,55 @@ void main() {
       roleGuardLocation(grower, AppRoutes.buyerMarket),
       AppRoutes.growerHome,
     );
+  });
+
+  testWidgets('grower routes use the grower shell and unknown fallback', (
+    tester,
+  ) async {
+    final store = MockStore(
+      api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+    );
+    store.setSession(store.accounts.first);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [mockStoreProvider.overrideWithValue(store)],
+        child: const AquaPasarApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Grower'), findsOneWidget);
+    expect(find.text('Grower home'), findsWidgets);
+
+    final context = tester.element(find.byType(AquaPasarApp));
+    final router = ProviderScope.containerOf(context).read(appRouterProvider);
+    router.go(AppRoutes.buyerMarket);
+    await tester.pumpAndSettle();
+    expect(find.text('Grower home'), findsWidgets);
+
+    router.go('/not-a-registered-route');
+    await tester.pumpAndSettle();
+    expect(find.text('Page not found'), findsOneWidget);
+  });
+
+  testWidgets('buyer routes use the buyer shell', (tester) async {
+    final store = MockStore(
+      api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+    );
+    store.setSession(
+      store.accounts.firstWhere((account) => account.role == Role.buyer),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [mockStoreProvider.overrideWithValue(store)],
+        child: const AquaPasarApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Buyer'), findsOneWidget);
+    expect(find.text('Buyer market'), findsWidgets);
   });
 }
