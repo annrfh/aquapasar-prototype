@@ -85,7 +85,7 @@ void main() {
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     expect(store.session?.role.name, 'grower');
-    expect(find.text('Grower home'), findsWidgets);
+    expect(find.text('Good morning, Ahmad Test'), findsOneWidget);
   });
 
   testWidgets('buyer sign-up completes and opens the buyer market', (

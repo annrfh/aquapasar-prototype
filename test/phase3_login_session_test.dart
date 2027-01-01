@@ -46,7 +46,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(store.session?.id, 'ahmad');
-    expect(find.text('Grower home'), findsWidgets);
+    expect(find.text('Good morning, Ahmad'), findsOneWidget);
   });
 
   testWidgets('buyer login signs in and opens buyer market', (tester) async {
@@ -112,7 +112,7 @@ void main() {
     tester,
   ) async {
     await _pumpApp(tester, signedIn: true);
-    expect(find.text('Grower home'), findsWidgets);
+    expect(find.text('Good morning, Ahmad'), findsOneWidget);
     expect(find.text('Who are you?'), findsNothing);
   });
 
