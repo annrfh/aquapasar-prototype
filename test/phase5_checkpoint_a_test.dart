@@ -8,6 +8,7 @@ import 'package:aqua_pasar__flutter_app/features/market/data/mock_product_reposi
 import 'package:aqua_pasar__flutter_app/features/market/models/product.dart';
 import 'package:aqua_pasar__flutter_app/features/market/models/product_draft.dart';
 import 'package:aqua_pasar__flutter_app/features/stall/controllers/sell_controller.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/app_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -93,6 +94,12 @@ void main() {
 
     expect(find.text('Good morning, Ahmad'), findsOneWidget);
     expect(find.text('Checkpoint Spinach'), findsOneWidget);
+    expect(
+      tester
+          .widget<AppButton>(find.widgetWithText(AppButton, 'Check order'))
+          .variant,
+      AppButtonVariant.coral,
+    );
   });
 
   testWidgets('T5.3 published product appears on Buyer Market', (tester) async {

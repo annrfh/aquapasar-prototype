@@ -178,6 +178,7 @@ class _PendingOrderCard extends StatelessWidget {
           const SizedBox(height: 12),
           AppButton(
             label: 'Check order',
+            variant: AppButtonVariant.coral,
             pulsing: true,
             onPressed: () => context.go(
               AppRoutes.growerOrderDetail.replaceAll(':orderId', order.id),

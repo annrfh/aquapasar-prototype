@@ -205,6 +205,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
               ],
               AppButton(
                 label: '✓ Send order',
+                variant: AppButtonVariant.teal,
                 loading: _submitting,
                 onPressed: _submitting ? null : _sendOrder,
               ),

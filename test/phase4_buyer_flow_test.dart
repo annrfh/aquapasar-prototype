@@ -7,6 +7,7 @@ import 'package:aqua_pasar__flutter_app/features/orders/models/order.dart';
 import 'package:aqua_pasar__flutter_app/features/orders/models/order_draft.dart';
 import 'package:aqua_pasar__flutter_app/features/orders/screens/checkout_screen.dart';
 import 'package:aqua_pasar__flutter_app/features/orders/screens/my_orders_screen.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/app_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -124,6 +125,12 @@ void main() {
     tester,
   ) async {
     final store = await _pumpCheckout(tester, _draft());
+    expect(
+      tester
+          .widget<AppButton>(find.widgetWithText(AppButton, '✓ Send order'))
+          .variant,
+      AppButtonVariant.teal,
+    );
     final initialCount = store.orders
         .where((order) => order.buyerId == 'siti')
         .length;
