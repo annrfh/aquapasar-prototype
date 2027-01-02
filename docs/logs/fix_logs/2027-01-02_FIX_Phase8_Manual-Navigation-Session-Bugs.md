@@ -42,4 +42,8 @@
 
 ## Appended Follow-Up Fixes
 
-None.
+### Follow-up Fix: 2027-01-02
+
+- **Status:** Completed; device retest pending.
+- **Additional Changes:** Removed the Sell activation ring entirely. The bottom-navigation issue persisted because Android's activity window was still configured with `adjustResize`, which shrank the native Flutter view before Scaffold layout. Changed the activity to `adjustNothing`; Flutter pages with navigation keep the bar under the IME and retain keyboard-inset scroll padding. Pages without bottom navigation continue to use Scaffold's normal inset resizing.
+- **Verification:** Shared-widget suite: 11 tests passed, including Sell-ring removal and Flutter-side keyboard/navigation geometry. `flutter build apk --debug` succeeded. `flutter analyze` reports only the pre-existing package-name info at `pubspec.yaml:1`. Physical-device retest remains pending.

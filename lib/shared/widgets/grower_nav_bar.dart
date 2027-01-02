@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,7 +8,7 @@ import '../../core/theme/app_text.dart';
 enum GrowerTab { home, sell, orders }
 
 /// Bottom navigation bar for grower screens with a raised centre Sell pill.
-class GrowerNavBar extends StatefulWidget {
+class GrowerNavBar extends StatelessWidget {
   const GrowerNavBar({
     super.key,
     required this.currentTab,
@@ -19,48 +17,6 @@ class GrowerNavBar extends StatefulWidget {
 
   final GrowerTab currentTab;
   final ValueChanged<GrowerTab> onSelected;
-
-  @override
-  State<GrowerNavBar> createState() => _GrowerNavBarState();
-}
-
-class _GrowerNavBarState extends State<GrowerNavBar> {
-  bool _showSellRing = false;
-  Timer? _sellRingTimer;
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.currentTab == GrowerTab.sell) _startSellRingTimer();
-  }
-
-  @override
-  void didUpdateWidget(covariant GrowerNavBar oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.currentTab != GrowerTab.sell &&
-        widget.currentTab == GrowerTab.sell) {
-      _startSellRingTimer();
-    }
-  }
-
-  @override
-  void dispose() {
-    _sellRingTimer?.cancel();
-    super.dispose();
-  }
-
-  void _activateSell() {
-    _startSellRingTimer();
-    widget.onSelected(GrowerTab.sell);
-  }
-
-  void _startSellRingTimer() {
-    _sellRingTimer?.cancel();
-    if (!_showSellRing) setState(() => _showSellRing = true);
-    _sellRingTimer = Timer(const Duration(seconds: 2), () {
-      if (mounted) setState(() => _showSellRing = false);
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,8 +53,8 @@ class _GrowerNavBarState extends State<GrowerNavBar> {
                       child: _GrowerNavItem(
                         label: 'Home',
                         iconAsset: 'assets/art/nav_home.svg',
-                        selected: widget.currentTab == GrowerTab.home,
-                        onTap: () => widget.onSelected(GrowerTab.home),
+                        selected: currentTab == GrowerTab.home,
+                        onTap: () => onSelected(GrowerTab.home),
                       ),
                     ),
                     const Spacer(flex: 13),
@@ -107,8 +63,8 @@ class _GrowerNavBarState extends State<GrowerNavBar> {
                       child: _GrowerNavItem(
                         label: 'Orders',
                         iconAsset: 'assets/art/nav_orders.svg',
-                        selected: widget.currentTab == GrowerTab.orders,
-                        onTap: () => widget.onSelected(GrowerTab.orders),
+                        selected: currentTab == GrowerTab.orders,
+                        onTap: () => onSelected(GrowerTab.orders),
                       ),
                     ),
                   ],
@@ -117,10 +73,9 @@ class _GrowerNavBarState extends State<GrowerNavBar> {
               Positioned(
                 top: 0,
                 child: _SellCenterButton(
-                  selected: widget.currentTab == GrowerTab.sell,
-                  showActivationRing: _showSellRing,
+                  selected: currentTab == GrowerTab.sell,
                   maxWidth: centerMaxWidth.clamp(88.0, 180.0),
-                  onTap: _activateSell,
+                  onTap: () => onSelected(GrowerTab.sell),
                 ),
               ),
             ],
@@ -205,13 +160,11 @@ class _GrowerNavItem extends StatelessWidget {
 class _SellCenterButton extends StatelessWidget {
   const _SellCenterButton({
     required this.selected,
-    required this.showActivationRing,
     required this.maxWidth,
     required this.onTap,
   });
 
   final bool selected;
-  final bool showActivationRing;
   final double maxWidth;
   final VoidCallback onTap;
 
@@ -234,9 +187,6 @@ class _SellCenterButton extends StatelessWidget {
             gradient: AppColors.tealGradient,
             borderRadius: radius,
             boxShadow: AppMetrics.sellButtonShadow,
-            border: showActivationRing
-                ? Border.all(color: AppColors.focusRing, width: 4)
-                : null,
           ),
           child: ClipRRect(
             borderRadius: radius,

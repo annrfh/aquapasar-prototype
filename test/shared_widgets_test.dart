@@ -269,7 +269,7 @@ void main() {
     expect(tapped, GrowerTab.home);
   });
 
-  testWidgets('Grower Sell activation ring fades while selection remains', (
+  testWidgets('Grower Sell selected button has no activation ring', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -283,12 +283,12 @@ void main() {
       ),
     );
 
-    final ring = find.byWidgetPredicate((widget) {
+    final sellButton = find.byWidgetPredicate((widget) {
       if (widget is! DecoratedBox || widget.decoration is! BoxDecoration) {
         return false;
       }
       final decoration = widget.decoration as BoxDecoration;
-      return decoration.gradient != null && decoration.border != null;
+      return decoration.gradient != null;
     });
     final selectedSell = find.byWidgetPredicate(
       (widget) =>
@@ -296,12 +296,12 @@ void main() {
           widget.properties.label == 'Sell' &&
           widget.properties.selected == true,
     );
-    expect(ring, findsOneWidget);
-    expect(selectedSell, findsOneWidget);
-
-    await tester.pump(const Duration(seconds: 2));
-    expect(ring, findsNothing);
-    expect(find.text('Sell'), findsOneWidget);
+    expect(sellButton, findsOneWidget);
+    expect(
+      (tester.widget<DecoratedBox>(sellButton).decoration as BoxDecoration)
+          .border,
+      isNull,
+    );
     expect(selectedSell, findsOneWidget);
   });
 
