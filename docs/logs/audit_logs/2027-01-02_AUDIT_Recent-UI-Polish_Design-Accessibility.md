@@ -108,3 +108,10 @@ Align the row ratio, spacing, height, and explicit featured text sizes with the 
 - **Overall Assessment:** Core tests pass, but the Buyer reference-color requirement and enlarged-text accessibility behavior remain unresolved. The product preview also has minor measurable design-fidelity differences.
 - **Required Moderator Decisions:** None; the screenshot and read-only HTML reference specify the Buyer button color.
 - **Follow-Up Action:** Fix AUD-01 and AUD-02, review AUD-03, then rerun the targeted UI/accessibility checks and update the QA log.
+
+## Follow-up Retest — 2027-01-02 15:02
+
+- **AUD-02 — Resolved:** The small-tile detail text now uses 15sp body/price text, and the Grower Home preview grows with system text scaling. The 360 dp / 1.3 text-scale widget test passes without overflow.
+- **AUD-03 — Resolved:** The preview now uses the reference's 1:1.15 column ratio, 10 dp column gap, 192 dp default height, and featured name/quantity sizes of 19/30sp; widget assertions cover the measurements and all three products' typography.
+- **AUD-01 — Still open:** Buyer “Send order” still uses teal instead of the reference coral; it was outside the scope of this follow-up.
+- **Overall Status:** Action Required until AUD-01 is corrected and retested.

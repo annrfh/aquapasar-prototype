@@ -225,9 +225,11 @@ class _ProductPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final shown = products.take(3).toList();
     final large = shown.first;
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    final previewHeight = 192.0 * (textScale > 1 ? textScale : 1.0);
     final featuredTile = AppCard(
       color: AppColors.softTeal,
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      padding: const EdgeInsets.all(14),
       onTap: () => context.push(
         AppRoutes.growerStock.replaceAll(':productId', large.id),
       ),
@@ -236,7 +238,7 @@ class _ProductPreview extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            height: 82,
+            height: 78,
             child: ProductArt(
               artKey: large.art,
               isFish: large.type == ProductType.fish,
@@ -248,39 +250,37 @@ class _ProductPreview extends StatelessWidget {
             large.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppText.h2.copyWith(fontSize: 18),
+            style: AppText.h2,
           ),
           Text(
             formatUnitQuantity(large.stock, large.unit.name),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppText.displayValue.copyWith(fontSize: 24, height: 1.1),
+            style: AppText.displayValue.copyWith(fontSize: 30, height: 1.1),
           ),
           Text(
             '${formatMoney(large.price)} / ${large.unit.name}',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppText.body.copyWith(
-              color: AppColors.tealEnd,
-              fontSize: 14,
-            ),
+            style: AppText.body.copyWith(color: AppColors.tealEnd, height: 1.2),
           ),
         ],
       ),
     );
 
     if (shown.length == 1) {
-      return SizedBox(height: 196, child: featuredTile);
+      return SizedBox(height: previewHeight, child: featuredTile);
     }
 
     return SizedBox(
-      height: 196,
+      height: previewHeight,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(child: featuredTile),
-          const SizedBox(width: 8),
+          Expanded(flex: 20, child: featuredTile),
+          const SizedBox(width: 10),
           Expanded(
+            flex: 23,
             child: Column(
               mainAxisAlignment: shown.length == 2
                   ? MainAxisAlignment.center
@@ -310,49 +310,65 @@ class _SmallProductTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      padding: const EdgeInsets.all(8),
+      radius: 20,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       onTap: () => context.push(
         AppRoutes.growerStock.replaceAll(':productId', product.id),
       ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 40,
-            height: 40,
-            child: ProductArt(
-              artKey: product.art,
-              isFish: product.type == ProductType.fish,
-              semanticLabel: product.name,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  product.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.bodyBold,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final artWidth = constraints.maxWidth >= 140 ? 48.0 : 40.0;
+          final artHeight = artWidth * 44 / 48;
+          return Row(
+            children: [
+              SizedBox(
+                width: artWidth,
+                height: artHeight,
+                child: ProductArt(
+                  artKey: product.art,
+                  isFish: product.type == ProductType.fish,
+                  width: artWidth,
+                  height: artHeight,
+                  semanticLabel: product.name,
                 ),
-                Text(
-                  formatUnitQuantity(product.stock, product.unit.name),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body.copyWith(fontSize: 13),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      product.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.bodyBold.copyWith(
+                        fontSize: 17,
+                        height: 1.15,
+                      ),
+                    ),
+                    Text(
+                      formatUnitQuantity(product.stock, product.unit.name),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.body.copyWith(fontSize: 15, height: 1.15),
+                    ),
+                    Text(
+                      '${formatMoney(product.price)} / ${product.unit.name}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.body.copyWith(
+                        color: AppColors.tealEnd,
+                        fontSize: 15,
+                        height: 1.15,
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  '${formatMoney(product.price)} / ${product.unit.name}',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body.copyWith(fontSize: 12, height: 1.1),
-                ),
-              ],
-            ),
-          ),
-        ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }

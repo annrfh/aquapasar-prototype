@@ -152,10 +152,82 @@ void main() {
       expect(featured.bottom, closeTo(third.bottom, 1));
       expect(second.left, closeTo(third.left, 1));
       expect(second.top, lessThan(third.top));
+      expect(featured.height, closeTo(192, 1));
+      expect(second.width / featured.width, closeTo(1.15, 0.02));
+      expect(second.left - featured.right, closeTo(10, 1));
+      expect(third.top - second.bottom, closeTo(8, 1));
+
+      expect(tester.widget<Text>(find.text('Red tilapia')).style?.fontSize, 19);
+      expect(tester.widget<Text>(find.text('18 kg')).style?.fontSize, 30);
       final featuredPrice = tester.getRect(find.text('RM 14.00 / kg'));
-      expect(featured.bottom - featuredPrice.bottom, lessThanOrEqualTo(12));
+      expect(
+        tester.widget<Text>(find.text('RM 14.00 / kg')).style?.fontSize,
+        15,
+      );
+      expect(
+        tester.widget<Text>(find.text('RM 14.00 / kg')).style?.height,
+        1.2,
+      );
+      expect(featured.bottom - featuredPrice.bottom, closeTo(14, 1));
+      for (final text in [
+        'Kangkung',
+        '30 bunches',
+        'RM 2.50 / bunch',
+        'Lettuce',
+        '12 kg',
+        'RM 9.00 / kg',
+      ]) {
+        final textWidget = tester.widget<Text>(find.text(text));
+        expect(
+          textWidget.style?.fontSize,
+          text == 'Kangkung' || text == 'Lettuce' ? 17 : 15,
+          reason: '$text should match the reference size',
+        );
+        expect(textWidget.style?.height, 1.15, reason: '$text line height');
+      }
       expect(tester.takeException(), isNull, reason: 'Phone width: $width dp');
     }
+  });
+
+  testWidgets('T5.1 product preview fits at enlarged text scale', (
+    tester,
+  ) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+    );
+    tester.view.physicalSize = const Size(360, 844);
+    tester.view.devicePixelRatio = 1;
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 1.3;
+
+    final store = MockStore(
+      api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+    );
+    store.setSession(
+      store.accounts.firstWhere((account) => account.role.name == 'grower'),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [mockStoreProvider.overrideWithValue(store)],
+        child: const AquaPasarApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Red tilapia'), findsOneWidget);
+    expect(find.text('Kangkung'), findsOneWidget);
+    expect(find.text('Lettuce'), findsOneWidget);
+    final featured = tester.getRect(
+      find
+          .ancestor(
+            of: find.text('Red tilapia'),
+            matching: find.byType(AppCard),
+          )
+          .first,
+    );
+    expect(featured.height, greaterThan(192));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('T5.3 published product appears on Buyer Market', (tester) async {
