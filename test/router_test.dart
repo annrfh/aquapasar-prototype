@@ -6,8 +6,10 @@ import 'package:aqua_pasar__flutter_app/core/mock/mock_api.dart';
 import 'package:aqua_pasar__flutter_app/core/mock/mock_store.dart';
 import 'package:aqua_pasar__flutter_app/features/auth/models/role.dart';
 import 'package:aqua_pasar__flutter_app/features/auth/models/user_account.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/grower_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'helpers/reduced_motion.dart';
 
@@ -76,6 +78,65 @@ void main() {
     router.go('/not-a-registered-route');
     await tester.pumpAndSettle();
     expect(find.text('Page not found'), findsOneWidget);
+  });
+
+  testWidgets('grower shell keeps page navigation behind the keyboard', (
+    tester,
+  ) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetViewInsets);
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+
+    final store = MockStore(
+      api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+    );
+    store.setSession(
+      store.accounts.firstWhere((account) => account.role == Role.grower),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [mockStoreProvider.overrideWithValue(store)],
+        child: const AquaPasarApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final context = tester.element(find.byType(AquaPasarApp));
+    final router = ProviderScope.containerOf(context).read(appRouterProvider);
+    router.go(AppRoutes.growerSell);
+    await tester.pumpAndSettle();
+
+    final priceField = find.byType(TextField);
+    expect(priceField, findsOneWidget);
+    await tester.tap(priceField);
+    await tester.pump();
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+
+    final navigation = find.byType(GrowerNavBar);
+    final navigationRect = tester.getRect(navigation);
+    expect(navigationRect.bottom, closeTo(800, 1));
+    expect(
+      navigationRect.top,
+      greaterThan(500),
+      reason: 'The Grower shell must not resize the nested Sell page.',
+    );
+    final scaffoldAncestors = find.ancestor(
+      of: navigation,
+      matching: find.byType(Scaffold),
+    );
+    expect(scaffoldAncestors, findsNWidgets(2));
+    expect(
+      tester.widget<Scaffold>(scaffoldAncestors.first).resizeToAvoidBottomInset,
+      isFalse,
+    );
+    expect(
+      tester.widget<Scaffold>(scaffoldAncestors.at(1)).resizeToAvoidBottomInset,
+      isFalse,
+    );
   });
 
   testWidgets('draft-dependent routes reject direct navigation', (

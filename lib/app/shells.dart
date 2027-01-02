@@ -14,6 +14,8 @@ class GrowerShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
+      // Let nested route pages own their keyboard resize policy.
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: const Text('Grower'),
         actions: [
@@ -37,6 +39,8 @@ class BuyerShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
+      // Let nested route pages own their keyboard resize policy.
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: const Text('Buyer'),
         actions: [
