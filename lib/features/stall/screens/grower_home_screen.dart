@@ -114,7 +114,7 @@ class _GrowerHomeScreenState extends ConsumerState<GrowerHomeScreen> {
               else
                 _PendingOrderCard(order: pending, store: store),
               const SizedBox(height: 18),
-              Text('My products', style: AppText.cardTitle),
+              Text('On your stall', style: AppText.cardTitle),
               const SizedBox(height: 8),
               if (products.isEmpty)
                 const _EmptyCard(
@@ -225,45 +225,78 @@ class _ProductPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final shown = products.take(3).toList();
     final large = shown.first;
-
-    return Column(
-      children: [
-        AppCard(
-          onTap: () => context.push(
-            AppRoutes.growerStock.replaceAll(':productId', large.id),
+    final featuredTile = AppCard(
+      color: AppColors.softTeal,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      onTap: () => context.push(
+        AppRoutes.growerStock.replaceAll(':productId', large.id),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: 82,
+            child: ProductArt(
+              artKey: large.art,
+              isFish: large.type == ProductType.fish,
+              semanticLabel: large.name,
+            ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                height: 140,
-                child: ProductArt(
-                  artKey: large.art,
-                  isFish: large.type == ProductType.fish,
-                  semanticLabel: large.name,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(large.name, style: AppText.cardTitle),
-              Text(
-                '${formatMoney(large.price)} / ${large.unit.name} • ${formatUnitQuantity(large.stock, large.unit.name)}',
-                style: AppText.body,
-              ),
-            ],
+          const SizedBox(height: 4),
+          Text(
+            large.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.h2.copyWith(fontSize: 17),
           ),
-        ),
-        if (shown.length > 1) ...[
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              for (var i = 1; i < shown.length; i++) ...[
-                Expanded(child: _SmallProductTile(product: shown[i])),
-                if (i == 1 && shown.length > 2) const SizedBox(width: 8),
-              ],
-            ],
+          Text(
+            formatUnitQuantity(large.stock, large.unit.name),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.displayValue.copyWith(fontSize: 22, height: 1.1),
+          ),
+          Text(
+            '${formatMoney(large.price)} / ${large.unit.name}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.body.copyWith(
+              color: AppColors.tealEnd,
+              fontSize: 13,
+            ),
           ),
         ],
-      ],
+      ),
+    );
+
+    if (shown.length == 1) {
+      return SizedBox(height: 196, child: featuredTile);
+    }
+
+    return SizedBox(
+      height: 196,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: featuredTile),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: shown.length == 2
+                  ? MainAxisAlignment.center
+                  : MainAxisAlignment.start,
+              children: [
+                for (var i = 1; i < shown.length; i++) ...[
+                  if (i > 1) const SizedBox(height: 8),
+                  if (shown.length == 2)
+                    _SmallProductTile(product: shown[i])
+                  else
+                    Expanded(child: _SmallProductTile(product: shown[i])),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -276,27 +309,47 @@ class _SmallProductTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
+      padding: const EdgeInsets.all(8),
       onTap: () => context.push(
         AppRoutes.growerStock.replaceAll(':productId', product.id),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
           SizedBox(
-            height: 72,
-            child: Center(
-              child: ProductArt(
-                artKey: product.art,
-                isFish: product.type == ProductType.fish,
-                semanticLabel: product.name,
-              ),
+            width: 40,
+            height: 40,
+            child: ProductArt(
+              artKey: product.art,
+              isFish: product.type == ProductType.fish,
+              semanticLabel: product.name,
             ),
           ),
-          const SizedBox(height: 6),
-          Text(product.name, style: AppText.bodyBold),
-          Text(
-            '${formatMoney(product.price)} / ${product.unit.name}',
-            style: AppText.body.copyWith(fontSize: 13),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  product.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.bodyBold,
+                ),
+                Text(
+                  formatUnitQuantity(product.stock, product.unit.name),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body.copyWith(fontSize: 13),
+                ),
+                Text(
+                  '${formatMoney(product.price)} / ${product.unit.name}',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body.copyWith(fontSize: 12, height: 1.1),
+                ),
+              ],
+            ),
           ),
         ],
       ),

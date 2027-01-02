@@ -9,6 +9,7 @@ import 'package:aqua_pasar__flutter_app/features/market/models/product.dart';
 import 'package:aqua_pasar__flutter_app/features/market/models/product_draft.dart';
 import 'package:aqua_pasar__flutter_app/features/stall/controllers/sell_controller.dart';
 import 'package:aqua_pasar__flutter_app/shared/widgets/app_button.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/app_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -100,6 +101,59 @@ void main() {
           .variant,
       AppButtonVariant.coral,
     );
+  });
+
+  testWidgets('T5.1 Grower Home products follow the two-column reference', (
+    tester,
+  ) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    for (final width in [320.0, 390.0, 430.0]) {
+      tester.view.physicalSize = Size(width, 844);
+      tester.view.devicePixelRatio = 1;
+
+      final store = MockStore(
+        api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+      );
+      store.setSession(
+        store.accounts.firstWhere((account) => account.role.name == 'grower'),
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [mockStoreProvider.overrideWithValue(store)],
+          child: const AquaPasarApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('On your stall'), findsOneWidget);
+      final featured = tester.getRect(
+        find
+            .ancestor(
+              of: find.text('Red tilapia'),
+              matching: find.byType(AppCard),
+            )
+            .first,
+      );
+      final second = tester.getRect(
+        find
+            .ancestor(of: find.text('Kangkung'), matching: find.byType(AppCard))
+            .first,
+      );
+      final third = tester.getRect(
+        find
+            .ancestor(of: find.text('Lettuce'), matching: find.byType(AppCard))
+            .first,
+      );
+
+      expect(featured.left, lessThan(second.left));
+      expect(featured.top, closeTo(second.top, 1));
+      expect(featured.bottom, closeTo(third.bottom, 1));
+      expect(second.left, closeTo(third.left, 1));
+      expect(second.top, lessThan(third.top));
+      expect(tester.takeException(), isNull, reason: 'Phone width: $width dp');
+    }
   });
 
   testWidgets('T5.3 published product appears on Buyer Market', (tester) async {
