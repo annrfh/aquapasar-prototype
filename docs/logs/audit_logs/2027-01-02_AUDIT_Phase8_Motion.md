@@ -1,6 +1,6 @@
 # Audit Log: Phase 8 - Motion
 
-**Date and Time:** 2027-01-02 11:46
+**Date and Time:** 2027-01-02 12:18
 **Auditor (Developer Agent):** GitHub Copilot (Copilot SDK)
 **Moderator:** Alex
 **Audit Type:** Full Phase Audit
@@ -35,7 +35,7 @@
 | Check | Result | Notes |
 |---|---|---|
 | Architecture & code boundaries | PASS | Motion durations and reusable animation behavior are centralized in `app_motion.dart`; shared page, button, and product-art widgets compose those motion helpers. Legacy widget suites now use a shared reduced-motion test setup; focused Phase 8 tests retain enabled-motion checks. |
-| Design fidelity | WARN | The implementation follows the plan's motion durations and subtle transform intent without replacing product art. Device-level visual behavior was not verified. |
+| Design fidelity | PASS | Moderator reports page entrance, button feedback, fish/plant motion, pending-order navigation, Buyer scrolling, and reduced-motion behavior are okay on phone. These observations were reported by the moderator and not independently reproduced. |
 | Firebase Auth / Firestore security & ownership | N/A | Phase 8 is UI motion in the mock-data phase; no Firebase behavior is in scope. |
 | Protected files untouched | PASS | The Phase 8 commit paths contain no protected Android, Gradle, or Firebase configuration files. |
 | Read-only design artifacts untouched | PASS | No read-only design artifact paths appear in the Phase 8 changes. |
@@ -44,6 +44,7 @@
 | Full widget regression | PASS | 77/77 tests passed after reduced-motion was enabled for legacy `pumpAndSettle` suites. |
 | Static analysis | WARN | Only the pre-existing `package_names` info remains; Flutter exits 1 because infos are treated as nonzero. |
 | Profile scrolling performance | WARN | The integration benchmark exists, but no profile-mode timing evidence was produced; app was not launched per request. |
+| Manual phone validation | PASS (reported) | Motion and reduced-motion checks were reported okay; profile-mode scrolling and Grower scrolling were not specifically reported. |
 
 ---
 
@@ -85,10 +86,64 @@ There is no runtime evidence that animated product art maintains acceptable scro
 
 Run the benchmark on the moderator's phone in profile mode and record observations/timing evidence before treating T8.3 performance verification as complete. A manual phone checklist is included in the Phase 8 QA log.
 
+### [AUD-03] Sell navigation activation ring reportedly persists
+
+- **Severity:** Low
+- **Category:** UI
+- **Location:** Grower Home/Sell bottom navigation
+
+**Observation:**
+
+The moderator reports that the activated ring on the Sell button remains visible after pressing it, rather than disappearing after a few seconds. This was not independently reproduced, and the source of the ring has not been determined.
+
+**Risk / Impact:**
+
+Persistent visual feedback may appear stuck or confusing, but no functional navigation failure was reported.
+
+**Recommended Action:**
+
+Track and reproduce separately before selecting a fix. Recorded as `BUG-MANUAL-01` in the Phase 8 QA log; no fix was requested or made.
+
+### [AUD-04] Bottom navigation reportedly moves above the keyboard
+
+- **Severity:** Medium
+- **Category:** UI
+- **Location:** Screens combining bottom navigation and text inputs
+
+**Observation:**
+
+The moderator reports that the bottom navigation rises above the keyboard when an input field is focused. This was not independently reproduced.
+
+**Risk / Impact:**
+
+The navigation can occupy or overlap usable screen space while the keyboard is open, contrary to the expected fixed-bottom behavior.
+
+**Recommended Action:**
+
+Track and reproduce separately on an affected input screen. Recorded as `BUG-MANUAL-02` in the Phase 8 QA log; no fix was requested or made.
+
+### [AUD-05] Authentication state reportedly is not retained after leaving the app
+
+- **Severity:** Medium
+- **Category:** Functional / Data
+- **Location:** Authentication/session persistence
+
+**Observation:**
+
+The moderator reports that the signed-in state is not remembered after leaving the app. It is not specified whether the app was backgrounded, closed, or restarted, and this was not independently reproduced.
+
+**Risk / Impact:**
+
+Users may need to sign in again unexpectedly. The exact lifecycle condition and persistence behavior still need characterization.
+
+**Recommended Action:**
+
+Track and reproduce across background/return and app restart scenarios before deciding on a fix. Recorded as `BUG-MANUAL-03` in the Phase 8 QA log; no fix was requested or made.
+
 ---
 
 ## 4. Summary & Next Steps
 
-- **Overall Assessment:** The reduced-motion test setup resolves the suite settlement failures: all 77 tests and all 13 focused Phase 8 tests pass. Static analysis has only the pre-existing package-name info. On-device motion behavior and profile scrolling remain unverified, so the Phase 8 checkpoint still needs the manual phone check.
+- **Overall Assessment:** The reduced-motion test setup resolves the suite settlement failures: all 77 tests and all 13 focused Phase 8 tests pass. The moderator reports that motion and reduced-motion behavior are okay on phone. Static analysis has only the pre-existing package-name info. Profile-mode scrolling remains unverified. Three additional phone-reported UI/session issues are recorded in the QA log but were not independently reproduced or fixed.
 - **Required Moderator Decisions:** Provide or authorize a device/profile run for the deferred scrolling measurement.
-- **Follow-Up Action:** Complete the manual phone checklist in `docs/logs/test_logs/2027-01-02_Phase8-Motion-QA.md`, record profile-mode scroll observations, and update this audit before checkpoint sign-off.
+- **Follow-Up Action:** Record profile-mode scroll observations and update this audit before checkpoint sign-off. Track `BUG-MANUAL-01` through `BUG-MANUAL-03` separately for reproduction and triage.
