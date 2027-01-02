@@ -232,6 +232,7 @@ class _ProductPreview extends StatelessWidget {
         AppRoutes.growerStock.replaceAll(':productId', large.id),
       ),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
@@ -247,13 +248,13 @@ class _ProductPreview extends StatelessWidget {
             large.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppText.h2.copyWith(fontSize: 17),
+            style: AppText.h2.copyWith(fontSize: 18),
           ),
           Text(
             formatUnitQuantity(large.stock, large.unit.name),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppText.displayValue.copyWith(fontSize: 22, height: 1.1),
+            style: AppText.displayValue.copyWith(fontSize: 24, height: 1.1),
           ),
           Text(
             '${formatMoney(large.price)} / ${large.unit.name}',
@@ -261,7 +262,7 @@ class _ProductPreview extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: AppText.body.copyWith(
               color: AppColors.tealEnd,
-              fontSize: 13,
+              fontSize: 14,
             ),
           ),
         ],

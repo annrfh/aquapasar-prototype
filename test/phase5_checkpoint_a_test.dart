@@ -109,7 +109,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    for (final width in [320.0, 390.0, 430.0]) {
+    for (final width in [320.0, 360.0, 390.0, 430.0]) {
       tester.view.physicalSize = Size(width, 844);
       tester.view.devicePixelRatio = 1;
 
@@ -152,6 +152,8 @@ void main() {
       expect(featured.bottom, closeTo(third.bottom, 1));
       expect(second.left, closeTo(third.left, 1));
       expect(second.top, lessThan(third.top));
+      final featuredPrice = tester.getRect(find.text('RM 14.00 / kg'));
+      expect(featured.bottom - featuredPrice.bottom, lessThanOrEqualTo(12));
       expect(tester.takeException(), isNull, reason: 'Phone width: $width dp');
     }
   });

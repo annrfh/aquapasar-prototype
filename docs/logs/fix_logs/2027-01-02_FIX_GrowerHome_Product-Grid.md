@@ -34,3 +34,11 @@
 ## 5. Ready for Retest
 
 - [ ] Yes — The Tester agent should append a retest to a matching QA log.
+
+## Appended Follow-Up Fixes
+
+### Follow-up Fix: 2027-01-02
+
+- **Status:** Completed
+- **Additional Changes:** Increased the featured product's name, stock, and price text sizes and distributed the content vertically to remove the excess space below the price.
+- **Verification:** Focused Grower Home layout test passed at 320, 360, 390, and 430 dp. `flutter analyze` reported no issues in the changed Dart files.
