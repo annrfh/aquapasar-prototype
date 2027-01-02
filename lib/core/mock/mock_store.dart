@@ -5,21 +5,29 @@ import '../../features/auth/models/user_account.dart';
 import '../../features/market/models/product.dart';
 import '../../features/orders/models/order.dart';
 import 'mock_api.dart';
+import 'session_persistence.dart';
 import 'seed.dart';
 
 class MockStore {
-  MockStore({MockApi? api}) : api = api ?? MockApi() {
+  MockStore({MockApi? api, SessionPersistence? sessionPersistence})
+    : api = api ?? MockApi(),
+      sessionPersistence = sessionPersistence ?? MemorySessionPersistence() {
     _accounts = seedAccounts();
     _products = seedProducts();
     _orders = seedOrders();
+    _seededAccountIds = _accounts.map((account) => account.id).toSet();
   }
 
   final MockApi api;
+  final SessionPersistence sessionPersistence;
 
   late List<UserAccount> _accounts;
   late List<Product> _products;
   late List<Order> _orders;
+  late Set<String> _seededAccountIds;
   UserAccount? _session;
+  Future<void>? _restoreSessionFuture;
+  int _sessionRevision = 0;
 
   final Map<String, StreamController<List<UserAccount>>> _accountControllers =
       {};
@@ -53,17 +61,37 @@ class MockStore {
   }
 
   Stream<UserAccount?> watchSession() {
-    _sessionController ??= StreamController<UserAccount?>.broadcast(
-      onListen: () {
-        Future<void>.delayed(api.readDelay, () {
-          if (!(_sessionController?.isClosed ?? true)) {
-            _sessionController!.add(_session);
-          }
-        });
-      },
-    );
-    return _sessionController!.stream;
+    _sessionController ??= StreamController<UserAccount?>.broadcast();
+    return Stream<UserAccount?>.multi((multi) {
+      final subscription = _sessionController!.stream.listen(
+        multi.add,
+        onError: multi.addError,
+        onDone: multi.close,
+      );
+      multi.onCancel = subscription.cancel;
+      _restoreSession().then(
+        (_) {
+          if (!multi.isClosed) multi.add(_session);
+        },
+        onError: (Object error, StackTrace stackTrace) {
+          if (!multi.isClosed) multi.addError(error, stackTrace);
+        },
+      );
+    });
   }
+
+  Future<void> _restoreSession() => _restoreSessionFuture ??= () async {
+    final accountId = await sessionPersistence.readAccountId();
+    if (_sessionRevision != 0 || accountId == null) return;
+    for (final account in _accounts) {
+      if (account.id == accountId) {
+        _session = account;
+        _sessionRevision++;
+        return;
+      }
+    }
+    await sessionPersistence.writeAccountId(null);
+  }();
 
   Stream<T> _delayedListController<T>(
     String key,
@@ -109,10 +137,19 @@ class MockStore {
   }
 
   void setSession(UserAccount? account) {
+    _sessionRevision++;
     _session = account;
     if (_sessionController != null && !_sessionController!.isClosed) {
       _sessionController!.add(account);
     }
+  }
+
+  Future<void> persistSession(UserAccount? account) async {
+    final accountId = account != null && _seededAccountIds.contains(account.id)
+        ? account.id
+        : null;
+    await sessionPersistence.writeAccountId(accountId);
+    setSession(account);
   }
 
   UserAccount? findAccount(String phone, Role role) {

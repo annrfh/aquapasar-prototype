@@ -42,7 +42,7 @@ class MockAuthRepository implements AuthRepository {
       }
     }
 
-    return store.api.write('auth.register', () {
+    return store.api.write('auth.register', () async {
       final normalizedPhone = phone;
       final id = '${draft.role.name}_${DateTime.now().microsecondsSinceEpoch}';
       final account = UserAccount(
@@ -56,14 +56,14 @@ class MockAuthRepository implements AuthRepository {
         address: draft.address,
       );
       store.commitAccounts([...store.accounts, account]);
-      store.setSession(account);
+      await store.persistSession(account);
       return account;
     });
   }
 
   @override
   Future<UserAccount> signIn(String phone, String password, Role role) async {
-    return store.api.write('auth.signIn', () {
+    return store.api.write('auth.signIn', () async {
       final normalizedPhone = phone.replaceAll(RegExp(r'\D'), '');
       UserAccount? account;
       for (final candidate in store.accounts) {
@@ -90,15 +90,15 @@ class MockAuthRepository implements AuthRepository {
           'Phone number or password is incorrect.',
         );
       }
-      store.setSession(account);
+      await store.persistSession(account);
       return account;
     });
   }
 
   @override
   Future<void> signOut() async {
-    await store.api.write('auth.signOut', () {
-      store.setSession(null);
+    await store.api.write('auth.signOut', () async {
+      await store.persistSession(null);
     });
   }
 

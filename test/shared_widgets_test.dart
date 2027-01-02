@@ -269,6 +269,42 @@ void main() {
     expect(tapped, GrowerTab.home);
   });
 
+  testWidgets('Grower Sell activation ring fades while selection remains', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          bottomNavigationBar: GrowerNavBar(
+            currentTab: GrowerTab.sell,
+            onSelected: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    final ring = find.byWidgetPredicate((widget) {
+      if (widget is! DecoratedBox || widget.decoration is! BoxDecoration) {
+        return false;
+      }
+      final decoration = widget.decoration as BoxDecoration;
+      return decoration.gradient != null && decoration.border != null;
+    });
+    final selectedSell = find.byWidgetPredicate(
+      (widget) =>
+          widget is Semantics &&
+          widget.properties.label == 'Sell' &&
+          widget.properties.selected == true,
+    );
+    expect(ring, findsOneWidget);
+    expect(selectedSell, findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 2));
+    expect(ring, findsNothing);
+    expect(find.text('Sell'), findsOneWidget);
+    expect(selectedSell, findsOneWidget);
+  });
+
   testWidgets('BuyerNavBar updates selection between Market and My orders', (
     WidgetTester tester,
   ) async {
@@ -438,6 +474,55 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
   });
+
+  testWidgets(
+    'AppPage keeps navigation behind keyboard and extends scrolling',
+    (WidgetTester tester) async {
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(400, 800),
+              viewInsets: EdgeInsets.only(bottom: 300),
+            ),
+            child: AppPage(
+              body: const Column(
+                children: [
+                  SizedBox(height: 620),
+                  TextField(key: ValueKey('keyboard-field')),
+                ],
+              ),
+              bottomNavigationBar: const SizedBox(
+                key: ValueKey('keyboard-navigation'),
+                height: 80,
+                child: Center(child: Text('Navigation')),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final navRect = tester.getRect(
+        find.byKey(const ValueKey('keyboard-navigation')),
+      );
+      expect(navRect.bottom, closeTo(800, 1));
+      expect(
+        tester.widget<Scaffold>(find.byType(Scaffold)).resizeToAvoidBottomInset,
+        isFalse,
+      );
+      expect(
+        tester
+            .widget<SingleChildScrollView>(find.byType(SingleChildScrollView))
+            .padding,
+        const EdgeInsets.only(bottom: 300),
+      );
+    },
+  );
 }
 
 void _noop() {}

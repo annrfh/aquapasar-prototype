@@ -4,9 +4,14 @@ import 'package:aqua_pasar__flutter_app/app/router.dart';
 import 'package:aqua_pasar__flutter_app/app/routes.dart';
 import 'package:aqua_pasar__flutter_app/core/mock/mock_api.dart';
 import 'package:aqua_pasar__flutter_app/core/mock/mock_store.dart';
+import 'package:aqua_pasar__flutter_app/core/mock/session_persistence.dart';
+import 'package:aqua_pasar__flutter_app/features/auth/data/mock_auth_repository.dart';
+import 'package:aqua_pasar__flutter_app/features/auth/models/role.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 import 'helpers/reduced_motion.dart';
 
@@ -119,6 +124,49 @@ void main() {
     expect(find.text('Good morning, Ahmad'), findsOneWidget);
     expect(find.text('Who are you?'), findsNothing);
   });
+
+  test(
+    'restores and clears seeded demo session across store recreation',
+    () async {
+      final persistence = MemorySessionPersistence();
+      final firstStore = MockStore(
+        api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+        sessionPersistence: persistence,
+      );
+      await MockAuthRepository(firstStore)
+          .signIn('0123456789', 'demo123', Role.grower);
+
+      final recreatedStore = MockStore(
+        api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+        sessionPersistence: persistence,
+      );
+      expect(await recreatedStore.watchSession().first, firstStore.session);
+      expect(await persistence.readAccountId(), 'ahmad');
+
+      await MockAuthRepository(recreatedStore).signOut();
+      final afterSignOut = MockStore(
+        api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
+        sessionPersistence: persistence,
+      );
+      expect(await afterSignOut.watchSession().first, isNull);
+      expect(await persistence.readAccountId(), isNull);
+    },
+  );
+
+  test(
+    'preferences persistence stores only the demo account identity',
+    () async {
+      SharedPreferencesAsyncPlatform.instance =
+          InMemorySharedPreferencesAsync.empty();
+      final persistence = PreferencesSessionPersistence();
+
+      await persistence.writeAccountId('ahmad');
+      expect(await persistence.readAccountId(), 'ahmad');
+
+      await persistence.writeAccountId(null);
+      expect(await persistence.readAccountId(), isNull);
+    },
+  );
 
   testWidgets('sign out confirms, clears session, and Back stays signed out', (
     tester,

@@ -34,6 +34,9 @@ class AppPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final keyboardInset = bottomNavigationBar == null
+        ? 0.0
+        : MediaQuery.viewInsetsOf(context).bottom;
     final Widget animatedBody;
     if (body is Column) {
       final column = body as Column;
@@ -62,6 +65,7 @@ class AppPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: backgroundColor,
       bottomNavigationBar: bottomNavigationBar,
+      resizeToAvoidBottomInset: bottomNavigationBar == null,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -73,6 +77,7 @@ class AppPage extends StatelessWidget {
               child: scrollable
                   ? SingleChildScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
+                      padding: EdgeInsets.only(bottom: keyboardInset),
                       child: content,
                     )
                   : content,
