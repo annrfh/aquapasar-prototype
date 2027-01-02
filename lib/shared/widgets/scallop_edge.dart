@@ -56,12 +56,10 @@ class ScallopEdgePainter extends CustomPainter {
 
     final radius = period / 2;
     final count = (size.width / period).ceil() + 1;
-    const centerY = 0.0;
+    final centerY = size.height - radius;
 
     for (var i = 0; i < count; i++) {
       final centerX = i * period + radius;
-      // ClipRect on the parent bounds clips the bottom arc cleanly at height,
-      // keeping adjacent scallops seamlessly connected with zero gap.
       canvas.drawCircle(Offset(centerX, centerY), radius, paint);
     }
   }

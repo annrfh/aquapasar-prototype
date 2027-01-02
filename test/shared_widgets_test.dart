@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:aqua_pasar__flutter_app/core/theme/app_theme.dart';
 import 'package:aqua_pasar__flutter_app/shared/widgets/app_button.dart';
 import 'package:aqua_pasar__flutter_app/shared/widgets/app_header.dart';
@@ -9,12 +11,33 @@ import 'package:aqua_pasar__flutter_app/shared/widgets/grower_nav_bar.dart';
 import 'package:aqua_pasar__flutter_app/shared/widgets/order_progress.dart';
 import 'package:aqua_pasar__flutter_app/shared/widgets/product_row.dart';
 import 'package:aqua_pasar__flutter_app/shared/widgets/quantity_stepper.dart';
+import 'package:aqua_pasar__flutter_app/shared/widgets/scallop_edge.dart';
 import 'package:aqua_pasar__flutter_app/shared/widgets/state_views.dart';
 import 'package:aqua_pasar__flutter_app/shared/widgets/status_chip.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test(
+    'ScallopEdgePainter keeps its circular edges within its height',
+    () async {
+      final recorder = ui.PictureRecorder();
+      const size = ui.Size(78, 18);
+      const color = ui.Color(0xFF0A545B);
+
+      const ScallopEdgePainter(color: color).paint(ui.Canvas(recorder), size);
+      final image = await recorder.endRecording().toImage(78, 18);
+      final pixels = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+      image.dispose();
+
+      final data = pixels!;
+      int alphaAt(int x, int y) => data.getUint8((y * 78 + x) * 4 + 3);
+
+      expect(alphaAt(27, 17), 0);
+      expect(alphaAt(19, 17), greaterThan(0));
+    },
+  );
+
   testWidgets('AppButton shows spinner and blocks taps while loading', (
     WidgetTester tester,
   ) async {

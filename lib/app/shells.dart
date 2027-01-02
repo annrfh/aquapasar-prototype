@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/theme/app_colors.dart';
 import '../features/auth/widgets/sign_out_dialog.dart';
 import 'providers.dart';
 import 'routes.dart';
@@ -17,6 +18,9 @@ class GrowerShell extends ConsumerWidget {
       // Let nested route pages own their keyboard resize policy.
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: AppColors.tealHeaderGradient),
+        ),
         title: const Text('Grower'),
         actions: [
           IconButton(
@@ -42,6 +46,9 @@ class BuyerShell extends ConsumerWidget {
       // Let nested route pages own their keyboard resize policy.
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: AppColors.tealHeaderGradient),
+        ),
         title: const Text('Buyer'),
         actions: [
           IconButton(

@@ -4,6 +4,7 @@ import 'package:aqua_pasar__flutter_app/app/router.dart';
 import 'package:aqua_pasar__flutter_app/app/routes.dart';
 import 'package:aqua_pasar__flutter_app/core/mock/mock_api.dart';
 import 'package:aqua_pasar__flutter_app/core/mock/mock_store.dart';
+import 'package:aqua_pasar__flutter_app/core/theme/app_colors.dart';
 import 'package:aqua_pasar__flutter_app/features/auth/models/role.dart';
 import 'package:aqua_pasar__flutter_app/features/auth/models/user_account.dart';
 import 'package:aqua_pasar__flutter_app/shared/widgets/grower_nav_bar.dart';
@@ -68,6 +69,7 @@ void main() {
 
     expect(find.text('Grower'), findsOneWidget);
     expect(find.text('Good morning, Ahmad'), findsOneWidget);
+    _expectRoleAppBarGradient(tester);
 
     final context = tester.element(find.byType(AquaPasarApp));
     final router = ProviderScope.containerOf(context).read(appRouterProvider);
@@ -191,5 +193,22 @@ void main() {
 
     expect(find.text('Buyer'), findsOneWidget);
     expect(find.text('Fresh today, Siti'), findsOneWidget);
+    _expectRoleAppBarGradient(tester);
   });
+}
+
+void _expectRoleAppBarGradient(WidgetTester tester) {
+  final appBar = tester.widget<AppBar>(find.byType(AppBar));
+  expect(
+    appBar.flexibleSpace,
+    isA<DecoratedBox>().having(
+      (background) => background.decoration,
+      'decoration',
+      isA<BoxDecoration>().having(
+        (decoration) => decoration.gradient,
+        'gradient',
+        AppColors.tealHeaderGradient,
+      ),
+    ),
+  );
 }
