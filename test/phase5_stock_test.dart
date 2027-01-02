@@ -13,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers/reduced_motion.dart';
+
 Future<(MockStore, GoRouter)> _pumpStock(
   WidgetTester tester, {
   MockStore? existingStore,
@@ -64,6 +66,8 @@ Future<void> _tapVisible(WidgetTester tester, String label) async {
 }
 
 void main() {
+  setUpReducedMotionForWidgetTests();
+
   testWidgets('stock edits save quantity and harvest date only on Save', (
     tester,
   ) async {

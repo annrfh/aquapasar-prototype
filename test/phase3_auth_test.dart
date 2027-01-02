@@ -6,7 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/reduced_motion.dart';
+
 void main() {
+  setUpReducedMotionForWidgetTests();
+
   Future<void> pumpApp(WidgetTester tester, MockStore store) async {
     await tester.pumpWidget(
       ProviderScope(

@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers/reduced_motion.dart';
+
 Finder _field(String hint) {
   return find.byWidgetPredicate(
     (widget) => widget is TextField && widget.decoration?.hintText == hint,
@@ -40,6 +42,8 @@ Future<void> _pumpScreen(WidgetTester tester) async {
 }
 
 void main() {
+  setUpReducedMotionForWidgetTests();
+
   testWidgets('T4.1 market search, filters, empty state, and sold-out guard', (
     tester,
   ) async {

@@ -12,7 +12,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers/reduced_motion.dart';
+
 void main() {
+  setUpReducedMotionForWidgetTests();
+
   test('T5.2 sell defaults, validation, and review draft', () {
     final controller = SellController(growerId: 'ahmad');
 
@@ -91,9 +95,7 @@ void main() {
     expect(find.text('Checkpoint Spinach'), findsOneWidget);
   });
 
-  testWidgets('T5.3 published product appears on Buyer Market', (
-    tester,
-  ) async {
+  testWidgets('T5.3 published product appears on Buyer Market', (tester) async {
     final store = MockStore(
       api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
     );
@@ -132,7 +134,8 @@ void main() {
     await tester.enterText(
       find.byWidgetPredicate(
         (widget) =>
-            widget is TextField && widget.decoration?.hintText == 'Search produce',
+            widget is TextField &&
+            widget.decoration?.hintText == 'Search produce',
       ),
       'Checkpoint',
     );

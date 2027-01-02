@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers/reduced_motion.dart';
+
 Finder _field(String hint) {
   return find.byWidgetPredicate(
     (widget) => widget is TextField && widget.decoration?.hintText == hint,
@@ -36,6 +38,8 @@ Future<void> _openLogin(WidgetTester tester) async {
 }
 
 void main() {
+  setUpReducedMotionForWidgetTests();
+
   testWidgets('grower login signs in and opens grower home', (tester) async {
     final store = await _pumpApp(tester);
     await _openLogin(tester);

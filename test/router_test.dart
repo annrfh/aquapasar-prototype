@@ -9,7 +9,11 @@ import 'package:aqua_pasar__flutter_app/features/auth/models/user_account.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/reduced_motion.dart';
+
 void main() {
+  setUpReducedMotionForWidgetTests();
+
   test('router exposes public, grower, buyer, and unknown routes', () {
     final container = ProviderContainer(
       overrides: [
@@ -74,7 +78,9 @@ void main() {
     expect(find.text('Page not found'), findsOneWidget);
   });
 
-  testWidgets('draft-dependent routes reject direct navigation', (tester) async {
+  testWidgets('draft-dependent routes reject direct navigation', (
+    tester,
+  ) async {
     final store = MockStore(
       api: MockApi(readDelay: Duration.zero, writeDelay: Duration.zero),
     );
